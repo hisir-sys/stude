@@ -24,3 +24,13 @@ dart test
 ```
 
 Needs the Dart SDK 3.5 or newer (it comes with Flutter).
+
+## App (Flutter)
+
+`app/` holds the Android app. It has not been compiled yet. To run it:
+
+```
+cd app && flutter create --platforms=android . && flutter pub get && flutter run
+```
+
+Then add the Kotlin snippet from `docs/ANDROID_LOCK.md`. Roadmap content is sample data.

@@ -1,0 +1,172 @@
+import 'package:flutter/material.dart';
+
+import '../state/app_state.dart';
+import '../theme.dart';
+import '../widgets/common.dart';
+
+class SettingsScreen extends StatelessWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    final e = s.engine.settings;
+    return Scaffold(
+      backgroundColor: C.bg,
+      appBar: AppBar(
+        backgroundColor: C.bg,
+        elevation: 0,
+        title: Text(s.t('settings'), style: ts(20, w: FontWeight.w600)),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
+        children: [
+          StudeCard(
+            child: Column(
+              children: [
+                _Slider(
+                  label: s.t('focus'),
+                  value: e.focus.inMinutes,
+                  min: 5,
+                  max: 90,
+                  onEnd: (v) => s.setTimes(focus: v),
+                ),
+                _Slider(
+                  label: s.t('short_break'),
+                  value: e.shortBreak.inMinutes,
+                  min: 1,
+                  max: 30,
+                  onEnd: (v) => s.setTimes(shortBreak: v),
+                ),
+                _Slider(
+                  label: s.t('long_break'),
+                  value: e.longBreak.inMinutes,
+                  min: 5,
+                  max: 60,
+                  onEnd: (v) => s.setTimes(longBreak: v),
+                ),
+                _Slider(
+                  label: s.t('sessions'),
+                  value: e.sessionsBeforeLongBreak,
+                  min: 2,
+                  max: 8,
+                  onEnd: (v) => s.setTimes(cycle: v),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          StudeCard(
+            child: _Slider(
+              label: s.t('daily_goal'),
+              value: s.dailyGoalMinutes,
+              min: 30,
+              max: 360,
+              step: 15,
+              onEnd: s.setGoal,
+            ),
+          ),
+          const SizedBox(height: 14),
+          StudeCard(
+            child: Row(
+              children: [
+                Expanded(
+                    child: Text(s.t('language'),
+                        style: ts(15, w: FontWeight.w600))),
+                for (final l in const [('en', 'EN'), ('hi', 'हिं')])
+                  GestureDetector(
+                    onTap: () => s.setLang(l.$1),
+                    child: Container(
+                      margin: const EdgeInsets.only(left: 8),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 18, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: s.lang == l.$1 ? C.yellow : C.bg,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(l.$2, style: ts(14, w: FontWeight.w700)),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          StudeCard(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () async {
+                final d = await showDatePicker(
+                  context: context,
+                  initialDate: s.examDate,
+                  firstDate: DateTime(2026, 1, 1),
+                  lastDate: DateTime(2030, 12, 31),
+                );
+                if (d != null) s.setExamDate(d);
+              },
+              child: Row(
+                children: [
+                  Expanded(
+                      child: Text(s.t('exam_date'),
+                          style: ts(15, w: FontWeight.w600))),
+                  Text(
+                    '${s.examDate.day}/${s.examDate.month}/${s.examDate.year}',
+                    style: ts(15, c: C.mute),
+                  ),
+                  const Icon(Icons.chevron_right_rounded, color: C.mute),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Slider extends StatefulWidget {
+  const _Slider({
+    required this.label,
+    required this.value,
+    required this.min,
+    required this.max,
+    required this.onEnd,
+    this.step = 1,
+  });
+
+  final String label;
+  final int value;
+  final int min;
+  final int max;
+  final int step;
+  final ValueChanged<int> onEnd;
+
+  @override
+  State<_Slider> createState() => _SliderState();
+}
+
+class _SliderState extends State<_Slider> {
+  late double _v = widget.value.toDouble();
+
+  @override
+  Widget build(BuildContext context) => Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                  child: Text(widget.label, style: ts(15, w: FontWeight.w600))),
+              Text('${_v.round()}', style: ts(15, w: FontWeight.w700)),
+            ],
+          ),
+          Slider(
+            value: _v.clamp(widget.min.toDouble(), widget.max.toDouble()),
+            min: widget.min.toDouble(),
+            max: widget.max.toDouble(),
+            divisions: (widget.max - widget.min) ~/ widget.step,
+            activeColor: C.yellow,
+            inactiveColor: C.sand,
+            onChanged: (v) => setState(() => _v = v),
+            onChangeEnd: (v) => widget.onEnd(v.round()),
+          ),
+        ],
+      );
+}
