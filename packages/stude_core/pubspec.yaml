@@ -1,0 +1,11 @@
+name: stude_core
+description: Pure-Dart core logic for Stude - focus engine, study log, Dumpy moods, roadmap, planner, paper trends, notice classifier. No Flutter dependency.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.5.0
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0

@@ -1,0 +1,26 @@
+# Stude
+
+An offline-first CBSE study companion for Android (classes 8 to 12), with a
+study buddy called **Dumpy**. Focus timer with a lock screen, GitHub-style
+activity map, a roadmap you can customise, a dashboard of where the marks are,
+and official CBSE notices and PDFs inside the app.
+
+No login. No personal data. No chatbot.
+
+## Layout
+
+```
+packages/stude_core/   pure Dart logic + tests (start here)
+supabase/migrations/   public read-only content schema
+docs/ARCHITECTURE.md   decisions, Dumpy moods, screens, design direction
+```
+
+## Run the core tests
+
+```
+cd packages/stude_core
+dart pub get
+dart test
+```
+
+Needs the Dart SDK 3.5 or newer (it comes with Flutter).

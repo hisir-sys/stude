@@ -1,0 +1,21 @@
+.dart_tool/
+.packages
+build/
+pubspec.lock
+*.iml
+.idea/
+.vscode/
+.DS_Store
+
+# Flutter / Android (for when the app is added)
+.flutter-plugins
+.flutter-plugins-dependencies
+android/.gradle/
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
+
+# secrets
+.env
+.env.*
