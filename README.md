@@ -41,5 +41,5 @@ Supabase project `stude` (ap-south-1). Schema is in `supabase/migrations/0001_co
 
 ## Scraper
 
-`scraper/` reads the CBSE Academic circulars page and upserts into `notices`. It never deletes, and a run that finds nothing (or far less than we hold) is logged as failed and writes nothing. A GitHub Action runs it every 6 hours. Add repo secrets `SUPABASE_URL` and `SUPABASE_SERVICE_KEY` (service role key, never put it in the app).
+`scraper/scrape.py` reads the CBSE Academic circulars page into `notices`; `scraper/scrape_docs.py` reads sample papers, marking schemes (classes 10 and 12 pages) and syllabus (9-12) into `documents`. It never deletes, and a run that finds nothing (or far less than we hold) is logged as failed and writes nothing. A GitHub Action runs it every 6 hours. Add repo secrets `SUPABASE_URL` and `SUPABASE_SERVICE_KEY` (service role key, never put it in the app).
 Test locally: `cd scraper && pip install -r requirements.txt pytest && pytest && python scrape.py --dry-run`
