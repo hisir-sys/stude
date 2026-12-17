@@ -5,6 +5,8 @@ import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stude_core/stude_core.dart';
 
+import '../data/content_repo.dart';
+
 import '../data/sample_content.dart';
 import '../strings.dart';
 
@@ -13,12 +15,18 @@ typedef TopicRef = ({Subject subject, Chapter chapter, Topic topic});
 /// All app state. Everything is saved on the phone only (shared_preferences);
 /// nothing about the student leaves the device.
 class AppState extends ChangeNotifier with WidgetsBindingObserver {
-  AppState._(this._prefs, this.clock) : engine = FocusEngine(clock: clock);
+  AppState._(this._prefs, this.clock)
+      : engine = FocusEngine(clock: clock),
+        content = ContentRepo(_prefs);
+
+  final ContentRepo content;
 
   static Future<AppState> create() async {
     final prefs = await SharedPreferences.getInstance();
     final s = AppState._(prefs, const SystemClock());
     s._load();
+    s.content.loadCache();
+    s.content.refresh().then((_) => s.notifyListeners());
     WidgetsBinding.instance.addObserver(s);
     s._ticker = Timer.periodic(const Duration(seconds: 1), (_) => s._onTick());
     return s;
@@ -276,6 +284,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       _roadmapChanged(roadmap.rateChapter(chapterId, r));
 
   // ---- settings ----------------------------------------------------------
+
+  Future<void> refreshContent() async {
+    await content.refresh();
+    notifyListeners();
+  }
 
   void setLang(String l) {
     lang = l;

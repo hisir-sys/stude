@@ -34,3 +34,7 @@ cd app && flutter create --platforms=android . && flutter pub get && flutter run
 ```
 
 Then add the Kotlin snippet from `docs/ANDROID_LOCK.md`. Roadmap content is sample data.
+
+## Backend
+
+Supabase project `stude` (ap-south-1). Schema is in `supabase/migrations/0001_content_schema.sql` and is already applied. Tables are read-only to the app through the publishable key (RLS). Notices and documents are empty until the scraper exists; the app shows empty states and caches whatever it last fetched.

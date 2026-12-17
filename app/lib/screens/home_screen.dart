@@ -8,6 +8,9 @@ import '../widgets/charts.dart';
 import '../widgets/common.dart';
 import '../widgets/dumpy.dart';
 import 'dumpy_gallery_screen.dart';
+import 'library_screen.dart';
+import 'notices_screen.dart';
+import 'plan_screen.dart';
 import 'settings_screen.dart';
 
 /// Home, modelled on the journal reference: greeting, week strip, big yellow
@@ -86,6 +89,19 @@ class HomeScreen extends StatelessWidget {
                   isToday: addDays(monday, i) == dateOnly(now),
                   studied: week[i] > 0,
                 ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          Row(
+            children: [
+              _Shortcut(Icons.campaign_rounded, s.t('notices'), C.pink,
+                  () => _go(context, const NoticesScreen())),
+              const SizedBox(width: 8),
+              _Shortcut(Icons.folder_rounded, s.t('library'), C.lilac,
+                  () => _go(context, const LibraryScreen())),
+              const SizedBox(width: 8),
+              _Shortcut(Icons.event_note_rounded, s.t('plan'), C.sand,
+                  () => _go(context, const PlanScreen())),
             ],
           ),
           const SizedBox(height: 22),
@@ -524,6 +540,43 @@ class _Counter extends StatelessWidget {
             Text('$value', style: ts(20, w: FontWeight.w800)),
             Text(label, style: ts(11.5, w: FontWeight.w500, c: C.mute)),
           ],
+        ),
+      );
+}
+
+
+void _go(BuildContext context, Widget w) =>
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => w));
+
+class _Shortcut extends StatelessWidget {
+  const _Shortcut(this.icon, this.label, this.color, this.onTap);
+
+  final IconData icon;
+  final String label;
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Expanded(
+        child: GestureDetector(
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: BorderRadius.circular(22),
+            ),
+            child: Column(
+              children: [
+                Icon(icon, size: 22),
+                const SizedBox(height: 4),
+                Text(label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: ts(12, w: FontWeight.w600)),
+              ],
+            ),
+          ),
         ),
       );
 }
