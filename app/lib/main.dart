@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'screens/onboarding_screen.dart';
 import 'screens/shell.dart';
 import 'state/app_state.dart';
 import 'theme.dart';
@@ -20,6 +21,14 @@ class StudeApp extends StatelessWidget {
         title: 'Stude',
         debugShowCheckedModeBanner: false,
         theme: studeTheme(),
-        home: const HomeShell(),
+        home: const _Gate(),
       );
+}
+
+class _Gate extends StatelessWidget {
+  const _Gate();
+
+  @override
+  Widget build(BuildContext context) =>
+      AppScope.of(context).onboarded ? const HomeShell() : const OnboardingScreen();
 }

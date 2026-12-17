@@ -19,3 +19,5 @@ android/key.properties
 # secrets
 .env
 .env.*
+__pycache__/
+.pytest_cache/

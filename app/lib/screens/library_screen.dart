@@ -4,7 +4,7 @@ import '../data/content_repo.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
-import 'notices_screen.dart';
+import 'pdf_screen.dart';
 
 const _kinds = [
   'book',
@@ -107,7 +107,7 @@ class _KindScreen extends StatelessWidget {
             ),
           for (final d in docs)
             GestureDetector(
-              onTap: () => openUrl(d.url),
+              onTap: () => openPdf(context, d.title, d.url),
               child: Container(
                 margin: const EdgeInsets.only(bottom: 10),
                 padding: const EdgeInsets.all(16),

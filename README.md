@@ -38,3 +38,8 @@ Then add the Kotlin snippet from `docs/ANDROID_LOCK.md`. Roadmap content is samp
 ## Backend
 
 Supabase project `stude` (ap-south-1). Schema is in `supabase/migrations/0001_content_schema.sql` and is already applied. Tables are read-only to the app through the publishable key (RLS). Notices and documents are empty until the scraper exists; the app shows empty states and caches whatever it last fetched.
+
+## Scraper
+
+`scraper/` reads the CBSE Academic circulars page and upserts into `notices`. It never deletes, and a run that finds nothing (or far less than we hold) is logged as failed and writes nothing. A GitHub Action runs it every 6 hours. Add repo secrets `SUPABASE_URL` and `SUPABASE_SERVICE_KEY` (service role key, never put it in the app).
+Test locally: `cd scraper && pip install -r requirements.txt pytest && pytest && python scrape.py --dry-run`

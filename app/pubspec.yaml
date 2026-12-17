@@ -13,6 +13,8 @@ dependencies:
   wakelock_plus: ^1.2.8
   http: ^1.2.2
   url_launcher: ^6.3.0
+  pdfx: ^2.9.0
+  path_provider: ^2.1.4
   stude_core:
     path: ../packages/stude_core
 

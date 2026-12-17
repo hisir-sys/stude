@@ -92,6 +92,29 @@ class SettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           StudeCard(
+            child: Row(
+              children: [
+                Expanded(
+                    child: Text(s.t('class_label'),
+                        style: ts(15, w: FontWeight.w600))),
+                DropdownButton<int>(
+                  value: s.classLevel,
+                  underline: const SizedBox(),
+                  items: [
+                    for (final c in const [8, 9, 10, 11, 12])
+                      DropdownMenuItem(value: c, child: Text('$c')),
+                  ],
+                  onChanged: (v) {
+                    if (v != null) {
+                      s.completeOnboarding(classLevel: v, stream: s.stream ?? 'science');
+                    }
+                  },
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          StudeCard(
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () async {

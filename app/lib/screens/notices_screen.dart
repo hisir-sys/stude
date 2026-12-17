@@ -5,6 +5,7 @@ import '../data/content_repo.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import 'pdf_screen.dart';
 
 Future<void> openUrl(String url) async {
   try {
@@ -46,7 +47,7 @@ class NoticesScreen extends StatelessWidget {
               ),
             for (var i = 0; i < list.length; i++)
               GestureDetector(
-                onTap: () => openUrl(list[i].pdfUrl),
+                onTap: () => openPdf(context, list[i].title, list[i].pdfUrl),
                 child: Container(
                   margin: const EdgeInsets.only(bottom: 10),
                   padding: const EdgeInsets.all(16),

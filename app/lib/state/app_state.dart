@@ -43,6 +43,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   String lang = 'en';
   int classLevel = 10;
+  String? stream;
+  bool onboarded = false;
   int dailyGoalMinutes = 120;
   DateTime examDate = DateTime(2027, 2, 16);
   late DateTime startDate;
@@ -55,6 +57,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   void _load() {
     lang = _prefs.getString('lang') ?? 'en';
     classLevel = _prefs.getInt('class') ?? 10;
+    stream = _prefs.getString('stream');
+    onboarded = _prefs.getBool('onboarded') ?? false;
     dailyGoalMinutes = _prefs.getInt('goal') ?? 120;
     final ex = _prefs.getInt('exam');
     if (ex != null) examDate = DateTime.fromMillisecondsSinceEpoch(ex);
@@ -287,6 +291,20 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> refreshContent() async {
     await content.refresh();
+    notifyListeners();
+  }
+
+  void completeOnboarding({required int classLevel, String? stream}) {
+    this.classLevel = classLevel;
+    this.stream = classLevel >= 11 ? stream : null;
+    onboarded = true;
+    _prefs.setInt('class', classLevel);
+    if (this.stream == null) {
+      _prefs.remove('stream');
+    } else {
+      _prefs.setString('stream', this.stream!);
+    }
+    _prefs.setBool('onboarded', true);
     notifyListeners();
   }
 
