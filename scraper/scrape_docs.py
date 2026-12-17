@@ -14,7 +14,9 @@ from bs4 import BeautifulSoup
 from scrape import UA, clean, sb
 
 SQP_PAGES = {
+    9: "https://cbseacademic.nic.in/SQP_CLASSIX_2026-27.html",
     10: "https://cbseacademic.nic.in/SQP_CLASSX_2026-27.html",
+    11: "https://cbseacademic.nic.in/SQP_CLASSXI_2026-27.html",
     12: "https://cbseacademic.nic.in/SQP_CLASSXII_2026-27.html",
 }
 SYLLABUS_PAGE = "https://cbseacademic.nic.in/curriculum_2027.html"

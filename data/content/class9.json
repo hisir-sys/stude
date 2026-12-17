@@ -1,0 +1,659 @@
+{
+ "class": 9,
+ "source_note": "CBSE Curriculum 2026-27 (Secondary Part 1, Class IX): https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf, https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf, https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf, https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1IX_2026-27.pdf, https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_SecP1IX_2026-27.pdf",
+ "subjects": [
+  {
+   "id": "math",
+   "name": "Mathematics",
+   "name_hi": "गणित",
+   "pdf_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1IX_2026-27.pdf",
+   "total_marks": 80,
+   "chapters": [
+    {
+     "name": "Number System",
+     "unit": "Number System",
+     "unit_marks": 7,
+     "topics": [
+      "Rational numbers and the number line",
+      "Density and finding rationals between two rationals",
+      "Decimal representation",
+      "Irrational numbers, including proofs that √2 and √3 are irrational",
+      "The square root spiral"
+     ]
+    },
+    {
+     "name": "Introduction to Polynomials",
+     "unit": "Algebra",
+     "unit_marks": 20,
+     "topics": [
+      "Algebraic expressions and polynomials",
+      "Degree",
+      "Linear polynomials and applications",
+      "Linear patterns, growth and decay",
+      "Slope and y-intercept of y = ax + b"
+     ]
+    },
+    {
+     "name": "Sequences and Progressions",
+     "unit": "Algebra",
+     "unit_marks": 20,
+     "topics": [
+      "Sequences",
+      "Explicit and recursive rules",
+      "Arithmetic progressions (nth term, visualisation, sum of first n natural numbers)",
+      "Geometric progressions (nth term, visualisation, fractals)",
+      "Tower of Hanoi"
+     ]
+    },
+    {
+     "name": "Exploring Algebraic Identities",
+     "unit": "Algebra",
+     "unit_marks": 20,
+     "topics": [
+      "Identities and their geometric models",
+      "Factorisation using identities",
+      "Factorising quadratics with and without algebra tiles",
+      "Finding new identities",
+      "Simplifying rational expressions"
+     ]
+    },
+    {
+     "name": "Linear Equations in Two Variables",
+     "unit": "Algebra",
+     "unit_marks": 20,
+     "topics": [
+      "Solutions and graphs",
+      "Slope-intercept form",
+      "Pairs of linear equations solved graphically, by substitution and by elimination",
+      "Consistency and inconsistency",
+      "Contextual problems"
+     ]
+    },
+    {
+     "name": "Coordinate Geometry",
+     "unit": "Coordinate Geometry",
+     "unit_marks": 4,
+     "topics": [
+      "History",
+      "The 2-D Cartesian system",
+      "Distance between two points",
+      "Midpoint of a line segment"
+     ]
+    },
+    {
+     "name": "Introduction to Euclid's Geometry: Axioms and Postulates",
+     "unit": "Geometry",
+     "unit_marks": 25,
+     "topics": [
+      "History of geometry",
+      "The Sulbasutra square construction",
+      "Euclid's definitions",
+      "Axioms and postulates",
+      "Parallelism"
+     ]
+    },
+    {
+     "name": "Lines and Angles",
+     "unit": "Geometry",
+     "unit_marks": 25,
+     "topics": [
+      "Rays and angles",
+      "Angle measures",
+      "Intersecting lines",
+      "Pairs of angles",
+      "Theorems on intersecting and parallel lines"
+     ]
+    },
+    {
+     "name": "Triangles: Congruence Theorems",
+     "unit": "Geometry",
+     "unit_marks": 25,
+     "topics": [
+      "Rigidity of triangles",
+      "Congruence conditions (SAS, SSS, ASA, RHS, AAS)",
+      "Isosceles triangle properties",
+      "Propositions and converses",
+      "Why SSA is not generally valid"
+     ]
+    },
+    {
+     "name": "4-gons (Quadrilaterals)",
+     "unit": "Geometry",
+     "unit_marks": 25,
+     "topics": [
+      "Properties and characterisations of parallelograms",
+      "Midpoint theorem and its converse",
+      "Medians of a triangle",
+      "Symmetry and tiling"
+     ]
+    },
+    {
+     "name": "Circles",
+     "unit": "Geometry",
+     "unit_marks": 25,
+     "topics": [
+      "Terms (chord, arc, segment, sector)",
+      "Circumcircle and circumcentre",
+      "Chords and their distances from the centre",
+      "Angles subtended by arcs",
+      "Cyclic quadrilaterals and concyclic points"
+     ]
+    },
+    {
+     "name": "Area and Perimeter",
+     "unit": "Mensuration",
+     "unit_marks": 14,
+     "topics": [
+      "Perimeter",
+      "π and its irrationality",
+      "Circumference and arc length",
+      "Areas of rectangles, parallelograms and triangles",
+      "Heron's formula",
+      "Squaring a rectangle",
+      "Area of a circle and sector",
+      "Brahmagupta's formula for cyclic quadrilaterals"
+     ]
+    },
+    {
+     "name": "Surface Area and Volume",
+     "unit": "Mensuration",
+     "unit_marks": 14,
+     "topics": [
+      "Cuboids and cubes",
+      "Cylinders",
+      "Cones",
+      "Pyramids",
+      "Spheres and hemispheres"
+     ]
+    },
+    {
+     "name": "Statistics",
+     "unit": "Statistics and Probability",
+     "unit_marks": 10,
+     "topics": [
+      "Graphical representation of data, including stacked and 100% stacked bar graphs",
+      "Mean, median and mode",
+      "Weighted average"
+     ]
+    },
+    {
+     "name": "Introduction to Probability",
+     "unit": "Statistics and Probability",
+     "unit_marks": 10,
+     "topics": [
+      "Randomness",
+      "The probability scale",
+      "Empirical and theoretical probability",
+      "Sample spaces and events",
+      "Tree diagrams and tables"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "science",
+   "name": "Science",
+   "name_hi": "विज्ञान",
+   "pdf_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/ScienceSt_SecP1_2026-27.pdf",
+   "total_marks": 80,
+   "chapters": [
+    {
+     "name": "Cell",
+     "unit": "World of Living",
+     "unit_marks": 27,
+     "topics": [
+      "Discovery of the cell",
+      "Plant and animal cells",
+      "Prokaryotic and eukaryotic cells",
+      "Cell as a structural and functional unit",
+      "Key organelles",
+      "Cell membrane permeability",
+      "Cell division and cancer",
+      "Recent advances in cell biology"
+     ]
+    },
+    {
+     "name": "Tissues",
+     "unit": "World of Living",
+     "unit_marks": 27,
+     "topics": [
+      "Levels of organisation",
+      "Plant tissues (meristematic and permanent)",
+      "Animal tissues (epithelial, connective, muscular, nervous)",
+      "Musculoskeletal system",
+      "Care of muscles and joints"
+     ]
+    },
+    {
+     "name": "Reproduction",
+     "unit": "World of Living",
+     "unit_marks": 27,
+     "topics": [
+      "Asexual and sexual reproduction",
+      "Flowering plant reproduction (pollination, fertilisation, seed dispersal)",
+      "Human reproductive systems and reproductive health",
+      "Birth control"
+     ]
+    },
+    {
+     "name": "Diversity",
+     "unit": "World of Living",
+     "unit_marks": 27,
+     "topics": [
+      "Classification",
+      "Five kingdoms",
+      "Major divisions of plants and animals",
+      "Binomial nomenclature",
+      "Viruses"
+     ]
+    },
+    {
+     "name": "Exploring Mixtures and their Separation",
+     "unit": "Matter: Its Nature and Behaviour",
+     "unit_marks": 25,
+     "topics": [
+      "Homogeneous and heterogeneous mixtures",
+      "Solutions, suspensions, colloids",
+      "Concentration of solutions",
+      "Separation techniques (crystallisation, distillation, chromatography, sublimation, centrifugation, coagulation)"
+     ]
+    },
+    {
+     "name": "Structure of an Atom",
+     "unit": "Matter: Its Nature and Behaviour",
+     "unit_marks": 25,
+     "topics": [
+      "Atomic models (Thomson, Rutherford, Bohr)",
+      "Subatomic particles",
+      "Electron distribution",
+      "Symbols",
+      "Valency",
+      "Atomic and mass numbers",
+      "Isotopes",
+      "Isobars"
+     ]
+    },
+    {
+     "name": "Atoms and Molecules",
+     "unit": "Matter: Its Nature and Behaviour",
+     "unit_marks": 25,
+     "topics": [
+      "Conservation of mass",
+      "Constant proportions",
+      "Dalton's theory",
+      "Molecules",
+      "Ionic and covalent compounds",
+      "Chemical formulae",
+      "Molecular and formula unit mass"
+     ]
+    },
+    {
+     "name": "Motion",
+     "unit": "Motion, Force, Work and Sound",
+     "unit_marks": 23,
+     "topics": [
+      "Displacement, velocity, acceleration",
+      "Graphs of motion",
+      "Kinematic equations",
+      "Uniform circular motion"
+     ]
+    },
+    {
+     "name": "Force and Laws of Motion",
+     "unit": "Motion, Force, Work and Sound",
+     "unit_marks": 23,
+     "topics": [
+      "Balanced and unbalanced forces",
+      "Friction",
+      "Newton's three laws"
+     ]
+    },
+    {
+     "name": "Work, Energy and Simple Machines",
+     "unit": "Motion, Force, Work and Sound",
+     "unit_marks": 23,
+     "topics": [
+      "Work",
+      "Work-energy theorem",
+      "Kinetic and potential energy",
+      "Conservation of energy",
+      "Power",
+      "Simple machines and mechanical advantage (pulley, inclined plane, lever)"
+     ]
+    },
+    {
+     "name": "Sound",
+     "unit": "Motion, Force, Work and Sound",
+     "unit_marks": 23,
+     "topics": [
+      "Production and propagation of sound",
+      "Wave characteristics",
+      "Human perception of sound",
+      "Reflection, echoes and echolocation"
+     ]
+    },
+    {
+     "name": "Earth as a System",
+     "unit": "Earth as a System",
+     "unit_marks": 5,
+     "topics": [
+      "Interconnected spheres",
+      "Solar radiation and differential heating",
+      "Winds",
+      "Biogeochemical cycles (water, carbon, nitrogen, oxygen)",
+      "Human impact on Earth's system"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sst",
+   "name": "Social Science",
+   "name_hi": "सामाजिक विज्ञान",
+   "pdf_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1IX_2026-27.pdf",
+   "total_marks": null,
+   "chapters": [
+    {
+     "name": "Understanding Social Science",
+     "unit": "Part 1",
+     "unit_marks": null,
+     "topics": [
+      "Meaning, scope and relevance of Social Science",
+      "Understanding Social Science from an Indian perspective"
+     ]
+    },
+    {
+     "name": "Shaping of the Earth's Surface",
+     "unit": "Part 1",
+     "unit_marks": null,
+     "topics": [
+      "Theory of plate tectonics",
+      "Interior of the Earth",
+      "Weathering and erosion, and agents of gradation (river, waves and currents, wind, glaciers, underground water)",
+      "Landforms and disasters (earthquakes, landslides, avalanches, GLOF, dust storms)"
+     ]
+    },
+    {
+     "name": "Atmosphere and Climate",
+     "unit": "Part 1",
+     "unit_marks": null,
+     "topics": [
+      "Structure and composition",
+      "Elements of weather and climate",
+      "Seasons of India and monsoons",
+      "Climate change",
+      "Floods",
+      "Carbon footprint"
+     ]
+    },
+    {
+     "name": "Early Humans and Beginning of Civilisation",
+     "unit": "Part 1",
+     "unit_marks": null,
+     "topics": [
+      "Cultural development from 2 million years ago",
+      "Early human history and periodisation",
+      "Human ancestors",
+      "Palaeolithic hunter-gatherers",
+      "Mesolithic transition",
+      "Neolithic and farming",
+      "Harappan and contemporary cultures",
+      "Mesopotamian, Egyptian and Chinese civilisations"
+     ]
+    },
+    {
+     "name": "State and Society (up to 1000 CE)",
+     "unit": "Part 1",
+     "unit_marks": null,
+     "topics": [
+      "Vedic Age (geography, texts, rituals, political institutions, social order)",
+      "Administrative structure of early empires",
+      "Quest for knowledge",
+      "Traders, trade routes, guilds, crafts and industries"
+     ]
+    },
+    {
+     "name": "Democracy",
+     "unit": "Part 1",
+     "unit_marks": null,
+     "topics": [
+      "Meaning, features and types of democracy",
+      "Roots of democracy in India",
+      "Challenges to democracy in India",
+      "Democratic systems in the world"
+     ]
+    },
+    {
+     "name": "Elections",
+     "unit": "Part 1",
+     "unit_marks": null,
+     "topics": [
+      "Importance of elections",
+      "Electoral systems",
+      "Delimitation Commission",
+      "Election Commission of India",
+      "Constituency, electoral rolls, enumerators",
+      "Party system in India"
+     ]
+    },
+    {
+     "name": "Building Blocks in Economics",
+     "unit": "Part 1",
+     "unit_marks": null,
+     "topics": [
+      "Scarcity, opportunity cost and choice",
+      "What economists do",
+      "What, how and for whom to produce",
+      "Market, centrally planned and mixed economies",
+      "Welfare economy"
+     ]
+    },
+    {
+     "name": "The Price Puzzle: What Drives the Market",
+     "unit": "Part 1",
+     "unit_marks": null,
+     "topics": [
+      "Laws of demand and supply",
+      "Real-world deviations (necessities, luxury goods, perishables, expectations)",
+      "Price ceilings and market failures (externalities, information asymmetry, public goods)"
+     ]
+    },
+    {
+     "name": "Oceans and Life",
+     "unit": "Part 2",
+     "unit_marks": null,
+     "topics": [
+      "Ocean relief",
+      "Movement of ocean water (waves, tides, currents)",
+      "Marine resources, open seas, navigation, fishing",
+      "Cyclones and tsunamis, early warning systems",
+      "International maritime rules"
+     ]
+    },
+    {
+     "name": "Life on Earth",
+     "unit": "Part 2",
+     "unit_marks": null,
+     "topics": [
+      "Biomes",
+      "Biosphere reserves in India",
+      "Forest and ecotourism",
+      "Forest dwellers and livelihoods",
+      "Forest and wildlife conservation",
+      "Government efforts for forest dwellers"
+     ]
+    },
+    {
+     "name": "Resistance and Resilience (1000-1700 CE)",
+     "unit": "Part 2",
+     "unit_marks": null,
+     "topics": [
+      "Resistance, alliances and confederacies",
+      "Art, architecture, languages and literature",
+      "Bhakti tradition",
+      "Forts and fortifications",
+      "Expansion of the economy and state"
+     ]
+    },
+    {
+     "name": "India and the World-I (1900 BCE-1200 CE)",
+     "unit": "Part 2",
+     "unit_marks": null,
+     "topics": [
+      "Trade with Mesopotamia, Greece, Roman Empire, China and Southeast Asia",
+      "Cultural connections with Greece, Rome, Central Asia, China and Southeast Asia",
+      "Indian Knowledge Systems (medicine, mathematics, astronomy, religion)"
+     ]
+    },
+    {
+     "name": "Authority",
+     "unit": "Part 2",
+     "unit_marks": null,
+     "topics": [
+      "Roots of authority in Kautilya and Shukraniti (danda, nyaya, bala)",
+      "Constitutional status of justice and security",
+      "Citizens, elections and democratic institutions",
+      "Types of authority (functional, sensitive, welfare-oriented)"
+     ]
+    },
+    {
+     "name": "From Ideas to Startups",
+     "unit": "Part 2",
+     "unit_marks": null,
+     "topics": [
+      "Entrepreneurship and business resources",
+      "Case studies",
+      "Creative destruction",
+      "India's startup ecosystem",
+      "Make in India, MSMEs and the unorganised sector",
+      "Stages of starting a business",
+      "Basic accounting concepts"
+     ]
+    },
+    {
+     "name": "Smart Ways to Manage Your Finances",
+     "unit": "Part 2",
+     "unit_marks": null,
+     "topics": [
+      "Personal financial management",
+      "Inflation",
+      "Simple vs. compound interest",
+      "Budgeting",
+      "Savings and investment options",
+      "Risk and insurance",
+      "Personal income tax"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "english",
+   "name": "English (Language & Literature)",
+   "name_hi": "अंग्रेज़ी (भाषा और साहित्य)",
+   "pdf_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1IX_2026-27.pdf",
+   "total_marks": 80,
+   "chapters": [
+    {
+     "name": "Reading Skills (Unseen Passages)",
+     "unit": "Section A: Reading Skills",
+     "unit_marks": 20,
+     "topics": [
+      "R1: Descriptive/discursive passage 400-450 words (10) and case-based passage with data/charts 200-250 words (10)",
+      "R2: Factual/literary passage 400-450 words (12) and case-based passage with verbal inputs 200-250 words (8)"
+     ]
+    },
+    {
+     "name": "Grammar",
+     "unit": "Section B: Writing Skills and Grammar",
+     "unit_marks": 30,
+     "topics": [
+      "Sequence of tenses",
+      "Modal auxiliaries (ability, obligation, permission, possibility, advice)",
+      "Reported speech (statements, questions, commands, requests)",
+      "Type 1 conditionals",
+      "Subject-verb concord",
+      "Determiners",
+      "Noun and relative clauses",
+      "Editing/omission, sentence rearrangement, sentence transformation",
+      "Vocabulary building through context and dictionaries"
+     ]
+    },
+    {
+     "name": "Writing Skills",
+     "unit": "Section B: Writing Skills and Grammar",
+     "unit_marks": 30,
+     "topics": [
+      "Notice or informal invitation / poster, up to 50 words",
+      "Letter to the editor or formal email, 120-150 words",
+      "Factual description, magazine article or speech from cues, 120-150 words",
+      "Descriptive or narrative essay (R1 200-250 words; R2 150-180 words)"
+     ]
+    },
+    {
+     "name": "Language through Literature (Kaveri: Textbook of English for Grade 9)",
+     "unit": "Section C: Language through Literature",
+     "unit_marks": 30,
+     "topics": [
+      "Extract-based questions (drama, prose, poetry)",
+      "Short answers (40-50 words)",
+      "Long answers on extrapolation, theme, plot, character (120-150 words)",
+      "Literary devices: simile, metaphor, imagery, repetition, symbolism, hyperbole, irony, puns, oxymorons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hindi",
+   "name": "Hindi",
+   "name_hi": "हिंदी",
+   "pdf_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_SecP1IX_2026-27.pdf",
+   "total_marks": 80,
+   "chapters": [
+    {
+     "name": "Apathit Bodh (Unseen Comprehension)",
+     "unit": "Section A",
+     "unit_marks": 14,
+     "topics": [
+      "R-1: Prose passage about 200 words (7) and poem about 80-100 words (7)"
+     ]
+    },
+    {
+     "name": "Vyavaharik Vyakaran (Practical Grammar)",
+     "unit": "Section B",
+     "unit_marks": 16,
+     "topics": [
+      "16 of 20 questions answered",
+      "Shabd-nirman: upsarg and pratyay",
+      "Sangya, sarvanam, visheshan, kriya",
+      "Arth ki drishti se vakya-bhed",
+      "Alankar: anupras, yamak, shlesh"
+     ]
+    },
+    {
+     "name": "Pathyapustak (Textbook, NCERT NCF-2023)",
+     "unit": "Section C",
+     "unit_marks": 30,
+     "topics": []
+    },
+    {
+     "name": "Rachnatmak Lekhan (Creative Writing)",
+     "unit": "Section D",
+     "unit_marks": 20,
+     "topics": [
+      "Anuchched, about 120 words (choose 1 of 3)",
+      "Patra, about 100 words",
+      "Samvad, about 80 words",
+      "Suchna, about 80 words"
+     ]
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  "Social Science: PDF says course structure/marks 'will be provided shortly'; unit_marks and total_marks left null. 'unit' is Part 1 (70 h) / Part 2 (55 h).",
+  "Science: chapter numbers were inferred by the extractor (not printed); chapters are listed with the unit marks from the course structure table.",
+  "English: individual lessons/poems not listed in the syllabus (only textbook Kaveri); chapters are the question-paper sections. Marks are for R1/R2 papers (total 80); R1 shown for most details with R2 variants noted.",
+  "Hindi: the Class IX PDF is the R-1/R-2 syllabus, not labelled 'Course A'; prescribed chapters not listed, only textbook (NCERT, NCF 2023). R-2 grammar topics (samanarthi shabd, muhavare, viram chihn, nipat) not included; R-1 used. Section C textbook marks: 30.",
+  "Mathematics Class IX chapter-level marks not given; unit marks used."
+ ]
+}

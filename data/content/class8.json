@@ -1,0 +1,390 @@
+{
+ "class": 8,
+ "source_note": "NCERT textbooks (no CBSE unit-marks for class 8). Maths: Ganita Prakash Part I & II (ncert.nic.in/textbook/pdf/hegp1ps.pdf, hegp2ps.pdf); Science: Curiosity (hecu1ps.pdf); English: Poorvi (hepr1ps.pdf); Social Science chapter list from third-party site lotusarise.com (not verified on ncert.nic.in).",
+ "subjects": [
+  {
+   "id": "math",
+   "name": "Mathematics",
+   "name_hi": "गणित",
+   "pdf_url": "https://ncert.nic.in/textbook/pdf/hegp1ps.pdf",
+   "total_marks": 0,
+   "chapters": [
+    {
+     "name": "A Square and A Cube",
+     "unit": "Part I",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Power Play",
+     "unit": "Part I",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "A Story of Numbers",
+     "unit": "Part I",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Quadrilaterals",
+     "unit": "Part I",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Number Play",
+     "unit": "Part I",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "We Distribute, Yet Things Multiply",
+     "unit": "Part I",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Proportional Reasoning-1",
+     "unit": "Part I",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Fractions in Disguise",
+     "unit": "Part II",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "The Baudhayana-Pythagoras Theorem",
+     "unit": "Part II",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Proportional Reasoning-2",
+     "unit": "Part II",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Exploring Some Geometric Themes",
+     "unit": "Part II",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Tales by Dots and Lines",
+     "unit": "Part II",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Algebra Play",
+     "unit": "Part II",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Area",
+     "unit": "Part II",
+     "unit_marks": 0,
+     "topics": []
+    }
+   ]
+  },
+  {
+   "id": "science",
+   "name": "Science",
+   "name_hi": "विज्ञान",
+   "pdf_url": "https://ncert.nic.in/textbook/pdf/hecu1ps.pdf",
+   "total_marks": 0,
+   "chapters": [
+    {
+     "name": "Exploring the Investigative World of Science",
+     "unit": "",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "The Invisible Living World: Beyond Our Naked Eye",
+     "unit": "",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Health: The Ultimate Treasure",
+     "unit": "",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Electricity: Magnetic and Heating Effects",
+     "unit": "",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Exploring Forces",
+     "unit": "",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Pressure, Winds, Storms, and Cyclones",
+     "unit": "",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Particulate Nature of Matter",
+     "unit": "",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Nature of Matter: Elements, Compounds, and Mixtures",
+     "unit": "",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "The Amazing World of Solutes, Solvents, and Solutions",
+     "unit": "",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Light: Mirrors and Lenses",
+     "unit": "",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Keeping Time with the Skies",
+     "unit": "",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "How Nature Works in Harmony",
+     "unit": "",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Our Home: Earth, a Unique Life Sustaining Planet",
+     "unit": "",
+     "unit_marks": 0,
+     "topics": []
+    }
+   ]
+  },
+  {
+   "id": "sst",
+   "name": "Social Science",
+   "name_hi": "सामाजिक विज्ञान",
+   "pdf_url": "",
+   "total_marks": 0,
+   "chapters": [
+    {
+     "name": "Natural Resources and Their Use",
+     "unit": "Part I",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Reshaping India's Political Map",
+     "unit": "Part I",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "The Rise of the Marathas",
+     "unit": "Part I",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "The Colonial Era in India",
+     "unit": "Part I",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Universal Franchise and India's Electoral System",
+     "unit": "Part I",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "The Parliamentary System: Legislature and Executive",
+     "unit": "Part I",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Factors of Production",
+     "unit": "Part I",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "World Geography: Some Glimpses",
+     "unit": "Part II",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "India's Long Road to Independence",
+     "unit": "Part II",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "A Journey Through Indian Architecture",
+     "unit": "Part II",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "The Role of the Judiciary in Our Society",
+     "unit": "Part II",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Citizenship: Rights and Duties",
+     "unit": "Part II",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Dynamics of Population",
+     "unit": "Part II",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "India's Urban Landscape",
+     "unit": "Part II",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Cultural Currents: 13th to 17th Centuries",
+     "unit": "Part II",
+     "unit_marks": 0,
+     "topics": []
+    }
+   ]
+  },
+  {
+   "id": "english",
+   "name": "English",
+   "name_hi": "अंग्रेज़ी",
+   "pdf_url": "https://ncert.nic.in/textbook/pdf/hepr1ps.pdf",
+   "total_marks": 0,
+   "chapters": [
+    {
+     "name": "The Wit that Won Hearts",
+     "unit": "Wit and Wisdom",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "A Concrete Example",
+     "unit": "Wit and Wisdom",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Wisdom Paves the Way",
+     "unit": "Wit and Wisdom",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "A Tale of Valour: Major Somnath Sharma and the Battle of Badgam",
+     "unit": "Values and Dispositions",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Somebody's Mother",
+     "unit": "Values and Dispositions",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Verghese Kurien: I Too Had A Dream",
+     "unit": "Values and Dispositions",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "The Case of the Fifth Word",
+     "unit": "Mystery and Magic",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "The Magic Brush of Dreams",
+     "unit": "Mystery and Magic",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Spectacular Wonders",
+     "unit": "Mystery and Magic",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "The Cherry Tree",
+     "unit": "Environment",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Harvest Hymn",
+     "unit": "Environment",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Waiting for the Rain",
+     "unit": "Environment",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Feathered Friend",
+     "unit": "Science and Curiosity",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Magnifying Glass",
+     "unit": "Science and Curiosity",
+     "unit_marks": 0,
+     "topics": []
+    },
+    {
+     "name": "Bibha Chowdhuri: The Beam of Light that Lit the Path for Women in Indian Science",
+     "unit": "Science and Curiosity",
+     "unit_marks": 0,
+     "topics": []
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  "Official ncert.nic.in PDF code for class 8 Social Science 'Exploring Society: India and Beyond' not verified; chapter list taken from third-party lotusarise.com.",
+  "Topics per chapter not fetched (empty).",
+  "Chapter order in Part II of Social Science per third-party source; not verified against NCERT PDF.",
+  "Hindi/other-language class 8 books not covered."
+ ]
+}

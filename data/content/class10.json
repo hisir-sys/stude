@@ -1,0 +1,828 @@
+{
+ "class": 10,
+ "source_note": "CBSE Curriculum 2026-27 (Secondary Part 1, Class X): https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf, https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf, https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf, https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1_2026-27.pdf, https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_A_SecP1_2026-27.pdf",
+ "subjects": [
+  {
+   "id": "math",
+   "name": "Mathematics",
+   "name_hi": "गणित",
+   "pdf_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Maths_SecP1X_2026-27.pdf",
+   "total_marks": 80,
+   "chapters": [
+    {
+     "name": "Real Numbers",
+     "unit": "Number Systems",
+     "unit_marks": 6,
+     "topics": [
+      "Fundamental Theorem of Arithmetic (statement, with examples)",
+      "Proofs of irrationality of √2, √3, √5"
+     ]
+    },
+    {
+     "name": "Polynomials",
+     "unit": "Algebra",
+     "unit_marks": 20,
+     "topics": [
+      "Zeros of a polynomial",
+      "Relationship between zeros and coefficients of quadratic polynomials"
+     ]
+    },
+    {
+     "name": "Pair of Linear Equations in Two Variables",
+     "unit": "Algebra",
+     "unit_marks": 20,
+     "topics": [
+      "Graphical solution",
+      "Consistency and inconsistency",
+      "Algebraic conditions for number of solutions",
+      "Substitution and elimination methods",
+      "Simple situational problems"
+     ]
+    },
+    {
+     "name": "Quadratic Equations",
+     "unit": "Algebra",
+     "unit_marks": 20,
+     "topics": [
+      "Standard form",
+      "Real roots by factorisation and quadratic formula",
+      "Discriminant and nature of roots",
+      "Situational problems"
+     ]
+    },
+    {
+     "name": "Arithmetic Progressions",
+     "unit": "Algebra",
+     "unit_marks": 20,
+     "topics": [
+      "Motivation",
+      "nth term and sum of first n terms",
+      "Real-life applications"
+     ]
+    },
+    {
+     "name": "Coordinate Geometry",
+     "unit": "Coordinate Geometry",
+     "unit_marks": 6,
+     "topics": [
+      "Review",
+      "Distance formula",
+      "Section formula (internal division)"
+     ]
+    },
+    {
+     "name": "Triangles",
+     "unit": "Geometry",
+     "unit_marks": 15,
+     "topics": [
+      "Similar triangles",
+      "Proof of Basic Proportionality Theorem and its converse",
+      "Similarity criteria (stated without proof)"
+     ]
+    },
+    {
+     "name": "Circles",
+     "unit": "Geometry",
+     "unit_marks": 15,
+     "topics": [
+      "Tangent at point of contact",
+      "Tangent is perpendicular to radius at point of contact",
+      "Tangents from an external point are equal"
+     ]
+    },
+    {
+     "name": "Introduction to Trigonometry",
+     "unit": "Trigonometry",
+     "unit_marks": 12,
+     "topics": [
+      "Trigonometric ratios of acute angles",
+      "Ratios at 0° and 90°",
+      "Values for 30°, 45°, 60°",
+      "Relationships between ratios"
+     ]
+    },
+    {
+     "name": "Trigonometric Identities",
+     "unit": "Trigonometry",
+     "unit_marks": 12,
+     "topics": [
+      "Proof and application of sin²A + cos²A = 1",
+      "Simple identities"
+     ]
+    },
+    {
+     "name": "Heights and Distances",
+     "unit": "Trigonometry",
+     "unit_marks": 12,
+     "topics": [
+      "Angles of elevation and depression (30°, 45°, 60° only",
+      "no more than two right triangles)"
+     ]
+    },
+    {
+     "name": "Areas Related to Circles",
+     "unit": "Mensuration",
+     "unit_marks": 10,
+     "topics": [
+      "Areas of sectors and segments (central angles of 60°, 90°, 120°)",
+      "Perimeter and circumference problems"
+     ]
+    },
+    {
+     "name": "Surface Areas and Volumes",
+     "unit": "Mensuration",
+     "unit_marks": 10,
+     "topics": [
+      "Combinations of any two of cubes, cuboids, spheres, hemispheres, right circular cylinders/cones"
+     ]
+    },
+    {
+     "name": "Statistics",
+     "unit": "Statistics and Probability",
+     "unit_marks": 11,
+     "topics": [
+      "Mean, median and mode of grouped data"
+     ]
+    },
+    {
+     "name": "Probability",
+     "unit": "Statistics and Probability",
+     "unit_marks": 11,
+     "topics": [
+      "Classical definition",
+      "Simple problems"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "science",
+   "name": "Science",
+   "name_hi": "विज्ञान",
+   "pdf_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Science_SecP1_2026-27.pdf",
+   "total_marks": 80,
+   "chapters": [
+    {
+     "name": "Chemical Reactions and Equations",
+     "unit": "Chemical Substances: Nature and Behaviour",
+     "unit_marks": 25,
+     "topics": [
+      "Chemical reactions",
+      "Chemical equations",
+      "Balanced equations",
+      "Types of reactions (combination, decomposition, displacement, double displacement, precipitation, endothermic and exothermic, oxidation and reduction)"
+     ]
+    },
+    {
+     "name": "Periodic Classification of Elements",
+     "unit": "Chemical Substances: Nature and Behaviour",
+     "unit_marks": 25,
+     "topics": [
+      "Formative assessment only (not in year-end exam)"
+     ]
+    },
+    {
+     "name": "Acids, Bases and Salts",
+     "unit": "Chemical Substances: Nature and Behaviour",
+     "unit_marks": 25,
+     "topics": [
+      "Formative assessment only (not in year-end exam)"
+     ]
+    },
+    {
+     "name": "Metals and Non-metals",
+     "unit": "Chemical Substances: Nature and Behaviour",
+     "unit_marks": 25,
+     "topics": [
+      "Formative assessment only (not in year-end exam)"
+     ]
+    },
+    {
+     "name": "Carbon and its Compounds",
+     "unit": "Chemical Substances: Nature and Behaviour",
+     "unit_marks": 25,
+     "topics": [
+      "Formative assessment only (not in year-end exam)"
+     ]
+    },
+    {
+     "name": "Life Processes",
+     "unit": "World of Living",
+     "unit_marks": 25,
+     "topics": [
+      "Basic concepts of nutrition, respiration, transport and excretion in plants and animals"
+     ]
+    },
+    {
+     "name": "Control and Coordination",
+     "unit": "World of Living",
+     "unit_marks": 25,
+     "topics": [
+      "Tropic movements",
+      "Plant hormones",
+      "Nervous system",
+      "Voluntary, involuntary and reflex actions",
+      "Animal hormones"
+     ]
+    },
+    {
+     "name": "Reproduction",
+     "unit": "World of Living",
+     "unit_marks": 25,
+     "topics": [
+      "Asexual and sexual reproduction",
+      "Reproductive health",
+      "Family planning",
+      "Safe sex and HIV/AIDS",
+      "Child bearing and women's health"
+     ]
+    },
+    {
+     "name": "Heredity",
+     "unit": "World of Living",
+     "unit_marks": 25,
+     "topics": [
+      "Mendel's laws of inheritance",
+      "Sex determination"
+     ]
+    },
+    {
+     "name": "Evolution",
+     "unit": "World of Living",
+     "unit_marks": 25,
+     "topics": [
+      "Formative assessment only (not in year-end exam)"
+     ]
+    },
+    {
+     "name": "Reflection by Curved Surfaces",
+     "unit": "Natural Phenomena",
+     "unit_marks": 12,
+     "topics": [
+      "Spherical mirrors",
+      "Centre of curvature, principal axis and focus",
+      "Focal length",
+      "Mirror formula",
+      "Magnification"
+     ]
+    },
+    {
+     "name": "Refraction",
+     "unit": "Natural Phenomena",
+     "unit_marks": 12,
+     "topics": [
+      "Laws of refraction",
+      "Refractive index"
+     ]
+    },
+    {
+     "name": "Refraction by Spherical Lenses",
+     "unit": "Natural Phenomena",
+     "unit_marks": 12,
+     "topics": [
+      "Image formation",
+      "Lens formula",
+      "Magnification",
+      "Power of a lens"
+     ]
+    },
+    {
+     "name": "The Eye and Applications of Mirrors and Lenses",
+     "unit": "Natural Phenomena",
+     "unit_marks": 12,
+     "topics": [
+      "The eye",
+      "Defects of vision and their correction",
+      "Applications of mirrors and lenses"
+     ]
+    },
+    {
+     "name": "Prism, Dispersion and Scattering of Light",
+     "unit": "Natural Phenomena",
+     "unit_marks": 12,
+     "topics": [
+      "Prism",
+      "Dispersion",
+      "Scattering of light",
+      "Everyday applications"
+     ]
+    },
+    {
+     "name": "Electric Current and Resistance",
+     "unit": "Effects of Current",
+     "unit_marks": 13,
+     "topics": [
+      "Electric current",
+      "Potential difference",
+      "Ohm's law",
+      "Resistance",
+      "Resistivity and factors affecting resistance"
+     ]
+    },
+    {
+     "name": "Series and Parallel Combinations of Resistors",
+     "unit": "Effects of Current",
+     "unit_marks": 13,
+     "topics": [
+      "Series and parallel combinations",
+      "Applications"
+     ]
+    },
+    {
+     "name": "Heating Effect of Electric Current",
+     "unit": "Effects of Current",
+     "unit_marks": 13,
+     "topics": [
+      "Heating effect and its applications",
+      "Electric power",
+      "Relations between P, V, I and R"
+     ]
+    },
+    {
+     "name": "Magnetic Effects of Electric Current",
+     "unit": "Effects of Current",
+     "unit_marks": 13,
+     "topics": [
+      "Magnetic field and field lines",
+      "Field due to straight conductor, coil and solenoid",
+      "Force on a current-carrying conductor",
+      "Fleming's left-hand rule",
+      "Direct and alternating current",
+      "Frequency of AC",
+      "Advantages of AC",
+      "Domestic circuits"
+     ]
+    },
+    {
+     "name": "Electric Motor, Electromagnetic Induction and Generator",
+     "unit": "Effects of Current",
+     "unit_marks": 13,
+     "topics": [
+      "Formative assessment only (not in year-end exam)"
+     ]
+    },
+    {
+     "name": "Our Environment",
+     "unit": "Natural Resources",
+     "unit_marks": 5,
+     "topics": [
+      "Ecosystem",
+      "Environmental problems",
+      "Ozone depletion",
+      "Waste production and solutions",
+      "Biodegradable and non-biodegradable substances"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sst",
+   "name": "Social Science",
+   "name_hi": "सामाजिक विज्ञान",
+   "pdf_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/SocialScience_SecP1X_2026-27.pdf",
+   "total_marks": 80,
+   "chapters": [
+    {
+     "name": "The Rise of Nationalism in Europe",
+     "unit": "History (India and the Contemporary World-II)",
+     "unit_marks": 20,
+     "topics": []
+    },
+    {
+     "name": "Nationalism in India",
+     "unit": "History (India and the Contemporary World-II)",
+     "unit_marks": 20,
+     "topics": []
+    },
+    {
+     "name": "The Making of a Global World",
+     "unit": "History (India and the Contemporary World-II)",
+     "unit_marks": 20,
+     "topics": [
+      "The pre-modern world (board exam covers 1 to 1.3, through 'Conquest, disease and trade')",
+      "The 19th century (1815-1914)",
+      "The inter-war economy",
+      "Rebuilding the world economy after the war (up to end of Bretton Woods and beginning of 'Globalisation')"
+     ]
+    },
+    {
+     "name": "The Age of Industrialisation",
+     "unit": "History (India and the Contemporary World-II)",
+     "unit_marks": 20,
+     "topics": [
+      "Periodic assessment only"
+     ]
+    },
+    {
+     "name": "Print Culture and the Modern World",
+     "unit": "History (India and the Contemporary World-II)",
+     "unit_marks": 20,
+     "topics": []
+    },
+    {
+     "name": "Resources and Development",
+     "unit": "Geography (Contemporary India-II)",
+     "unit_marks": 20,
+     "topics": []
+    },
+    {
+     "name": "Forest and Wildlife Resources",
+     "unit": "Geography (Contemporary India-II)",
+     "unit_marks": 20,
+     "topics": []
+    },
+    {
+     "name": "Water Resources",
+     "unit": "Geography (Contemporary India-II)",
+     "unit_marks": 20,
+     "topics": []
+    },
+    {
+     "name": "Agriculture",
+     "unit": "Geography (Contemporary India-II)",
+     "unit_marks": 20,
+     "topics": []
+    },
+    {
+     "name": "Minerals and Energy Resources",
+     "unit": "Geography (Contemporary India-II)",
+     "unit_marks": 20,
+     "topics": []
+    },
+    {
+     "name": "Manufacturing Industries",
+     "unit": "Geography (Contemporary India-II)",
+     "unit_marks": 20,
+     "topics": []
+    },
+    {
+     "name": "Lifelines of National Economy",
+     "unit": "Geography (Contemporary India-II)",
+     "unit_marks": 20,
+     "topics": [
+      "Only map pointing is evaluated in the board exam"
+     ]
+    },
+    {
+     "name": "Power-sharing",
+     "unit": "Political Science (Democratic Politics-II)",
+     "unit_marks": 20,
+     "topics": []
+    },
+    {
+     "name": "Federalism",
+     "unit": "Political Science (Democratic Politics-II)",
+     "unit_marks": 20,
+     "topics": []
+    },
+    {
+     "name": "Gender, Religion and Caste",
+     "unit": "Political Science (Democratic Politics-II)",
+     "unit_marks": 20,
+     "topics": []
+    },
+    {
+     "name": "Political Parties",
+     "unit": "Political Science (Democratic Politics-II)",
+     "unit_marks": 20,
+     "topics": []
+    },
+    {
+     "name": "Outcomes of Democracy",
+     "unit": "Political Science (Democratic Politics-II)",
+     "unit_marks": 20,
+     "topics": []
+    },
+    {
+     "name": "Development",
+     "unit": "Economics (Understanding Economic Development)",
+     "unit_marks": 20,
+     "topics": []
+    },
+    {
+     "name": "Sectors of the Indian Economy",
+     "unit": "Economics (Understanding Economic Development)",
+     "unit_marks": 20,
+     "topics": []
+    },
+    {
+     "name": "Money and Credit",
+     "unit": "Economics (Understanding Economic Development)",
+     "unit_marks": 20,
+     "topics": []
+    },
+    {
+     "name": "Globalisation and the Indian Economy",
+     "unit": "Economics (Understanding Economic Development)",
+     "unit_marks": 20,
+     "topics": [
+      "What is Globalisation?",
+      "Factors that have enabled Globalisation",
+      "Production across countries; Chinese toys in India; World Trade Organisation; The Struggle for a Fair Globalisation (interdisciplinary project work, not board-exam content)"
+     ]
+    },
+    {
+     "name": "Consumer Rights",
+     "unit": "Economics (Understanding Economic Development)",
+     "unit_marks": 20,
+     "topics": [
+      "Project work"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "english",
+   "name": "English (Language & Literature)",
+   "name_hi": "अंग्रेज़ी (भाषा और साहित्य)",
+   "pdf_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/English_LL_SecP1_2026-27.pdf",
+   "total_marks": 80,
+   "chapters": [
+    {
+     "name": "Reading Comprehension",
+     "unit": "Reading",
+     "unit_marks": 20,
+     "topics": [
+      "Discursive passage, 400-450 words (10 marks)",
+      "Case-based factual passage with visual data, 200-250 words (10 marks)"
+     ]
+    },
+    {
+     "name": "Grammar",
+     "unit": "Writing Skills and Grammar",
+     "unit_marks": 20,
+     "topics": [
+      "Determiners",
+      "Tenses",
+      "Modals",
+      "Subject-verb concord",
+      "Reported speech: commands and requests, statements, questions",
+      "Spelling, punctuation and grammar in context"
+     ]
+    },
+    {
+     "name": "Writing",
+     "unit": "Writing Skills and Grammar",
+     "unit_marks": 20,
+     "topics": [
+      "Formal letter, 100-120 words (5 marks)",
+      "Analytical paragraph on a map, chart, graph or cues, 100-120 words (5 marks)"
+     ]
+    },
+    {
+     "name": "A Letter to God (First Flight, prose/play)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Nelson Mandela: Long Walk to Freedom (First Flight, prose/play)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Stories About Flying (First Flight, prose/play)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "From the Diary of Anne Frank (First Flight, prose/play)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Glimpses of India (First Flight, prose/play)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Mijbil the Otter (First Flight, prose/play)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Madam Rides the Bus (First Flight, prose/play)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "The Sermon at Benares (First Flight, prose/play)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "The Proposal (First Flight, prose/play)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Dust of Snow (First Flight, poem)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Fire and Ice (First Flight, poem)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "A Tiger in the Zoo (First Flight, poem)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "How to Tell Wild Animals (First Flight, poem)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "The Ball Poem (First Flight, poem)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Amanda! (First Flight, poem)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "The Trees (First Flight, poem)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Fog (First Flight, poem)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "The Tale of Custard the Dragon (First Flight, poem)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "For Anne Gregory (First Flight, poem)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "A Triumph of Surgery (Footprints Without Feet)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "The Thief's Story (Footprints Without Feet)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "The Midnight Visitor (Footprints Without Feet)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "A Question of Trust (Footprints Without Feet)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Footprints Without Feet (Footprints Without Feet)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "The Making of a Scientist (Footprints Without Feet)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "The Necklace (Footprints Without Feet)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Bholi (Footprints Without Feet)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "The Book that Saved the Earth (Footprints Without Feet)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Words and Expressions II (Workbook)",
+     "unit": "Language through Literature",
+     "unit_marks": 40,
+     "topics": [
+      "Units 1-4 and 7-11"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hindi",
+   "name": "Hindi (Course A)",
+   "name_hi": "हिंदी (पाठ्यक्रम क)",
+   "pdf_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart1/Hindi_A_SecP1_2026-27.pdf",
+   "total_marks": 80,
+   "chapters": [
+    {
+     "name": "Apathit Bodh (Unseen Comprehension)",
+     "unit": "Section A",
+     "unit_marks": 14,
+     "topics": [
+      "Unseen prose passage, about 250 words (7 marks)",
+      "Unseen poem, about 120 words (7 marks)"
+     ]
+    },
+    {
+     "name": "Vyavaharik Vyakaran (Practical Grammar)",
+     "unit": "Section B",
+     "unit_marks": 16,
+     "topics": [
+      "Vak-bhed (sentence types by structure) (4)",
+      "Vachya (4)",
+      "Pad-parichay (4)",
+      "Alankar: upma, rupak, utpreksha, atishayokti, manavikaran (4)"
+     ]
+    },
+    {
+     "name": "Kshitij Part 2: Gadya (prose)",
+     "unit": "Section C: Textbooks",
+     "unit_marks": 30,
+     "topics": [
+      "स्त्री-शिक्षा के विरोधी कुतर्कों का खंडन (Mahavirprasad Dwivedi)",
+      "मानवीय करुणा की दिव्य चमक (Sarveshwar Dayal Saxena)",
+      "Gadya khand: 11 marks"
+     ]
+    },
+    {
+     "name": "Kshitij Part 2: Kavya (poetry)",
+     "unit": "Section C: Textbooks",
+     "unit_marks": 30,
+     "topics": [
+      "सवैया and कवित्त (Dev)",
+      "छाया मत छूना (Girijakumar Mathur)",
+      "कन्यादान (Rituraj)",
+      "Kavya khand: 11 marks"
+     ]
+    },
+    {
+     "name": "Kritika Part 2",
+     "unit": "Section C: Textbooks",
+     "unit_marks": 30,
+     "topics": [
+      "एही ठैयाँ झुलनी हेरानी हो रामा!",
+      "जार्ज पंचम की नाक",
+      "8 marks"
+     ]
+    },
+    {
+     "name": "Rachnatmak Lekhan (Creative Writing)",
+     "unit": "Section D",
+     "unit_marks": 20,
+     "topics": [
+      "Paragraph, about 120 words (6)",
+      "Formal or informal letter, about 100 words (5)",
+      "Svavritt (resume) or email, about 80 words (5)",
+      "Advertisement or message/greeting, about 40 words (4)"
+     ]
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  "Science: PDF lists topic groups per unit, not numbered chapter names; chapter names are standard NCERT-style titles derived from those topic groups. Periodic classification, Acids/bases/salts, Metals, Carbon, Evolution, Electric motor/EMI are 'formative only'.",
+  "English: section/unit marks are for the Section as a whole (Section C = 40); per-text marks not given. Sub-topic detail per text not given in syllabus. Section marks taken from the 2025-26 pattern on the page (total 80 for 2026-27).",
+  "Hindi: Section C unit_marks shown as 30 total (Gadya 11, Kavya 11, Kritika 8). The PDF contains a note that may say no questions from the listed Kshitij/Kritika texts for the board exam; unconfirmed, verify against the PDF. Sparsh/Sanchayan not listed.",
+  "Social Science: only some chapters have printed sub-topics; unit_marks is per discipline (History 20, Geography 20, Political Science 20, Economics 20)."
+ ]
+}

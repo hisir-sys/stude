@@ -1,0 +1,192 @@
+{
+ "books": [
+  {
+   "class": 8,
+   "subject_id": "math",
+   "title": "Ganita Prakash Part I (Class VIII) NCERT",
+   "language": "en",
+   "url": "https://ncert.nic.in/textbook/pdf/hegp1ps.pdf",
+   "kind": "front_matter_toc",
+   "note": "Front matter/contents PDF; per-chapter PDFs follow <code>01.pdf, <code>02.pdf pattern (confirmed for lebs101)"
+  },
+  {
+   "class": 8,
+   "subject_id": "math",
+   "title": "Ganita Prakash Part II (Class VIII) NCERT",
+   "language": "en",
+   "url": "https://ncert.nic.in/textbook/pdf/hegp2ps.pdf",
+   "kind": "front_matter_toc",
+   "note": "Front matter/contents PDF; per-chapter PDFs follow <code>01.pdf, <code>02.pdf pattern (confirmed for lebs101)"
+  },
+  {
+   "class": 8,
+   "subject_id": "science",
+   "title": "Curiosity Science (Class VIII) NCERT",
+   "language": "en",
+   "url": "https://ncert.nic.in/textbook/pdf/hecu1ps.pdf",
+   "kind": "front_matter_toc",
+   "note": "Front matter/contents PDF; per-chapter PDFs follow <code>01.pdf, <code>02.pdf pattern (confirmed for lebs101)"
+  },
+  {
+   "class": 8,
+   "subject_id": "english",
+   "title": "Poorvi English (Class VIII) NCERT",
+   "language": "en",
+   "url": "https://ncert.nic.in/textbook/pdf/hepr1ps.pdf",
+   "kind": "front_matter_toc",
+   "note": "Front matter/contents PDF; per-chapter PDFs follow <code>01.pdf, <code>02.pdf pattern (confirmed for lebs101)"
+  },
+  {
+   "class": 9,
+   "subject_id": "math",
+   "title": "Ganita Manjari Part I (Class IX) NCERT",
+   "language": "en",
+   "url": "https://ncert.nic.in/textbook/pdf/iemh1ps.pdf",
+   "kind": "front_matter_toc",
+   "note": "Front matter/contents PDF; per-chapter PDFs follow <code>01.pdf, <code>02.pdf pattern (confirmed for lebs101)"
+  },
+  {
+   "class": 10,
+   "subject_id": "math",
+   "title": "Mathematics (Class X) NCERT",
+   "language": "en",
+   "url": "https://ncert.nic.in/textbook/pdf/jemh1ps.pdf",
+   "kind": "front_matter_toc",
+   "note": "Front matter/contents PDF; per-chapter PDFs follow <code>01.pdf, <code>02.pdf pattern (confirmed for lebs101)"
+  },
+  {
+   "class": 10,
+   "subject_id": "science",
+   "title": "Science (Class X) NCERT",
+   "language": "en",
+   "url": "https://ncert.nic.in/textbook/pdf/jesc1ps.pdf",
+   "kind": "front_matter_toc",
+   "note": "Front matter/contents PDF; per-chapter PDFs follow <code>01.pdf, <code>02.pdf pattern (confirmed for lebs101)"
+  },
+  {
+   "class": 10,
+   "subject_id": "sst",
+   "title": "Contemporary India II, Geography (Class X) NCERT",
+   "language": "en",
+   "url": "https://ncert.nic.in/textbook/pdf/jess1ps.pdf",
+   "kind": "front_matter_toc",
+   "note": "Front matter/contents PDF; per-chapter PDFs follow <code>01.pdf, <code>02.pdf pattern (confirmed for lebs101)"
+  },
+  {
+   "class": 11,
+   "subject_id": "math",
+   "title": "Mathematics (Class XI) NCERT",
+   "language": "en",
+   "url": "https://ncert.nic.in/textbook/pdf/kemh1ps.pdf",
+   "kind": "front_matter_toc",
+   "note": "Front matter/contents PDF; per-chapter PDFs follow <code>01.pdf, <code>02.pdf pattern (confirmed for lebs101)"
+  },
+  {
+   "class": 11,
+   "subject_id": "physics",
+   "title": "Physics Part I (Class XI) NCERT",
+   "language": "en",
+   "url": "https://ncert.nic.in/textbook/pdf/keph1ps.pdf",
+   "kind": "front_matter_toc",
+   "note": "Front matter/contents PDF; per-chapter PDFs follow <code>01.pdf, <code>02.pdf pattern (confirmed for lebs101)"
+  },
+  {
+   "class": 11,
+   "subject_id": "chemistry",
+   "title": "Chemistry Part I (Class XI) NCERT",
+   "language": "en",
+   "url": "https://ncert.nic.in/textbook/pdf/kech1ps.pdf",
+   "kind": "front_matter_toc",
+   "note": "Front matter/contents PDF; per-chapter PDFs follow <code>01.pdf, <code>02.pdf pattern (confirmed for lebs101)"
+  },
+  {
+   "class": 11,
+   "subject_id": "biology",
+   "title": "Biology (Class XI) NCERT",
+   "language": "en",
+   "url": "https://ncert.nic.in/textbook/pdf/kebo1ps.pdf",
+   "kind": "front_matter_toc",
+   "note": "Front matter/contents PDF; per-chapter PDFs follow <code>01.pdf, <code>02.pdf pattern (confirmed for lebs101)"
+  },
+  {
+   "class": 12,
+   "subject_id": "math",
+   "title": "Mathematics Part I (Class XII) NCERT",
+   "language": "en",
+   "url": "https://ncert.nic.in/textbook/pdf/lemh1ps.pdf",
+   "kind": "front_matter_toc",
+   "note": "Front matter/contents PDF; per-chapter PDFs follow <code>01.pdf, <code>02.pdf pattern (confirmed for lebs101)"
+  },
+  {
+   "class": 12,
+   "subject_id": "physics",
+   "title": "Physics Part I (Class XII) NCERT",
+   "language": "en",
+   "url": "https://ncert.nic.in/textbook/pdf/leph1ps.pdf",
+   "kind": "front_matter_toc",
+   "note": "Front matter/contents PDF; per-chapter PDFs follow <code>01.pdf, <code>02.pdf pattern (confirmed for lebs101)"
+  },
+  {
+   "class": 12,
+   "subject_id": "chemistry",
+   "title": "Chemistry Part I (Class XII) NCERT",
+   "language": "en",
+   "url": "https://ncert.nic.in/textbook/pdf/lech1ps.pdf",
+   "kind": "front_matter_toc",
+   "note": "Front matter/contents PDF; per-chapter PDFs follow <code>01.pdf, <code>02.pdf pattern (confirmed for lebs101)"
+  },
+  {
+   "class": 12,
+   "subject_id": "biology",
+   "title": "Biology (Class XII) NCERT",
+   "language": "en",
+   "url": "https://ncert.nic.in/textbook/pdf/lebo1ps.pdf",
+   "kind": "front_matter_toc",
+   "note": "Front matter/contents PDF; per-chapter PDFs follow <code>01.pdf, <code>02.pdf pattern (confirmed for lebs101)"
+  },
+  {
+   "class": 12,
+   "subject_id": "accountancy",
+   "title": "Accountancy: Partnership Accounts (Class XII) NCERT",
+   "language": "en",
+   "url": "https://ncert.nic.in/textbook/pdf/leac1ps.pdf",
+   "kind": "front_matter_toc",
+   "note": "Front matter/contents PDF; per-chapter PDFs follow <code>01.pdf, <code>02.pdf pattern (confirmed for lebs101)"
+  },
+  {
+   "class": 12,
+   "subject_id": "businessstudies",
+   "title": "Business Studies Ch.1 Nature and Significance of Management (Class XII) NCERT",
+   "language": "en",
+   "url": "https://ncert.nic.in/textbook/pdf/lebs101.pdf",
+   "kind": "chapter",
+   "note": "Per-chapter PDF; pattern <code>NN.pdf"
+  },
+  {
+   "class": 12,
+   "subject_id": "english",
+   "title": "Kaleidoscope English (Class XII) NCERT",
+   "language": "en",
+   "url": "https://ncert.nic.in/textbook/pdf/lekl1ps.pdf",
+   "kind": "front_matter_toc",
+   "note": "Front matter/contents PDF; per-chapter PDFs follow <code>01.pdf, <code>02.pdf pattern (confirmed for lebs101)"
+  },
+  {
+   "class": 0,
+   "subject_id": "all",
+   "title": "NCERT textbook landing page (classes VIII-XII)",
+   "language": "en",
+   "url": "https://ncert.nic.in/textbook.php",
+   "landing": true
+  }
+ ],
+ "gaps": [
+  "Class 8 Social Science PDF code not found (hess1ps/hesa1ps/hesm1ps/hees1ps/hehd1ps invalid).",
+  "Class 9 Science/Social Science/English (iesc1ps, iefl1ps) not verified; class 9 Ganita Manjari Part II not checked.",
+  "Class 10 English, History, Political Science, Economics not verified.",
+  "Class 11/12 History, Geography, Political Science, Economics, Business Studies full book, Accountancy other parts, class 11 English not verified.",
+  "Full-book zip (dd.zip) and Part 2 PDFs for classes 11/12 not verified.",
+  "Hindi-medium book links not collected.",
+  "Fetch tool only reached cached ncert.nic.in URLs; many others returned robots errors."
+ ]
+}

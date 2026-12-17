@@ -26,7 +26,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final s = AppState._(prefs, const SystemClock());
     s._load();
     s.content.loadCache();
-    s.content.refresh().then((_) => s.notifyListeners());
+    s.syncRoadmap();
+    s.content.refresh().then((_) async {
+      await s.syncRoadmap(fetch: true);
+      s.notifyListeners();
+    });
     WidgetsBinding.instance.addObserver(s);
     s._ticker = Timer.periodic(const Duration(seconds: 1), (_) => s._onTick());
     return s;
@@ -289,6 +293,68 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   // ---- settings ----------------------------------------------------------
 
+  /// Builds the roadmap for the chosen class and stream from the curriculum
+  /// (cached, or fetched when [fetch]). Keeps the student's progress, ratings
+  /// and own topics. If no curriculum is available yet, the roadmap is left
+  /// as it is.
+  Future<void> syncRoadmap({bool fetch = false}) async {
+    if (fetch) await content.refreshCurriculum(classLevel);
+    final raw = content.curriculum(classLevel);
+    if (raw.isEmpty) return;
+    final old = <String, Topic>{};
+    final oldCh = <String, Chapter>{};
+    for (final sub in roadmap.subjects) {
+      for (final c in sub.chapters) {
+        oldCh[c.id] = c;
+        for (final tp in c.topics) {
+          old[tp.id] = tp;
+        }
+      }
+    }
+    final subjects = <Subject>[];
+    for (final sj in raw) {
+      final st = sj['stream'] as String?;
+      if (classLevel >= 11 && st != null && stream != null && st != stream) continue;
+      final chs = [...((sj['chapters'] as List?) ?? const [])]
+        ..sort((a, b) => ((a as Map)['ord'] as num).compareTo((b as Map)['ord'] as num));
+      final chapters = <Chapter>[];
+      for (final cj in chs) {
+        final c = Map<String, dynamic>.from(cj as Map);
+        final cid = c['id'] as String;
+        final subs = [...((c['subtopics'] as List?) ?? const [])]
+          ..sort((a, b) => ((a as Map)['ord'] as num).compareTo((b as Map)['ord'] as num));
+        final topics = <Topic>[
+          if (subs.isEmpty)
+            old['$cid-00'] ??
+                Topic(id: '$cid-00', title: c['name_en'] as String)
+          else
+            for (final x in subs)
+              old[(x as Map)['id'] as String] ??
+                  Topic(id: x['id'] as String, title: x['name_en'] as String),
+          // keep the student's own topics
+          ...?oldCh[cid]?.topics.where((tp) => tp.isCustom),
+        ];
+        chapters.add(Chapter(
+          id: cid,
+          name: c['name_en'] as String,
+          topics: topics,
+          avgMarks: (c['avg_marks'] as num).toDouble(),
+          effort: (c['effort'] as num).toInt(),
+          rating: oldCh[cid]?.rating ?? ChapterRating.ok,
+        ));
+      }
+      subjects.add(Subject(id: sj['id'] as String, name: sj['name_en'] as String, chapters: chapters));
+    }
+    if (subjects.isEmpty) return;
+    roadmap = Roadmap(subjects);
+    realContent = true;
+    _save();
+    notifyListeners();
+  }
+
+  /// True once the roadmap comes from the official curriculum, not the sample.
+  bool realContent = false;
+
   Future<void> refreshContent() async {
     await content.refresh();
     notifyListeners();
@@ -305,6 +371,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       _prefs.setString('stream', this.stream!);
     }
     _prefs.setBool('onboarded', true);
+    syncRoadmap(fetch: true);
     notifyListeners();
   }
 

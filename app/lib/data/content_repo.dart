@@ -132,6 +132,25 @@ class ContentRepo {
     return !offline;
   }
 
+  /// Curriculum (subjects > chapters > subtopics) for one class, from cache.
+  List<Map<String, dynamic>> curriculum(int cls) {
+    try {
+      final raw = _prefs.getString('c_cur_$cls');
+      if (raw == null) return [];
+      return [for (final e in jsonDecode(raw) as List) Map<String, dynamic>.from(e as Map)];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  Future<bool> refreshCurriculum(int cls) async {
+    final r = await _get(
+        'subjects?select=*,chapters(*,subtopics(*))&class=eq.$cls&order=id');
+    if (r == null || r.isEmpty) return false;
+    await _prefs.setString('c_cur_$cls', jsonEncode(r));
+    return true;
+  }
+
   /// Notices for one class; general ones (empty list) show for everyone.
   List<Notice> noticesFor(int cls) =>
       [for (final n in notices) if (n.classes.isEmpty || n.classes.contains(cls)) n];

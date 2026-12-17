@@ -2,6 +2,9 @@
 /// message key from stude_core.
 const Map<String, Map<String, String>> _strings = {
   'en': {
+    'marks_note': 'Marks are each unit\'s CBSE syllabus marks shared across its chapters. An estimate until paper trends are added.',
+    'effort_chart': 'Effort vs marks',
+    'chart_hint': 'Top-left: high marks, low effort. Start there.',
     'download': 'Download',
     'pdf_failed': 'Could not load this PDF. Check your connection.',
     'retry': 'Retry',
@@ -132,6 +135,9 @@ const Map<String, Map<String, String>> _strings = {
     'dm_ready': 'Ready? Start a focus session.',
   },
   'hi': {
+    'marks_note': 'अंक CBSE पाठ्यक्रम की इकाई के अंकों को अध्यायों में बाँटकर दिए गए हैं। पेपर ट्रेंड जुड़ने तक यह अनुमान है।',
+    'effort_chart': 'मेहनत बनाम अंक',
+    'chart_hint': 'ऊपर-बाएँ: ज़्यादा अंक, कम मेहनत। यहाँ से शुरू करें।',
     'download': 'डाउनलोड',
     'pdf_failed': 'यह PDF लोड नहीं हो सका। इंटरनेट जाँचें।',
     'retry': 'फिर कोशिश करें',

@@ -379,3 +379,57 @@ class _CurvePainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _CurvePainter old) => old.values != values;
 }
+
+
+/// Effort (x) against marks (y). Top-left chapters are the best starting point.
+class EffortScatter extends StatelessWidget {
+  const EffortScatter({super.key, required this.points, this.height = 200});
+
+  final List<EffortMarksPoint> points;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        height: height,
+        width: double.infinity,
+        child: CustomPaint(painter: _ScatterPainter(points)),
+      );
+}
+
+class _ScatterPainter extends CustomPainter {
+  _ScatterPainter(this.points);
+
+  final List<EffortMarksPoint> points;
+
+  static const _colors = {
+    Quadrant.doFirst: C.lime,
+    Quadrant.bigRocks: C.coral,
+    Quadrant.quickWins: C.teal,
+    Quadrant.later: Colors.white38,
+  };
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final axis = Paint()
+      ..color = Colors.white24
+      ..strokeWidth = 1;
+    canvas.drawLine(Offset(0, size.height - 14), Offset(size.width, size.height - 14), axis);
+    canvas.drawLine(const Offset(14, 0), Offset(14, size.height), axis);
+    if (points.isEmpty) return;
+    final maxMarks = points.map((p) => p.marks).fold<double>(1, (a, b) => b > a ? b : a);
+    final w = size.width - 34;
+    final h = size.height - 30;
+    // chapters with the same effort and marks are nudged apart
+    final seen = <String, int>{};
+    for (final p in points) {
+      final k = '${p.effort}-${p.marks.toStringAsFixed(1)}';
+      final n = seen[k] = (seen[k] ?? 0) + 1;
+      final x = 24 + w * ((p.effort - 1) / 4) + (n - 1) * 6.0;
+      final y = 6 + h * (1 - p.marks / maxMarks);
+      canvas.drawCircle(Offset(x, y), 5, Paint()..color = _colors[p.quadrant]!);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _ScatterPainter old) => old.points != points;
+}

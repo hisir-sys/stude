@@ -1,0 +1,1489 @@
+{
+ "class": 12,
+ "source_note": "CBSE Curriculum 2026-27, https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/ <Subject>_SecP2_2026-27.pdf (Class XII parts only)",
+ "subjects": [
+  {
+   "id": "physics",
+   "stream": "science",
+   "name": "Physics",
+   "name_hi": "भौतिक विज्ञान",
+   "pdf_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Physics_SecP2_2026-27.pdf",
+   "total_marks": 70,
+   "chapters": [
+    {
+     "name": "Electric Charges and Fields",
+     "unit": "Electrostatics",
+     "unit_marks": 16,
+     "topics": [
+      "Charge conservation",
+      "Coulomb's law",
+      "Electric field and dipoles",
+      "Gauss's theorem applications"
+     ]
+    },
+    {
+     "name": "Electrostatic Potential and Capacitance",
+     "unit": "Electrostatics",
+     "unit_marks": 16,
+     "topics": [
+      "Potential",
+      "Equipotential surfaces",
+      "Conductors and dielectrics",
+      "Capacitors and stored energy"
+     ]
+    },
+    {
+     "name": "Current Electricity",
+     "unit": "Current Electricity",
+     "unit_marks": null,
+     "topics": [
+      "Drift velocity",
+      "Ohm's law",
+      "Resistivity",
+      "Cells",
+      "Kirchhoff's rules",
+      "Wheatstone bridge"
+     ]
+    },
+    {
+     "name": "Moving Charges and Magnetism",
+     "unit": "Magnetic Effects of Current and Magnetism",
+     "unit_marks": 17,
+     "topics": [
+      "Oersted's experiment",
+      "Biot-Savart law",
+      "Ampere's law",
+      "Magnetic force",
+      "Galvanometer"
+     ]
+    },
+    {
+     "name": "Magnetism and Matter",
+     "unit": "Magnetic Effects of Current and Magnetism",
+     "unit_marks": 17,
+     "topics": [
+      "Bar magnet",
+      "Dipole field",
+      "Para-, dia-, ferromagnetic materials"
+     ]
+    },
+    {
+     "name": "Electromagnetic Induction",
+     "unit": "Electromagnetic Induction and Alternating Currents",
+     "unit_marks": null,
+     "topics": [
+      "Faraday's and Lenz's laws",
+      "Self and mutual induction"
+     ]
+    },
+    {
+     "name": "Alternating Current",
+     "unit": "Electromagnetic Induction and Alternating Currents",
+     "unit_marks": null,
+     "topics": [
+      "Peak and RMS values",
+      "Impedance",
+      "LCR resonance",
+      "Power factor",
+      "AC generator",
+      "Transformer"
+     ]
+    },
+    {
+     "name": "Electromagnetic Waves",
+     "unit": "Electromagnetic Waves",
+     "unit_marks": 18,
+     "topics": [
+      "Displacement current",
+      "Properties of EM waves",
+      "Electromagnetic spectrum"
+     ]
+    },
+    {
+     "name": "Ray Optics and Optical Instruments",
+     "unit": "Optics",
+     "unit_marks": null,
+     "topics": [
+      "Mirrors",
+      "Lenses",
+      "Refraction",
+      "Total internal reflection",
+      "Prisms",
+      "Microscopes and telescopes"
+     ]
+    },
+    {
+     "name": "Wave Optics",
+     "unit": "Optics",
+     "unit_marks": null,
+     "topics": [
+      "Wavefronts",
+      "Huygens' principle",
+      "Young's double slit",
+      "Single-slit diffraction"
+     ]
+    },
+    {
+     "name": "Dual Nature of Radiation and Matter",
+     "unit": "Dual Nature of Radiation and Matter",
+     "unit_marks": 12,
+     "topics": [
+      "Photoelectric effect",
+      "Einstein's equation",
+      "Matter waves",
+      "de Broglie relation"
+     ]
+    },
+    {
+     "name": "Atoms",
+     "unit": "Atoms and Nuclei",
+     "unit_marks": null,
+     "topics": [
+      "Alpha-scattering",
+      "Rutherford and Bohr models",
+      "Hydrogen spectra"
+     ]
+    },
+    {
+     "name": "Nuclei",
+     "unit": "Atoms and Nuclei",
+     "unit_marks": null,
+     "topics": [
+      "Nuclear size and composition",
+      "Mass defect",
+      "Binding energy",
+      "Fission and fusion"
+     ]
+    },
+    {
+     "name": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+     "unit": "Electronic Devices",
+     "unit_marks": null,
+     "topics": [
+      "Energy bands",
+      "Intrinsic and extrinsic semiconductors",
+      "p-n junction",
+      "Diode I-V characteristics",
+      "Rectifiers"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chemistry",
+   "stream": "science",
+   "name": "Chemistry",
+   "name_hi": "रसायन विज्ञान",
+   "pdf_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+   "total_marks": 70,
+   "chapters": [
+    {
+     "name": "Solutions",
+     "unit": "Solutions",
+     "unit_marks": 7,
+     "topics": [
+      "Types of solutions",
+      "Concentration expressions",
+      "Solubility",
+      "Vapour pressure of liquid solutions",
+      "Ideal and non-ideal solutions",
+      "Colligative properties and molar mass",
+      "Abnormal molar masses"
+     ]
+    },
+    {
+     "name": "Electrochemistry",
+     "unit": "Electrochemistry",
+     "unit_marks": 9,
+     "topics": [
+      "Electrochemical and galvanic cells",
+      "Nernst equation",
+      "Conductance of electrolytic solutions",
+      "Electrolysis",
+      "Batteries",
+      "Fuel cells",
+      "Corrosion"
+     ]
+    },
+    {
+     "name": "Chemical Kinetics",
+     "unit": "Chemical Kinetics",
+     "unit_marks": 7,
+     "topics": [
+      "Rate of reaction",
+      "Factors affecting rate",
+      "Integrated rate equations",
+      "Temperature dependence",
+      "Collision theory"
+     ]
+    },
+    {
+     "name": "d- and f-Block Elements",
+     "unit": "d- and f-Block Elements",
+     "unit_marks": 7,
+     "topics": [
+      "Position in periodic table",
+      "Electronic configuration",
+      "General properties",
+      "Important compounds",
+      "Lanthanoids",
+      "Actinoids",
+      "Applications"
+     ]
+    },
+    {
+     "name": "Coordination Compounds",
+     "unit": "Coordination Compounds",
+     "unit_marks": 7,
+     "topics": [
+      "Werner's theory",
+      "Key terms",
+      "Nomenclature",
+      "Isomerism",
+      "Bonding and metal carbonyls",
+      "Importance and applications"
+     ]
+    },
+    {
+     "name": "Haloalkanes and Haloarenes",
+     "unit": "Haloalkanes and Haloarenes",
+     "unit_marks": 6,
+     "topics": [
+      "Classification",
+      "Nomenclature",
+      "C-X bond nature",
+      "Preparation",
+      "Physical properties",
+      "Reactions",
+      "Polyhalogen compounds"
+     ]
+    },
+    {
+     "name": "Alcohols, Phenols and Ethers",
+     "unit": "Alcohols, Phenols and Ethers",
+     "unit_marks": 6,
+     "topics": [
+      "Classification",
+      "Nomenclature",
+      "Functional group structure",
+      "Alcohols and phenols",
+      "Commercially important alcohols",
+      "Ethers"
+     ]
+    },
+    {
+     "name": "Aldehydes, Ketones and Carboxylic Acids",
+     "unit": "Aldehydes, Ketones and Carboxylic Acids",
+     "unit_marks": 8,
+     "topics": [
+      "Carbonyl group",
+      "Nomenclature",
+      "Preparation",
+      "Properties",
+      "Reactions and uses",
+      "Carboxylic acids"
+     ]
+    },
+    {
+     "name": "Amines",
+     "unit": "Amines",
+     "unit_marks": 6,
+     "topics": [
+      "Structure and classification",
+      "Nomenclature",
+      "Preparation",
+      "Physical properties",
+      "Reactions",
+      "Diazonium salts"
+     ]
+    },
+    {
+     "name": "Biomolecules",
+     "unit": "Biomolecules",
+     "unit_marks": 7,
+     "topics": [
+      "Carbohydrates",
+      "Proteins",
+      "Enzymes",
+      "Vitamins",
+      "Nucleic acids",
+      "Hormones"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "math",
+   "stream": "science",
+   "name": "Mathematics",
+   "name_hi": "गणित",
+   "pdf_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Maths_SecP2_2026-27.pdf",
+   "total_marks": 80,
+   "chapters": [
+    {
+     "name": "Relations and Functions",
+     "unit": "Relations and Functions",
+     "unit_marks": 8,
+     "topics": [
+      "Types of relations",
+      "Equivalence relations",
+      "One-to-one and onto functions"
+     ]
+    },
+    {
+     "name": "Inverse Trigonometric Functions",
+     "unit": "Relations and Functions",
+     "unit_marks": 8,
+     "topics": [
+      "Definition, domain, range",
+      "Principal value branch",
+      "Graphs"
+     ]
+    },
+    {
+     "name": "Matrices",
+     "unit": "Algebra",
+     "unit_marks": 10,
+     "topics": [
+      "Types of matrices",
+      "Transpose, symmetric and skew-symmetric",
+      "Operations",
+      "Invertible matrices"
+     ]
+    },
+    {
+     "name": "Determinants",
+     "unit": "Algebra",
+     "unit_marks": 10,
+     "topics": [
+      "Determinants up to 3x3",
+      "Minors and cofactors",
+      "Area of triangle",
+      "Adjoint and inverse",
+      "Solving linear systems"
+     ]
+    },
+    {
+     "name": "Continuity and Differentiability",
+     "unit": "Calculus",
+     "unit_marks": 35,
+     "topics": [
+      "Continuity",
+      "Differentiability",
+      "Chain rule",
+      "Implicit, logarithmic, parametric derivatives",
+      "Second-order derivatives"
+     ]
+    },
+    {
+     "name": "Applications of Derivatives",
+     "unit": "Calculus",
+     "unit_marks": 35,
+     "topics": [
+      "Rate of change",
+      "Increasing/decreasing functions",
+      "Maxima and minima"
+     ]
+    },
+    {
+     "name": "Integrals",
+     "unit": "Calculus",
+     "unit_marks": 35,
+     "topics": [
+      "Substitution",
+      "Partial fractions",
+      "By parts",
+      "Fundamental Theorem of Calculus",
+      "Properties of definite integrals"
+     ]
+    },
+    {
+     "name": "Applications of the Integrals",
+     "unit": "Calculus",
+     "unit_marks": 35,
+     "topics": [
+      "Area under simple curves"
+     ]
+    },
+    {
+     "name": "Differential Equations",
+     "unit": "Calculus",
+     "unit_marks": 35,
+     "topics": [
+      "Order and degree",
+      "General and particular solutions",
+      "Variable separable",
+      "Homogeneous and linear first-order"
+     ]
+    },
+    {
+     "name": "Vectors",
+     "unit": "Vectors and Three-Dimensional Geometry",
+     "unit_marks": 14,
+     "topics": [
+      "Types of vectors",
+      "Direction cosines and ratios",
+      "Section formula",
+      "Dot and cross products"
+     ]
+    },
+    {
+     "name": "Three-Dimensional Geometry",
+     "unit": "Vectors and Three-Dimensional Geometry",
+     "unit_marks": 14,
+     "topics": [
+      "Equations of lines",
+      "Skew lines",
+      "Shortest distance",
+      "Angle between lines"
+     ]
+    },
+    {
+     "name": "Linear Programming",
+     "unit": "Linear Programming",
+     "unit_marks": 5,
+     "topics": [
+      "Constraints and objective function",
+      "Graphical solution",
+      "Feasible and infeasible regions",
+      "Optimal solutions"
+     ]
+    },
+    {
+     "name": "Probability",
+     "unit": "Probability",
+     "unit_marks": 8,
+     "topics": [
+      "Conditional probability",
+      "Multiplication theorem",
+      "Independent events",
+      "Total probability",
+      "Bayes' theorem"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "biology",
+   "stream": "science",
+   "name": "Biology",
+   "name_hi": "जीव विज्ञान",
+   "pdf_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Biology_SecP2_2026-27.pdf",
+   "total_marks": 70,
+   "chapters": [
+    {
+     "name": "Sexual Reproduction in Flowering Plants",
+     "unit": "Reproduction",
+     "unit_marks": 16,
+     "topics": [
+      "Flower structure",
+      "Gametophytes",
+      "Pollination",
+      "Double fertilization",
+      "Seed and fruit formation",
+      "Apomixis, parthenocarpy, polyembryony"
+     ]
+    },
+    {
+     "name": "Human Reproduction",
+     "unit": "Reproduction",
+     "unit_marks": 16,
+     "topics": [
+      "Reproductive systems",
+      "Gametogenesis",
+      "Menstrual cycle",
+      "Fertilisation to implantation",
+      "Pregnancy, parturition, lactation"
+     ]
+    },
+    {
+     "name": "Reproductive Health",
+     "unit": "Reproduction",
+     "unit_marks": 16,
+     "topics": [
+      "STD prevention",
+      "Birth control and MTP",
+      "Amniocentesis",
+      "Infertility and assisted reproduction"
+     ]
+    },
+    {
+     "name": "Principles of Inheritance and Variation",
+     "unit": "Genetics and Evolution",
+     "unit_marks": 20,
+     "topics": [
+      "Mendelian inheritance",
+      "Chromosome theory",
+      "Linkage and crossing over",
+      "Sex determination",
+      "Genetic and chromosomal disorders"
+     ]
+    },
+    {
+     "name": "Molecular Basis of Inheritance",
+     "unit": "Genetics and Evolution",
+     "unit_marks": 20,
+     "topics": [
+      "DNA and RNA",
+      "Replication",
+      "Transcription",
+      "Genetic code",
+      "Translation",
+      "lac operon",
+      "DNA fingerprinting"
+     ]
+    },
+    {
+     "name": "Evolution",
+     "unit": "Genetics and Evolution",
+     "unit_marks": 20,
+     "topics": [
+      "Origin of life",
+      "Evidences",
+      "Darwin",
+      "Hardy-Weinberg principle",
+      "Adaptive radiation",
+      "Human evolution"
+     ]
+    },
+    {
+     "name": "Human Health and Diseases",
+     "unit": "Biology and Human Welfare",
+     "unit_marks": 12,
+     "topics": [
+      "Pathogens",
+      "Immunology and vaccines",
+      "Cancer",
+      "HIV and AIDS",
+      "Drug and alcohol abuse"
+     ]
+    },
+    {
+     "name": "Microbes in Human Welfare",
+     "unit": "Biology and Human Welfare",
+     "unit_marks": 12,
+     "topics": [
+      "Food and industry",
+      "Sewage treatment",
+      "Energy generation",
+      "Biocontrol and biofertilizers",
+      "Antibiotics"
+     ]
+    },
+    {
+     "name": "Biotechnology: Principles and Processes",
+     "unit": "Biotechnology and its Applications",
+     "unit_marks": 12,
+     "topics": [
+      "Genetic engineering",
+      "Recombinant DNA technology"
+     ]
+    },
+    {
+     "name": "Biotechnology and its Applications",
+     "unit": "Biotechnology and its Applications",
+     "unit_marks": 12,
+     "topics": [
+      "Insulin and vaccine production",
+      "Stem cells",
+      "Gene therapy",
+      "GM organisms and Bt crops",
+      "Biosafety, biopiracy, patents"
+     ]
+    },
+    {
+     "name": "Organisms and Populations",
+     "unit": "Ecology and Environment",
+     "unit_marks": 10,
+     "topics": [
+      "Interactions",
+      "Population growth",
+      "Birth and death rates",
+      "Age distribution"
+     ]
+    },
+    {
+     "name": "Ecosystem",
+     "unit": "Ecology and Environment",
+     "unit_marks": 10,
+     "topics": [
+      "Components",
+      "Productivity and decomposition",
+      "Energy flow",
+      "Ecological pyramids"
+     ]
+    },
+    {
+     "name": "Biodiversity and its Conservation",
+     "unit": "Ecology and Environment",
+     "unit_marks": 10,
+     "topics": [
+      "Patterns and importance",
+      "Loss of biodiversity",
+      "Hotspots",
+      "Red Data Book",
+      "Biosphere reserves, national parks, sanctuaries, Ramsar sites"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "accountancy",
+   "stream": "commerce",
+   "name": "Accountancy",
+   "name_hi": "लेखाशास्त्र",
+   "pdf_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Accountancy_SecP2_2026-27.pdf",
+   "total_marks": 80,
+   "chapters": [
+    {
+     "name": "Accounting for Partnership Firms",
+     "unit": "Accounting for Partnership Firms",
+     "unit_marks": 36,
+     "topics": [
+      "Partnership basics, deed, fixed vs fluctuating capital",
+      "Profit and loss appropriation, guaranteed profits, past adjustments",
+      "Goodwill: factors and valuation",
+      "Change in profit sharing ratio, admission, retirement, death",
+      "Dissolution: realisation account"
+     ]
+    },
+    {
+     "name": "Accounting for Companies",
+     "unit": "Accounting for Companies",
+     "unit_marks": 24,
+     "topics": [
+      "Share capital: issue, allotment, forfeiture, reissue",
+      "Debentures: issue and redemption"
+     ]
+    },
+    {
+     "name": "Analysis of Financial Statements",
+     "unit": "Analysis of Financial Statements",
+     "unit_marks": 12,
+     "topics": [
+      "Schedule III statements",
+      "Comparative and common size",
+      "Ratios: liquidity, solvency, activity, profitability"
+     ]
+    },
+    {
+     "name": "Cash Flow Statement",
+     "unit": "Cash Flow Statement",
+     "unit_marks": 8,
+     "topics": [
+      "Cash and cash equivalents",
+      "Operating, investing, financing activities",
+      "AS 3 indirect method"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "business",
+   "stream": "commerce",
+   "name": "Business Studies",
+   "name_hi": "व्यवसाय अध्ययन",
+   "pdf_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/BusinessStudies_SecP2_2026-27.pdf",
+   "total_marks": 80,
+   "chapters": [
+    {
+     "name": "Nature and Significance of Management",
+     "unit": "Principles and Functions of Management",
+     "unit_marks": null,
+     "topics": [
+      "Objectives and importance",
+      "Science, art, profession",
+      "Levels of management",
+      "Functions of management",
+      "Coordination"
+     ]
+    },
+    {
+     "name": "Principles of Management",
+     "unit": "Principles and Functions of Management",
+     "unit_marks": null,
+     "topics": [
+      "Fayol's principles",
+      "Taylor's scientific management",
+      "Fayol vs Taylor"
+     ]
+    },
+    {
+     "name": "Business Environment",
+     "unit": "Principles and Functions of Management",
+     "unit_marks": null,
+     "topics": [
+      "Concept and importance",
+      "Dimensions",
+      "Demonetisation"
+     ]
+    },
+    {
+     "name": "Planning",
+     "unit": "Principles and Functions of Management",
+     "unit_marks": null,
+     "topics": [
+      "Importance and limitations",
+      "Planning process",
+      "Single-use and standing plans"
+     ]
+    },
+    {
+     "name": "Organising",
+     "unit": "Principles and Functions of Management",
+     "unit_marks": null,
+     "topics": [
+      "Structure and process",
+      "Functional and divisional structure",
+      "Formal and informal organisation",
+      "Delegation",
+      "Decentralisation"
+     ]
+    },
+    {
+     "name": "Staffing",
+     "unit": "Principles and Functions of Management",
+     "unit_marks": null,
+     "topics": [
+      "Staffing process",
+      "Recruitment",
+      "Selection",
+      "Training and development"
+     ]
+    },
+    {
+     "name": "Directing",
+     "unit": "Principles and Functions of Management",
+     "unit_marks": null,
+     "topics": [
+      "Motivation",
+      "Leadership",
+      "Communication"
+     ]
+    },
+    {
+     "name": "Controlling",
+     "unit": "Principles and Functions of Management",
+     "unit_marks": null,
+     "topics": [
+      "Importance",
+      "Planning and controlling",
+      "Control process"
+     ]
+    },
+    {
+     "name": "Financial Management",
+     "unit": "Business Finance and Marketing",
+     "unit_marks": null,
+     "topics": [
+      "Financial decisions",
+      "Financial planning",
+      "Capital structure",
+      "Fixed and working capital"
+     ]
+    },
+    {
+     "name": "Financial Markets",
+     "unit": "Business Finance and Marketing",
+     "unit_marks": null,
+     "topics": [
+      "Money market",
+      "Capital market",
+      "Stock exchange",
+      "Depository services",
+      "SEBI"
+     ]
+    },
+    {
+     "name": "Marketing Management",
+     "unit": "Business Finance and Marketing",
+     "unit_marks": null,
+     "topics": [
+      "Marketing mix",
+      "Branding, labelling, packaging",
+      "Pricing factors",
+      "Channels of distribution",
+      "Promotion"
+     ]
+    },
+    {
+     "name": "Consumer Protection",
+     "unit": "Business Finance and Marketing",
+     "unit_marks": null,
+     "topics": [
+      "Consumer Protection Act, 2019",
+      "Consumer rights and responsibilities",
+      "Redressal machinery",
+      "Consumer organisations and NGOs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "economics",
+   "stream": "commerce",
+   "name": "Economics",
+   "name_hi": "अर्थशास्त्र",
+   "pdf_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Economics_SecP2_2026-27.pdf",
+   "total_marks": 80,
+   "chapters": [
+    {
+     "name": "National Income and Related Aggregates",
+     "unit": "National Income and Related Aggregates",
+     "unit_marks": 10,
+     "topics": [
+      "Basic concepts",
+      "Circular flow",
+      "Methods of measuring national income",
+      "GDP, GNP, NNP, NDP",
+      "Real vs nominal GDP, GDP deflator"
+     ]
+    },
+    {
+     "name": "Money and Banking",
+     "unit": "Money and Banking",
+     "unit_marks": 6,
+     "topics": [
+      "Money and its functions",
+      "Money supply and creation",
+      "RBI functions",
+      "Credit control tools"
+     ]
+    },
+    {
+     "name": "Determination of Income and Employment",
+     "unit": "Determination of Income and Employment",
+     "unit_marks": 12,
+     "topics": [
+      "Aggregate demand",
+      "Consumption and saving",
+      "Equilibrium output",
+      "Investment multiplier",
+      "Excess and deficient demand"
+     ]
+    },
+    {
+     "name": "Government Budget and the Economy",
+     "unit": "Government Budget and the Economy",
+     "unit_marks": 6,
+     "topics": [
+      "Budget components",
+      "Revenue and capital receipts/expenditure",
+      "Types of deficit"
+     ]
+    },
+    {
+     "name": "Balance of Payments",
+     "unit": "Balance of Payments",
+     "unit_marks": 6,
+     "topics": [
+      "BoP account",
+      "Exchange rate regimes",
+      "Free market exchange rate determination"
+     ]
+    },
+    {
+     "name": "Development Experience (1947-90) and Economic Reforms since 1991",
+     "unit": "Development Experience (1947-90) and Economic Reforms since 1991",
+     "unit_marks": 12,
+     "topics": [
+      "Economy at independence",
+      "Five Year Plans",
+      "Agriculture and industry policy",
+      "LPG reforms",
+      "Demonetisation and GST"
+     ]
+    },
+    {
+     "name": "Current Challenges facing Indian Economy",
+     "unit": "Current Challenges facing Indian Economy",
+     "unit_marks": 20,
+     "topics": [
+      "Human capital formation",
+      "Rural development",
+      "Employment",
+      "Sustainable development"
+     ]
+    },
+    {
+     "name": "Development Experience of India: A comparison with neighbours",
+     "unit": "Development Experience of India: A comparison with neighbours",
+     "unit_marks": 8,
+     "topics": [
+      "India vs Pakistan and China"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "history",
+   "stream": "humanities",
+   "name": "History",
+   "name_hi": "इतिहास",
+   "pdf_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/History_SecP2_2026-27.pdf",
+   "total_marks": 80,
+   "chapters": [
+    {
+     "name": "Bricks, Beads and Bones: The Harappan Civilisation",
+     "unit": "Themes in Indian History Part I",
+     "unit_marks": 25,
+     "topics": [
+      "Early urban centres",
+      "Social institutions",
+      "Views of ASI and historians"
+     ]
+    },
+    {
+     "name": "Kings, Farmers and Towns: Early States and Economies (c. 600 BCE-600 CE)",
+     "unit": "Themes in Indian History Part I",
+     "unit_marks": 25,
+     "topics": [
+      "Political and economic trends",
+      "Inscriptional evidence"
+     ]
+    },
+    {
+     "name": "Kinship, Caste and Class: Early Societies (c. 600 BCE-600 CE)",
+     "unit": "Themes in Indian History Part I",
+     "unit_marks": 25,
+     "topics": [
+      "Social norms in ancient scriptures",
+      "Approaches to the Mahabharata"
+     ]
+    },
+    {
+     "name": "Thinkers, Beliefs and Buildings: Cultural Developments (c. 600 BCE-600 CE)",
+     "unit": "Themes in Indian History Part I",
+     "unit_marks": 25,
+     "topics": [
+      "Early religious developments",
+      "Buddhist sculpture"
+     ]
+    },
+    {
+     "name": "Through the Eyes of Travellers: Perceptions of Society (c. tenth-seventeenth centuries)",
+     "unit": "Themes in Indian History Part II",
+     "unit_marks": 25,
+     "topics": [
+      "Accounts of foreign travellers"
+     ]
+    },
+    {
+     "name": "Bhakti-Sufi Traditions: Changes in Religious Beliefs and Devotional Texts (c. eighth-eighteenth centuries)",
+     "unit": "Themes in Indian History Part II",
+     "unit_marks": 25,
+     "topics": [
+      "Bhakti and Sufi saints",
+      "Unity and harmony"
+     ]
+    },
+    {
+     "name": "An Imperial Capital: Vijayanagara (c. fourteenth-sixteenth centuries)",
+     "unit": "Themes in Indian History Part II",
+     "unit_marks": 25,
+     "topics": [
+      "Architecture and city planning",
+      "Water management",
+      "Administration",
+      "Traveller accounts"
+     ]
+    },
+    {
+     "name": "Peasants, Zamindars and the State: Agrarian Society and the Mughal Empire (c. sixteenth-seventeenth centuries)",
+     "unit": "Themes in Indian History Part II",
+     "unit_marks": 25,
+     "topics": [
+      "Agrarian change",
+      "State and agriculture"
+     ]
+    },
+    {
+     "name": "Colonialism and the Countryside: Exploring Official Archives",
+     "unit": "Themes in Indian History Part III",
+     "unit_marks": 25,
+     "topics": [
+      "British revenue systems",
+      "Colonial records",
+      "Impact on peasants and artisans"
+     ]
+    },
+    {
+     "name": "Rebels and the Raj: 1857 Revolt and its Representations",
+     "unit": "Themes in Indian History Part III",
+     "unit_marks": 25,
+     "topics": [
+      "Events and spread",
+      "Unity among rebels",
+      "Visual images of the revolt"
+     ]
+    },
+    {
+     "name": "Mahatma Gandhi and the National Movement: Civil Disobedience and Beyond",
+     "unit": "Themes in Indian History Part III",
+     "unit_marks": 25,
+     "topics": [
+      "Chronology of national movement",
+      "Gandhi's leadership",
+      "Newspapers and autobiographies as sources"
+     ]
+    },
+    {
+     "name": "Framing the Constitution: The Beginning of a New Era",
+     "unit": "Themes in Indian History Part III",
+     "unit_marks": 25,
+     "topics": [
+      "Constituent Assembly",
+      "Constitutional debates"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "geography",
+   "stream": "humanities",
+   "name": "Geography",
+   "name_hi": "भूगोल",
+   "pdf_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Geography_SecP2_2026-27.pdf",
+   "total_marks": 70,
+   "chapters": [
+    {
+     "name": "Population Distribution, Density, Growth and Composition",
+     "unit": "India: People and Economy - Unit I",
+     "unit_marks": 5,
+     "topics": [
+      "Distribution and density",
+      "Growth phases",
+      "Regional variation",
+      "Rural-urban, linguistic, religious composition"
+     ]
+    },
+    {
+     "name": "Human Settlements",
+     "unit": "India: People and Economy - Unit II",
+     "unit_marks": 3,
+     "topics": [
+      "Rural and urban settlements",
+      "Urbanisation",
+      "Functional classification of towns",
+      "Smart Cities Mission"
+     ]
+    },
+    {
+     "name": "Land Resources and Agriculture",
+     "unit": "India: People and Economy - Unit III",
+     "unit_marks": 10,
+     "topics": [
+      "Land use",
+      "Common property resources",
+      "Cropping seasons",
+      "Farming types",
+      "Agricultural problems"
+     ]
+    },
+    {
+     "name": "Water Resources",
+     "unit": "India: People and Economy - Unit III",
+     "unit_marks": 10,
+     "topics": [
+      "Surface and groundwater",
+      "Water demand",
+      "Water quality",
+      "Conservation and harvesting"
+     ]
+    },
+    {
+     "name": "Mineral and Energy Resources",
+     "unit": "India: People and Economy - Unit III",
+     "unit_marks": 10,
+     "topics": [
+      "Mineral belts",
+      "Conventional and non-conventional energy",
+      "Conservation"
+     ]
+    },
+    {
+     "name": "Planning and Sustainable Development in the Indian Context",
+     "unit": "India: People and Economy - Unit III",
+     "unit_marks": 10,
+     "topics": [
+      "Planning",
+      "Target-area programmes",
+      "Sustainable development",
+      "Case studies"
+     ]
+    },
+    {
+     "name": "Transport and Communication",
+     "unit": "India: People and Economy - Unit IV",
+     "unit_marks": 7,
+     "topics": [
+      "Land, water, air transport",
+      "Pipelines",
+      "Communication"
+     ]
+    },
+    {
+     "name": "International Trade",
+     "unit": "India: People and Economy - Unit IV",
+     "unit_marks": 7,
+     "topics": [
+      "Trade composition and direction",
+      "Seaports and hinterlands",
+      "Airports"
+     ]
+    },
+    {
+     "name": "Geographical Perspective on Selected Issues and Problems",
+     "unit": "India: People and Economy - Unit V",
+     "unit_marks": 5,
+     "topics": [
+      "Pollution",
+      "Urban waste",
+      "Rural-urban migration",
+      "Slums",
+      "Land degradation"
+     ]
+    },
+    {
+     "name": "Human Geography",
+     "unit": "Fundamentals of Human Geography - Unit I",
+     "unit_marks": 3,
+     "topics": [
+      "Nature and scope",
+      "Approaches and schools of thought",
+      "Fields"
+     ]
+    },
+    {
+     "name": "The World Population: Distribution, Density and Growth",
+     "unit": "Fundamentals of Human Geography - Unit II",
+     "unit_marks": 8,
+     "topics": [
+      "Distribution factors",
+      "Growth and components of change",
+      "Demographic transition",
+      "Population control"
+     ]
+    },
+    {
+     "name": "Human Development",
+     "unit": "Fundamentals of Human Geography - Unit II",
+     "unit_marks": 8,
+     "topics": [
+      "Concept and approaches",
+      "HDI, HPI, GNH",
+      "International comparisons"
+     ]
+    },
+    {
+     "name": "Primary Activities",
+     "unit": "Fundamentals of Human Geography - Unit III",
+     "unit_marks": 19,
+     "topics": [
+      "Hunting, gathering, pastoralism",
+      "Subsistence and commercial agriculture",
+      "Mining"
+     ]
+    },
+    {
+     "name": "Secondary Activities",
+     "unit": "Fundamentals of Human Geography - Unit III",
+     "unit_marks": 19,
+     "topics": [
+      "Manufacturing",
+      "Industrial location factors",
+      "Industry classification",
+      "High-tech industry"
+     ]
+    },
+    {
+     "name": "Tertiary and Quaternary Activities",
+     "unit": "Fundamentals of Human Geography - Unit III",
+     "unit_marks": 19,
+     "topics": [
+      "Trade and services",
+      "Tourism",
+      "Quaternary and quinary activities",
+      "Digital divide"
+     ]
+    },
+    {
+     "name": "Transport, Communication and Trade",
+     "unit": "Fundamentals of Human Geography - Unit III",
+     "unit_marks": 19,
+     "topics": [
+      "Transport modes",
+      "Sea and air routes",
+      "Pipelines",
+      "Satellite communication, internet"
+     ]
+    },
+    {
+     "name": "International Trade",
+     "unit": "Fundamentals of Human Geography - Unit III",
+     "unit_marks": 19,
+     "topics": [
+      "Basis of trade",
+      "Balance of trade",
+      "Free trade, dumping, WTO",
+      "Trade blocs",
+      "Ports"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "polsci",
+   "stream": "humanities",
+   "name": "Political Science",
+   "name_hi": "राजनीति विज्ञान",
+   "pdf_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/PoliticalScience_SecP2_2026-27.pdf",
+   "total_marks": 80,
+   "chapters": [
+    {
+     "name": "The End of Bipolarity",
+     "unit": "Contemporary World Politics",
+     "unit_marks": 6,
+     "topics": []
+    },
+    {
+     "name": "Contemporary Centres of Power",
+     "unit": "Contemporary World Politics",
+     "unit_marks": 6,
+     "topics": []
+    },
+    {
+     "name": "Contemporary South Asia",
+     "unit": "Contemporary World Politics",
+     "unit_marks": 6,
+     "topics": []
+    },
+    {
+     "name": "International Organizations",
+     "unit": "Contemporary World Politics",
+     "unit_marks": 6,
+     "topics": []
+    },
+    {
+     "name": "Security in the Contemporary World",
+     "unit": "Contemporary World Politics",
+     "unit_marks": 6,
+     "topics": []
+    },
+    {
+     "name": "Environment and Natural Resources",
+     "unit": "Contemporary World Politics",
+     "unit_marks": 6,
+     "topics": []
+    },
+    {
+     "name": "Globalisation",
+     "unit": "Contemporary World Politics",
+     "unit_marks": 4,
+     "topics": []
+    },
+    {
+     "name": "Challenges of Nation-Building",
+     "unit": "Politics in India since Independence",
+     "unit_marks": 6,
+     "topics": []
+    },
+    {
+     "name": "Era of One-Party Dominance",
+     "unit": "Politics in India since Independence",
+     "unit_marks": 4,
+     "topics": []
+    },
+    {
+     "name": "Politics of Planned Development",
+     "unit": "Politics in India since Independence",
+     "unit_marks": 2,
+     "topics": []
+    },
+    {
+     "name": "India's External Relations",
+     "unit": "Politics in India since Independence",
+     "unit_marks": 6,
+     "topics": []
+    },
+    {
+     "name": "Challenges to and Restoration of the Congress System",
+     "unit": "Politics in India since Independence",
+     "unit_marks": 4,
+     "topics": []
+    },
+    {
+     "name": "The Crisis of Democratic Order",
+     "unit": "Politics in India since Independence",
+     "unit_marks": 4,
+     "topics": []
+    },
+    {
+     "name": "Regional Aspirations",
+     "unit": "Politics in India since Independence",
+     "unit_marks": 6,
+     "topics": []
+    },
+    {
+     "name": "Recent Developments in Indian Politics",
+     "unit": "Politics in India since Independence",
+     "unit_marks": 8,
+     "topics": []
+    }
+   ]
+  },
+  {
+   "id": "english",
+   "stream": "all",
+   "name": "English Core",
+   "name_hi": "अंग्रेज़ी कोर",
+   "pdf_url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/English_core_SecP2_2026-27.pdf",
+   "total_marks": 80,
+   "chapters": [
+    {
+     "name": "Reading Skills",
+     "unit": "Section A",
+     "unit_marks": 22,
+     "topics": [
+      "Unseen passage (12)",
+      "Case-based passage (10)"
+     ]
+    },
+    {
+     "name": "Creative Writing Skills",
+     "unit": "Section B",
+     "unit_marks": 18,
+     "topics": [
+      "Notice (4)",
+      "Invitation/reply (4)",
+      "Letter (5)",
+      "Article/report (5)"
+     ]
+    },
+    {
+     "name": "Flamingo: The Last Lesson",
+     "unit": "Section C: Literature (Flamingo prose)",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Flamingo: Lost Spring",
+     "unit": "Section C: Literature (Flamingo prose)",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Flamingo: Deep Water",
+     "unit": "Section C: Literature (Flamingo prose)",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Flamingo: The Rattrap",
+     "unit": "Section C: Literature (Flamingo prose)",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Flamingo: Indigo",
+     "unit": "Section C: Literature (Flamingo prose)",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Flamingo: Poets and Pancakes",
+     "unit": "Section C: Literature (Flamingo prose)",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Flamingo: The Interview",
+     "unit": "Section C: Literature (Flamingo prose)",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Flamingo: Going Places",
+     "unit": "Section C: Literature (Flamingo prose)",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Flamingo: My Mother at Sixty-Six",
+     "unit": "Section C: Literature (Flamingo poetry)",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Flamingo: Keeping Quiet",
+     "unit": "Section C: Literature (Flamingo poetry)",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Flamingo: A Thing of Beauty",
+     "unit": "Section C: Literature (Flamingo poetry)",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Flamingo: A Roadside Stand",
+     "unit": "Section C: Literature (Flamingo poetry)",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Flamingo: Aunt Jennifer's Tigers",
+     "unit": "Section C: Literature (Flamingo poetry)",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Vistas: The Third Level",
+     "unit": "Section C: Literature (Vistas)",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Vistas: The Tiger King",
+     "unit": "Section C: Literature (Vistas)",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Vistas: Journey to the End of the Earth",
+     "unit": "Section C: Literature (Vistas)",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Vistas: The Enemy",
+     "unit": "Section C: Literature (Vistas)",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Vistas: On the Face of It",
+     "unit": "Section C: Literature (Vistas)",
+     "unit_marks": 40,
+     "topics": []
+    },
+    {
+     "name": "Vistas: Memories of Childhood",
+     "unit": "Section C: Literature (Vistas)",
+     "unit_marks": 40,
+     "topics": []
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  "physics: unit_marks printed only for Units I(16), III(17), V(18), VII(12) in extraction; others null; extraction was paraphrased, verify against PDF",
+  "accountancy: PDF names no chapters, units used as chapters; theory 80 marks per structure table shown (header read 2025-26)",
+  "business: per-unit marks not captured (null); Part A 50 / Part B 30 only",
+  "polsci/english: per-chapter topics not captured; english marks are by section, not by chapter",
+  "math: PDF states no chapter-wise weightage; unit marks only; biology: Units I-V are Class XI, only VI-X included",
+  "geography: theory total 70 (two books x35) + 30 practical; chapter marks within a unit are the unit weightage; Geography Practical II omitted",
+  "history: 25 marks per Part (I,II,III) + 5 map; unit_marks = Part marks"
+ ]
+}

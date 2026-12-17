@@ -38,7 +38,7 @@ class _RoadmapScreenState extends State<RoadmapScreen> {
               child: Text(s.t('roadmap'), style: ts(30, w: FontWeight.w600)),
             ),
           ),
-          if (s.classLevel != 10)
+          if (!s.realContent)
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
               child: Text(s.t('content_note'), style: ts(12, c: C.mute)),
