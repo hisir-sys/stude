@@ -40,10 +40,9 @@ Then add the Kotlin snippet from `docs/ANDROID_LOCK.md`. Roadmap content is samp
 Supabase project `stude` (ap-south-1). Schema is in `supabase/migrations/0001_content_schema.sql` and is already applied. Tables are read-only to the app through the publishable key (RLS). Notices and documents are empty until the scraper exists; the app shows empty states and caches whatever it last fetched.
 
 ## Scraper
-
-`scraper/scrape.py` reads the CBSE Academic circulars page into `notices`; `scraper/scrape_docs.py` reads sample papers, marking schemes (classes 10 and 12 pages) and syllabus (9-12) into `documents`. It never deletes, and a run that finds nothing (or far less than we hold) is logged as failed and writes nothing. A GitHub Action runs it every 6 hours. Add repo secrets `SUPABASE_URL` and `SUPABASE_SERVICE_KEY` (service role key, never put it in the app).
-Test locally: `cd scraper && pip install -r requirements.txt pytest && pytest && python scrape.py --dry-run`
+Scraping runs inside Supabase, so no secrets live in GitHub. The Edge Function `supabase/functions/scrape` is called by pg_cron (`supabase/migrations/0002_scrape_cron.sql`): notices every 15 minutes, documents (sample papers and marking schemes for classes 10 and 12, syllabus 9-12) hourly. It only upserts, never deletes, and a run that finds nothing (or far less than we hold) is logged in `scrape_runs` and writes nothing. CBSE publishes sample papers only for classes 10 and 12.
+`scraper_local/` holds the Python equivalents for running by hand: `cd scraper_local && pip install -r requirements.txt pytest && pytest && python scrape.py --dry-run`
 
 ## Curriculum data
 
-`data/content/*.json` holds the official syllabus structure for classes 8-12 (CBSE 2026-27 curriculum PDFs; NCERT for class 8), extracted with gaps listed in each file. `python data/build_seed.py` turns it into `supabase/seed/`, and the `seed-curriculum` workflow (or `python data/apply_seed.py` with the two secrets) loads it into Supabase. Per-chapter marks are the unit's syllabus marks split evenly across its chapters: an estimate until real paper-trend reports are loaded.
+`data/content/*.json` holds the official syllabus structure for classes 8-12 (CBSE 2026-27 curriculum PDFs; NCERT for class 8), extracted with gaps listed in each file. `python data/build_seed.py` turns it into `supabase/seed/`, and it was loaded into Supabase directly (already applied). Per-chapter marks are the unit's syllabus marks split evenly across its chapters: an estimate until real paper-trend reports are loaded.
