@@ -56,6 +56,10 @@ class FocusEngine {
   FocusPhase _phase = FocusPhase.focus;
   FocusStatus _status = FocusStatus.idle;
   String? _topicId;
+  // Free modes: a stopwatch (no end) or a countdown of [_target]. Neither has
+  // breaks. With neither set the classic pomodoro cycle runs.
+  bool _stopwatch = false;
+  Duration? _target;
   DateTime? _phaseStartedAt;
   DateTime? _sessionStartedAt;
   Duration _frozen = Duration.zero;
@@ -68,6 +72,14 @@ class FocusEngine {
   FocusPhase get phase => _phase;
   FocusStatus get status => _status;
   String? get topicId => _topicId;
+
+  /// True while a stopwatch session (count up, no end) is running.
+  bool get isStopwatch => _stopwatch;
+
+  /// Length of the running countdown, or null (stopwatch / pomodoro).
+  Duration? get target => _target;
+
+  Duration get _focusLength => _target ?? settings.focus;
 
   /// Distractions in the focus block currently running.
   int get distractions => _distractions;
@@ -83,8 +95,8 @@ class FocusEngine {
   Duration get phaseElapsed => _elapsedAt(clock.now());
 
   Duration get phaseRemaining {
-    if (_status == FocusStatus.idle) return settings.focus;
-    final left = settings.durationOf(_phase) - phaseElapsed;
+    if (_status == FocusStatus.idle) return _focusLength;
+    final left = (_phase == FocusPhase.focus ? _focusLength : settings.durationOf(_phase)) - phaseElapsed;
     return left.isNegative ? Duration.zero : left;
   }
 
@@ -93,9 +105,14 @@ class FocusEngine {
     if (_status == FocusStatus.idle) _topicId = topicId;
   }
 
-  void start({String? topicId}) {
+  /// Starts a focus session. With [stopwatch] it counts up until stopped; with
+  /// [target] it counts down that long and ends by itself; with neither it is
+  /// the classic focus block followed by breaks.
+  void start({String? topicId, Duration? target, bool stopwatch = false}) {
     if (_status != FocusStatus.idle) return;
     if (topicId != null) _topicId = topicId;
+    _stopwatch = stopwatch;
+    _target = stopwatch ? null : target;
     final now = clock.now();
     _awayAt = null;
     _distractions = 0;
@@ -129,7 +146,7 @@ class FocusEngine {
     if (_phase == FocusPhase.focus) {
       final credited = _elapsedAt(now);
       if (credited >= settings.minLogged) {
-        _pending.add(_makeSession(now, completed: false, credited: credited));
+        _pending.add(_makeSession(now, completed: _stopwatch, credited: credited));
       }
     }
     _reset();
@@ -164,8 +181,9 @@ class FocusEngine {
     var guard = 0;
     while (_status == FocusStatus.running && guard++ < 16) {
       final now = clock.now();
+      if (_stopwatch && _phase == FocusPhase.focus) return;
       final elapsed = _elapsedAt(now);
-      final total = settings.durationOf(_phase);
+      final total = _phase == FocusPhase.focus ? _focusLength : settings.durationOf(_phase);
       if (elapsed < total) return;
       _completePhase(now.subtract(elapsed - total));
     }
@@ -203,8 +221,13 @@ class FocusEngine {
   void _completePhase(DateTime endedAt) {
     if (_phase == FocusPhase.focus) {
       _pending.add(
-        _makeSession(endedAt, completed: true, credited: settings.focus),
+        _makeSession(endedAt, completed: true, credited: _focusLength),
       );
+      if (_target != null) {
+        // A custom countdown ends the session: no breaks.
+        _reset();
+        return;
+      }
       _distractions = 0;
       _sessionStartedAt = null;
       _cycleCount++;
@@ -236,6 +259,8 @@ class FocusEngine {
   void _reset() {
     _phase = FocusPhase.focus;
     _status = FocusStatus.idle;
+    _stopwatch = false;
+    _target = null;
     _phaseStartedAt = null;
     _sessionStartedAt = null;
     _frozen = Duration.zero;
@@ -248,6 +273,8 @@ class FocusEngine {
         'phase': _phase.name,
         'status': _status.name,
         'topicId': _topicId,
+        'stopwatch': _stopwatch,
+        'targetMs': _target?.inMilliseconds,
         'phaseStartedAt': _phaseStartedAt?.millisecondsSinceEpoch,
         'sessionStartedAt': _sessionStartedAt?.millisecondsSinceEpoch,
         'frozenMs': _frozen.inMilliseconds,
@@ -267,6 +294,9 @@ class FocusEngine {
     _phase = FocusPhase.values.byName(j['phase'] as String);
     _status = FocusStatus.values.byName(j['status'] as String);
     _topicId = j['topicId'] as String?;
+    _stopwatch = (j['stopwatch'] as bool?) ?? false;
+    final tm = j['targetMs'] as int?;
+    _target = tm == null ? null : Duration(milliseconds: tm);
     _phaseStartedAt = dt(j['phaseStartedAt']);
     _sessionStartedAt = dt(j['sessionStartedAt']);
     _frozen = Duration(milliseconds: (j['frozenMs'] as int?) ?? 0);

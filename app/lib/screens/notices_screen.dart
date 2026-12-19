@@ -18,7 +18,7 @@ class NoticesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
-    final list = s.content.noticesFor(s.classLevel);
+    final list = s.visibleNotices;
     return Scaffold(
       backgroundColor: C.bg,
       appBar: AppBar(

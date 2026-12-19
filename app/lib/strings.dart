@@ -2,6 +2,16 @@
 /// message key from stude_core.
 const Map<String, Map<String, String>> _strings = {
   'en': {
+    'study_how': 'How do you want to study?',
+    'stopwatch': 'Stopwatch',
+    'stopwatch_sub': 'Study as much as you can',
+    'timer': 'Timer',
+    'custom_min': 'Custom minutes',
+    'start_timer': 'Start timer',
+    'todo_tab': 'To-do',
+    'roadmap_tab': 'Roadmap',
+    'chapters_done': 'chapters done',
+    'add_todo': 'Add a task',
     'upd_title': 'App updates',
     'upd_version': 'Version',
     'upd_check': 'Check for updates',
@@ -195,6 +205,16 @@ const Map<String, Map<String, String>> _strings = {
     'dm_ready': 'Ready? Start a focus session.',
   },
   'hi': {
+    'study_how': 'कैसे पढ़ना है?',
+    'stopwatch': 'स्टॉपवॉच',
+    'stopwatch_sub': 'जितना पढ़ सको, पढ़ो',
+    'timer': 'टाइमर',
+    'custom_min': 'अपने मिनट',
+    'start_timer': 'टाइमर शुरू करो',
+    'todo_tab': 'टू-डू',
+    'roadmap_tab': 'रोडमैप',
+    'chapters_done': 'चैप्टर पूरे',
+    'add_todo': 'काम जोड़ो',
     'upd_title': 'ऐप अपडेट',
     'upd_version': 'संस्करण',
     'upd_check': 'अपडेट जाँचें',

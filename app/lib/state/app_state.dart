@@ -7,6 +7,8 @@ import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stude_core/stude_core.dart';
 
+import '../data/subject_filter.dart';
+
 import '../data/content_repo.dart';
 import '../data/update_repo.dart';
 
@@ -183,8 +185,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   // ---- focus actions -----------------------------------------------------
 
-  void startFocus({String? topicId}) {
-    engine.start(topicId: topicId);
+  void startFocus({String? topicId, Duration? target, bool stopwatch = false}) {
+    engine.start(topicId: topicId, target: target, stopwatch: stopwatch);
     _save();
     notifyListeners();
   }
@@ -299,6 +301,26 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     roadmap = r;
     _save();
     notifyListeners();
+  }
+
+  /// Ticks a whole chapter done (every topic) or back to not started. Other
+  /// chapters are untouched, so studying in any order keeps the roadmap right.
+  void setChapterDone(String chapterId, bool done) {
+    final found = roadmap.findChapter(chapterId);
+    if (found == null) return;
+    var r = roadmap;
+    for (final t in found.chapter.topics) {
+      r = r.setStatus(t.id, done ? TopicStatus.done : TopicStatus.notStarted);
+    }
+    _roadmapChanged(r);
+  }
+
+  /// A task the student adds to a subject's to-do list.
+  void addTodo(String subjectId, String title) {
+    final cid = _newId();
+    var r = roadmap.addChapter(subjectId, id: cid, name: title);
+    r = r.addTopic(cid, id: '$cid-00', title: title);
+    _roadmapChanged(r);
   }
 
   void setTopicStatus(String topicId, TopicStatus s) =>
@@ -574,6 +596,33 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
                   : sj['name_en'] as String,
             ),
       ];
+
+  SubjectFilter get _filter => SubjectFilter([
+        for (final sj in content.curriculum(classLevel))
+          if (!(classLevel >= 11 &&
+              stream != null &&
+              sj['stream'] != null &&
+              sj['stream'] != stream))
+            (id: sj['id'] as String, name: sj['name_en'] as String),
+      ], subjectIds);
+
+  /// Documents of the student's class and chosen subjects.
+  List<Doc> get visibleDocs {
+    final f = _filter;
+    return [
+      for (final d in content.docs)
+        if (d.classLevel == classLevel && f.shows(d.title, subjectId: d.subjectId)) d,
+    ];
+  }
+
+  /// Notices of the student's class that are not about a subject they skipped.
+  List<Notice> get visibleNotices {
+    final f = _filter;
+    return [
+      for (final n in content.noticesFor(classLevel))
+        if (f.shows(n.title)) n,
+    ];
+  }
 
   void setSubjects(Set<String>? ids) {
     subjectIds = (ids == null || ids.isEmpty) ? null : ids;

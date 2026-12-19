@@ -8,9 +8,7 @@ import '../widgets/dumpy.dart';
 /// Course path: a winding road of chapter nodes (green done, blue in
 /// progress, pale not started), like the course-progress reference.
 class RoadmapScreen extends StatefulWidget {
-  const RoadmapScreen({super.key, required this.onStart});
-
-  final ValueChanged<String> onStart;
+  const RoadmapScreen({super.key});
 
   @override
   State<RoadmapScreen> createState() => _RoadmapScreenState();
@@ -18,6 +16,7 @@ class RoadmapScreen extends StatefulWidget {
 
 class _RoadmapScreenState extends State<RoadmapScreen> {
   int _subject = 0;
+  int _tab = 0; // 0 = to-do list, 1 = roadmap
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +24,14 @@ class _RoadmapScreenState extends State<RoadmapScreen> {
     final subjects = s.roadmap.subjects;
     if (subjects.isEmpty) return const SizedBox();
     final sub = subjects[_subject.clamp(0, subjects.length - 1)];
-    final firstOpen = sub.chapters.indexWhere((c) => c.progress < 1);
+    // Roadmap order: unfinished chapters first (weak ones earlier, otherwise
+    // syllabus order), finished chapters last. Ticking a chapter in any order
+    // re-sorts this by itself.
+    final open = [for (final c in sub.chapters) if (c.progress < 1) c]
+      ..sort((a, b) => (b.rating == ChapterRating.weak ? 1 : 0)
+          .compareTo(a.rating == ChapterRating.weak ? 1 : 0));
+    final finished = [for (final c in sub.chapters) if (c.progress >= 1) c];
+    final ordered = [...open, ...finished];
 
     return SafeArea(
       bottom: false,
@@ -70,21 +76,112 @@ class _RoadmapScreenState extends State<RoadmapScreen> {
               },
             ),
           ),
-          Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 130),
-              itemCount: sub.chapters.length,
-              itemBuilder: (context, i) {
-                final ch = sub.chapters[i];
-                return _PathRow(
-                  index: i,
-                  last: i == sub.chapters.length - 1,
-                  chapter: ch,
-                  current: i == firstOpen,
-                  onTap: () => _openChapter(context, ch.id),
-                );
-              },
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+            child: Row(
+              children: [
+                for (final e in [s.t('todo_tab'), s.t('roadmap_tab')].asMap().entries)
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: () => setState(() => _tab = e.key),
+                      child: Container(
+                        margin: EdgeInsets.only(right: e.key == 0 ? 8 : 0),
+                        padding: const EdgeInsets.symmetric(vertical: 11),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: _tab == e.key ? C.yellow : C.card,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(e.value, style: ts(14, w: FontWeight.w700)),
+                      ),
+                    ),
+                  ),
+              ],
             ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(22, 10, 20, 0),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                '${finished.length}/${sub.chapters.length} ${s.t('chapters_done')}',
+                style: ts(12.5, c: C.mute),
+              ),
+            ),
+          ),
+          Expanded(
+            child: _tab == 0
+                ? ListView(
+                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 130),
+                    children: [
+                      for (final ch in sub.chapters)
+                        Container(
+                          margin: const EdgeInsets.only(bottom: 8),
+                          decoration: BoxDecoration(
+                            color: C.card,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Row(
+                            children: [
+                              Checkbox(
+                                value: ch.progress >= 1,
+                                activeColor: C.pathGreen,
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(6)),
+                                onChanged: (v) => s.setChapterDone(ch.id, v == true),
+                              ),
+                              Expanded(
+                                child: GestureDetector(
+                                  behavior: HitTestBehavior.opaque,
+                                  onTap: () => _openChapter(context, ch.id),
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(vertical: 12),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          ch.name,
+                                          style: ts(
+                                            14.5,
+                                            w: FontWeight.w600,
+                                            c: ch.progress >= 1 ? C.mute : C.ink,
+                                          ),
+                                        ),
+                                        if (ch.topics.length > 1)
+                                          Text(
+                                            '${ch.topics.where((t) => t.status == TopicStatus.done || t.status == TopicStatus.revised).length}/${ch.topics.length} ${s.t('topics')}',
+                                            style: ts(11.5, c: C.mute),
+                                          ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const Padding(
+                                padding: EdgeInsets.only(right: 12),
+                                child: Icon(Icons.chevron_right_rounded, color: C.mute),
+                              ),
+                            ],
+                          ),
+                        ),
+                      const SizedBox(height: 6),
+                      _AddTodo(subjectId: sub.id),
+                    ],
+                  )
+                : ListView.builder(
+                    padding: const EdgeInsets.fromLTRB(20, 18, 20, 130),
+                    itemCount: ordered.length,
+                    itemBuilder: (context, i) {
+                      final ch = ordered[i];
+                      return _PathRow(
+                        index: i,
+                        last: i == ordered.length - 1,
+                        chapter: ch,
+                        current: open.isNotEmpty && i == 0,
+                        onTap: () => _openChapter(context, ch.id),
+                      );
+                    },
+                  ),
           ),
         ],
       ),
@@ -99,13 +196,7 @@ class _RoadmapScreenState extends State<RoadmapScreen> {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
-      builder: (_) => _ChapterSheet(
-        chapterId: chapterId,
-        onStart: (id) {
-          Navigator.of(context).pop();
-          widget.onStart(id);
-        },
-      ),
+      builder: (_) => _ChapterSheet(chapterId: chapterId),
     );
   }
 }
@@ -243,10 +334,9 @@ class _RoadPainter extends CustomPainter {
 }
 
 class _ChapterSheet extends StatelessWidget {
-  const _ChapterSheet({required this.chapterId, required this.onStart});
+  const _ChapterSheet({required this.chapterId});
 
   final String chapterId;
-  final ValueChanged<String> onStart;
 
   @override
   Widget build(BuildContext context) {
@@ -259,9 +349,6 @@ class _ChapterSheet extends StatelessWidget {
       ChapterRating.ok: s.t('rating_ok'),
       ChapterRating.good: s.t('rating_good'),
     };
-    final firstOpen = ch.topics.where((t) => t.status != TopicStatus.done &&
-        t.status != TopicStatus.revised);
-
     return DraggableScrollableSheet(
       expand: false,
       initialChildSize: 0.78,
@@ -357,20 +444,6 @@ class _ChapterSheet extends StatelessWidget {
             ),
           ),
           _AddTopic(chapterId: ch.id),
-          const SizedBox(height: 16),
-          if (firstOpen.isNotEmpty)
-            GestureDetector(
-              onTap: () => onStart(firstOpen.first.id),
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: C.yellow,
-                  borderRadius: BorderRadius.circular(28),
-                ),
-                child: Text(s.t('study_this'), style: ts(16, w: FontWeight.w700)),
-              ),
-            ),
         ],
       ),
     );
@@ -424,6 +497,54 @@ class _AddTopicState extends State<_AddTopic> {
       onSubmitted: (_) => _submit(),
       decoration: InputDecoration(
         hintText: s.t('add_topic'),
+        filled: true,
+        fillColor: C.card,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(24),
+          borderSide: BorderSide.none,
+        ),
+        suffixIcon: IconButton(
+          onPressed: _submit,
+          icon: const Icon(Icons.add_circle_rounded, color: C.yellow),
+        ),
+      ),
+    );
+  }
+}
+
+class _AddTodo extends StatefulWidget {
+  const _AddTodo({required this.subjectId});
+
+  final String subjectId;
+
+  @override
+  State<_AddTodo> createState() => _AddTodoState();
+}
+
+class _AddTodoState extends State<_AddTodo> {
+  final _c = TextEditingController();
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final v = _c.text.trim();
+    if (v.isEmpty) return;
+    AppScope.read(context).addTodo(widget.subjectId, v);
+    _c.clear();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppScope.of(context);
+    return TextField(
+      controller: _c,
+      onSubmitted: (_) => _submit(),
+      decoration: InputDecoration(
+        hintText: s.t('add_todo'),
         filled: true,
         fillColor: C.card,
         border: OutlineInputBorder(

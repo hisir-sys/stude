@@ -38,160 +38,141 @@ void openFocus(BuildContext context) {
   );
 }
 
-/// The big "+" button: resume the running session, or pick a topic and start.
+/// The big "+" button: resume the running session, or choose how to study.
 Future<void> startFlow(BuildContext context) async {
   final s = AppScope.read(context);
   if (s.engine.status != FocusStatus.idle) {
     openFocus(context);
     return;
   }
-  final result = await showModalBottomSheet<_Pick>(
+  final result = await showModalBottomSheet<_Mode>(
     context: context,
     isScrollControlled: true,
     backgroundColor: C.bg,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
     ),
-    builder: (_) => const _TopicPicker(),
+    builder: (_) => const _ModePicker(),
   );
   if (result == null || !context.mounted) return;
-  s.startFocus(topicId: result.topicId);
+  s.startFocus(
+    stopwatch: result.target == null,
+    target: result.target,
+  );
   openFocus(context);
 }
 
-/// Start a session on a specific topic (from the roadmap).
-void startOnTopic(BuildContext context, String topicId) {
-  final s = AppScope.read(context);
-  if (s.engine.status == FocusStatus.idle) {
-    s.startFocus(topicId: topicId);
+/// null target = stopwatch.
+class _Mode {
+  const _Mode(this.target);
+  final Duration? target;
+}
+
+class _ModePicker extends StatefulWidget {
+  const _ModePicker();
+
+  @override
+  State<_ModePicker> createState() => _ModePickerState();
+}
+
+class _ModePickerState extends State<_ModePicker> {
+  int _minutes = 30;
+  final _custom = TextEditingController();
+
+  @override
+  void dispose() {
+    _custom.dispose();
+    super.dispose();
   }
-  openFocus(context);
-}
-
-class _Pick {
-  const _Pick(this.topicId);
-  final String? topicId;
-}
-
-class _TopicPicker extends StatelessWidget {
-  const _TopicPicker();
 
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
-    final sg = s.suggested;
-    return DraggableScrollableSheet(
-      expand: false,
-      initialChildSize: 0.75,
-      maxChildSize: 0.95,
-      builder: (context, controller) => ListView(
-        controller: controller,
-        padding: const EdgeInsets.fromLTRB(20, 14, 20, 30),
+    final inset = MediaQuery.of(context).viewInsets.bottom;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(20, 18, 20, 28 + inset),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Center(
             child: Container(
               width: 44,
-              height: 5,
-              decoration: BoxDecoration(
-                color: C.mute.withOpacity(0.4),
-                borderRadius: BorderRadius.circular(3),
-              ),
+              height: 4,
+              decoration: BoxDecoration(color: C.sand, borderRadius: BorderRadius.circular(2)),
             ),
           ),
           const SizedBox(height: 18),
-          Text(s.t('pick_topic'), style: ts(24, w: FontWeight.w700)),
+          Text(s.t('study_how'), style: ts(26, w: FontWeight.w700)),
           const SizedBox(height: 16),
-          if (sg != null)
-            _PickTile(
-              color: C.yellowSoft,
-              title: sg.topic.title,
-              sub: '${sg.subject.name} · ${sg.chapter.name}',
-              badge: s.t('suggested'),
-              onTap: () => Navigator.pop(context, _Pick(sg.topic.id)),
+          GestureDetector(
+            onTap: () => Navigator.of(context).pop(const _Mode(null)),
+            child: Container(
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(color: C.yellow, borderRadius: BorderRadius.circular(28)),
+              child: Row(children: [
+                const Icon(Icons.timer_outlined, size: 30),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(s.t('stopwatch'), style: ts(18, w: FontWeight.w700)),
+                    Text(s.t('stopwatch_sub'), style: ts(13, c: C.ink.withOpacity(0.65))),
+                  ]),
+                ),
+                const Icon(Icons.play_circle_fill_rounded, size: 34),
+              ]),
             ),
-          const SizedBox(height: 10),
-          _PickTile(
-            color: const Color(0xFFE3DCCB),
-            title: s.t('free_study'),
-            sub: '',
-            onTap: () => Navigator.pop(context, const _Pick(null)),
           ),
-          for (final sub in s.roadmap.subjects)
-            for (final c in sub.chapters)
-              if (c.topics.any((t) => t.status.progress < 1)) ...[
-                Padding(
-                  padding: const EdgeInsets.only(top: 18, bottom: 8),
-                  child: Text(
-                    '${sub.name} · ${c.name}',
-                    style: ts(13, c: C.mute),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(color: C.card, borderRadius: BorderRadius.circular(28)),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(s.t('timer'), style: ts(18, w: FontWeight.w700)),
+              const SizedBox(height: 10),
+              Wrap(spacing: 8, runSpacing: 8, children: [
+                for (final m in const [30, 60])
+                  ChoiceChip(
+                    label: Text('$m ${s.t('min')}', style: ts(14, w: FontWeight.w600)),
+                    selected: _minutes == m && _custom.text.isEmpty,
+                    selectedColor: C.yellow,
+                    onSelected: (_) => setState(() {
+                      _minutes = m;
+                      _custom.clear();
+                    }),
+                  ),
+                SizedBox(
+                  width: 120,
+                  child: TextField(
+                    controller: _custom,
+                    keyboardType: TextInputType.number,
+                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                    decoration: InputDecoration(
+                      isDense: true,
+                      hintText: s.t('custom_min'),
+                      suffixText: s.t('min'),
+                    ),
+                    onChanged: (_) => setState(() {}),
                   ),
                 ),
-                for (final t in c.topics)
-                  if (t.status.progress < 1)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: _PickTile(
-                        color: C.card,
-                        title: t.title,
-                        sub: '',
-                        onTap: () => Navigator.pop(context, _Pick(t.id)),
-                      ),
-                    ),
-              ],
+              ]),
+              const SizedBox(height: 14),
+              PillButton(
+                label: s.t('start_timer'),
+                onTap: () {
+                  final c = int.tryParse(_custom.text);
+                  final m = (c != null && c > 0) ? c : _minutes;
+                  Navigator.of(context).pop(_Mode(Duration(minutes: m.clamp(1, 600))));
+                },
+              ),
+            ]),
+          ),
         ],
       ),
     );
   }
 }
 
-class _PickTile extends StatelessWidget {
-  const _PickTile({
-    required this.color,
-    required this.title,
-    required this.sub,
-    required this.onTap,
-    this.badge,
-  });
-
-  final Color color;
-  final String title;
-  final String sub;
-  final String? badge;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(22),
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (badge != null)
-                      Text(badge!, style: ts(11.5, w: FontWeight.w500, c: C.ink.withOpacity(0.55))),
-                    Text(title, style: ts(16, w: FontWeight.w700)),
-                    if (sub.isNotEmpty)
-                      Text(sub, style: ts(12.5, w: FontWeight.w500, c: C.ink.withOpacity(0.6))),
-                  ],
-                ),
-              ),
-              const Icon(Icons.play_circle_fill_rounded, size: 30, color: C.ink),
-            ],
-          ),
-        ),
-      );
-}
-
-/// The locked study screen, modelled on the pomodoro reference: big timer,
-/// session dots, round controls. Dumpy replaces the mascot, and the roadmap
-/// of the current chapter stays visible underneath.
 class FocusScreen extends StatefulWidget {
   const FocusScreen({super.key});
 
@@ -256,11 +237,13 @@ class _FocusScreenState extends State<FocusScreen> {
       }
     });
 
-    final rem = e.phaseRemaining;
-    final timer = '${_two(rem.inMinutes)}:${_two(rem.inSeconds.remainder(60))}';
+    final shown = e.isStopwatch ? e.phaseElapsed : e.phaseRemaining;
+    final h = shown.inHours;
+    final timer = h > 0
+        ? '$h:${_two(shown.inMinutes.remainder(60))}:${_two(shown.inSeconds.remainder(60))}'
+        : '${_two(shown.inMinutes)}:${_two(shown.inSeconds.remainder(60))}';
     final running = e.status == FocusStatus.running;
     final dumpy = s.dumpy;
-    final ref = e.topicId == null ? null : s.roadmap.findTopic(e.topicId!);
 
     return PopScope(
       canPop: !locked,
@@ -328,8 +311,8 @@ class _FocusScreenState extends State<FocusScreen> {
               Center(
                 child: Text(
                   timer,
-                  style: const TextStyle(
-                    fontSize: 88,
+                  style: TextStyle(
+                    fontSize: h > 0 ? 64 : 88,
                     fontWeight: FontWeight.w800,
                     color: C.ink,
                     fontFeatures: [FontFeature.tabularFigures()],
@@ -338,17 +321,6 @@ class _FocusScreenState extends State<FocusScreen> {
                 ),
               ),
               const SizedBox(height: 4),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  for (var i = 0; i < e.settings.sessionsBeforeLongBreak; i++)
-                    _SessionDot(
-                      state: i < e.cycleCount
-                          ? 2
-                          : (i == e.cycleCount && !onBreak ? 1 : 0),
-                    ),
-                ],
-              ),
               const SizedBox(height: 26),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -377,8 +349,6 @@ class _FocusScreenState extends State<FocusScreen> {
                 ),
               ),
               const SizedBox(height: 22),
-              _RoadmapStrip(ref: ref),
-              const SizedBox(height: 12),
               StudeCard(
                 color: Colors.white.withOpacity(0.7),
                 child: Row(
@@ -398,46 +368,6 @@ class _FocusScreenState extends State<FocusScreen> {
       ),
     );
   }
-}
-
-class _SessionDot extends StatelessWidget {
-  const _SessionDot({required this.state});
-
-  /// 0 = pending, 1 = in progress, 2 = done
-  final int state;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 6),
-        child: Container(
-          width: 22,
-          height: 22,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: state == 2 ? C.heat[3] : Colors.transparent,
-            border: Border.all(color: C.heat[3], width: 2),
-          ),
-          child: state == 1
-              ? Align(
-                  alignment: Alignment.centerLeft,
-                  child: ClipRect(
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      widthFactor: 0.5,
-                      child: Container(
-                        width: 18,
-                        height: 18,
-                        decoration: BoxDecoration(
-                          color: C.heat[3],
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                    ),
-                  ),
-                )
-              : null,
-        ),
-      );
 }
 
 class _RoundBtn extends StatelessWidget {
@@ -470,77 +400,3 @@ class _RoundBtn extends StatelessWidget {
 }
 
 /// Shows the current chapter's topics so the student sees where they are.
-class _RoadmapStrip extends StatelessWidget {
-  const _RoadmapStrip({required this.ref});
-
-  final TopicRef? ref;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = AppScope.of(context);
-    final r = ref;
-    return StudeCard(
-      color: Colors.white.withOpacity(0.7),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(s.t('your_roadmap'), style: ts(12.5, w: FontWeight.w500, c: C.mute)),
-          const SizedBox(height: 4),
-          if (r == null)
-            Text(s.t('free_study'), style: ts(16, w: FontWeight.w700))
-          else ...[
-            Text(
-              '${s.t('studying')}: ${r.topic.title}',
-              style: ts(16, w: FontWeight.w700),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              '${r.subject.name} · ${r.chapter.name}',
-              style: ts(12.5, w: FontWeight.w500, c: C.mute),
-            ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final t in r.chapter.topics)
-                  GestureDetector(
-                    onTap: () => s.setTopicStatus(
-                      t.id,
-                      t.status.progress >= 1
-                          ? TopicStatus.inProgress
-                          : TopicStatus.done,
-                    ),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 7,
-                      ),
-                      decoration: BoxDecoration(
-                        color: t.id == r.topic.id
-                            ? C.yellow
-                            : (t.status.progress >= 1
-                                ? const Color(0xFFCFE6C8)
-                                : const Color(0xFFEDEAE4)),
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (t.status.progress >= 1) ...[
-                            const Icon(Icons.check_rounded, size: 14),
-                            const SizedBox(width: 4),
-                          ],
-                          Text(t.title, style: ts(12, w: FontWeight.w600)),
-                        ],
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}

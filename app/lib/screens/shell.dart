@@ -47,7 +47,7 @@ class _HomeShellState extends State<HomeShell> {
             onTab: (i) => setState(() => _index = i),
             onStart: () => startFlow(context),
           ),
-          RoadmapScreen(onStart: (id) => startOnTopic(context, id)),
+          const RoadmapScreen(),
           ProgressScreen(onStart: () => startFlow(context)),
           const DashboardScreen(),
         ],

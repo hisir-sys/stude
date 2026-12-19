@@ -23,7 +23,7 @@ class LibraryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
-    final mine = [for (final d in s.content.docs) if (d.classLevel == s.classLevel) d];
+    final mine = s.visibleDocs;
     const colors = [C.yellow, C.lime, C.mint, C.coral, C.teal, C.lilac, C.peach];
     return Scaffold(
       backgroundColor: C.night,

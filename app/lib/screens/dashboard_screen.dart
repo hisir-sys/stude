@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:stude_core/stude_core.dart';
 
 import '../state/app_state.dart';
 import '../theme.dart';
-import '../widgets/charts.dart';
 import '../widgets/common.dart';
 import '../widgets/dumpy.dart';
 
@@ -17,10 +15,6 @@ class DashboardScreen extends StatelessWidget {
     final s = AppScope.of(context);
     final now = s.clock.now();
     final pct = s.topicsTotal == 0 ? 0 : (s.topicsDone * 100 / s.topicsTotal).round();
-    final points = effortVsMarks(s.roadmap)
-      ..sort((a, b) => b.marks.compareTo(a.marks));
-    final top = points.take(5).toList();
-    const folderColors = [C.lime, C.mint, C.coral, C.teal, C.lilac];
 
     return Container(
       color: C.night,
@@ -35,7 +29,7 @@ class DashboardScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('${s.t('stats_hello')} 👋',
+                      Text(s.t('stats_hello'),
                           style: ts(30, w: FontWeight.w600, c: Colors.white)),
                       Text(s.t('welcome_back'),
                           style: ts(13, c: Colors.white54)),
@@ -80,84 +74,6 @@ class DashboardScreen extends StatelessWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 22),
-            Container(
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: C.night2,
-                borderRadius: BorderRadius.circular(28),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(s.t('study_this_year'),
-                      style: ts(16, w: FontWeight.w600, c: Colors.white)),
-                  const SizedBox(height: 12),
-                  CurveChart(
-                    values: s.weeklyTotals(12),
-                    dark: true,
-                    unit: s.t('min'),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 22),
-            Container(
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: C.night2,
-                borderRadius: BorderRadius.circular(28),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(s.t('effort_chart'),
-                      style: ts(16, w: FontWeight.w600, c: Colors.white)),
-                  const SizedBox(height: 4),
-                  Text(s.t('chart_hint'), style: ts(11, c: Colors.white54)),
-                  const SizedBox(height: 12),
-                  EffortScatter(points: points),
-                ],
-              ),
-            ),
-            const SizedBox(height: 22),
-            Text(s.t('where_marks'),
-                style: ts(16, w: FontWeight.w600, c: Colors.white)),
-            const SizedBox(height: 12),
-            for (var i = 0; i < top.length; i++)
-              Container(
-                margin: const EdgeInsets.only(bottom: 10),
-                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-                decoration: BoxDecoration(
-                  color: folderColors[i % folderColors.length],
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(top[i].name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: ts(15, w: FontWeight.w700)),
-                          Text(
-                            '${top[i].marks.toStringAsFixed(0)} ${s.t('marks')}'
-                            '  ·  ${s.t('effort')} ${top[i].effort}/5',
-                            style: ts(12, c: C.ink.withOpacity(0.65)),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Text('${(top[i].progress * 100).round()}% ${s.t('done_pct')}',
-                        style: ts(12, w: FontWeight.w700)),
-                  ],
-                ),
-              ),
-            const SizedBox(height: 6),
-            Text(s.t(s.realContent ? 'marks_note' : 'sample_note'),
-                style: ts(11, c: Colors.white38)),
           ],
         ),
       ),

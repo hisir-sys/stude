@@ -8,16 +8,17 @@ import 'package:pdfx/pdfx.dart';
 
 import '../state/app_state.dart';
 import '../theme.dart';
-import 'notices_screen.dart' show openUrl;
+import 'web_screen.dart';
 
 void openPdf(BuildContext context, String title, String url) {
-  // Official pages that are not PDFs open in the browser instead.
-  if (!url.toLowerCase().contains('.pdf')) {
-    openUrl(url);
-    return;
-  }
+  // Everything opens inside the app: PDFs in the viewer, other official
+  // pages in an in-app web view.
+  final isPdf = url.toLowerCase().contains('.pdf');
   Navigator.of(context).push(
-    MaterialPageRoute(builder: (_) => PdfScreen(title: title, url: url)),
+    MaterialPageRoute(
+      builder: (_) =>
+          isPdf ? PdfScreen(title: title, url: url) : WebScreen(title: title, url: url),
+    ),
   );
 }
 
@@ -36,6 +37,7 @@ class PdfScreen extends StatefulWidget {
 class _PdfScreenState extends State<PdfScreen> {
   PdfController? _controller;
   bool _failed = false;
+  String _reason = '';
   File? _file;
 
   @override
@@ -45,24 +47,47 @@ class _PdfScreenState extends State<PdfScreen> {
   }
 
   Future<void> _load() async {
-    setState(() => _failed = false);
+    setState(() {
+      _failed = false;
+      _reason = '';
+    });
     try {
       final dir = Directory('${(await getApplicationDocumentsDirectory()).path}/pdfs');
       await dir.create(recursive: true);
       final file = File('${dir.path}/${_fnv(widget.url)}.pdf');
+      _file = file;
       if (!await file.exists()) {
-        final r = await http
-            .get(Uri.parse(widget.url))
-            .timeout(const Duration(seconds: 40));
-        if (r.statusCode != 200) throw Exception('http ${r.statusCode}');
-        await file.writeAsBytes(r.bodyBytes);
+        final uri = Uri.parse(widget.url);
+        final r = await http.get(uri, headers: {
+          'User-Agent': 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 '
+              '(KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36',
+          'Accept': 'application/pdf,*/*',
+          'Referer': '${uri.scheme}://${uri.host}/',
+        }).timeout(const Duration(seconds: 60));
+        if (r.statusCode != 200) throw Exception('HTTP ${r.statusCode}');
+        final b = r.bodyBytes;
+        final isPdf = b.length > 5 &&
+            String.fromCharCodes(b.sublist(0, b.length < 1024 ? b.length : 1024))
+                .contains('%PDF');
+        if (!isPdf) throw Exception('the server did not return a PDF');
+        await file.writeAsBytes(b);
       }
       _file = file;
       final c = PdfController(document: PdfDocument.openFile(file.path));
       if (!mounted) return;
       setState(() => _controller = c);
-    } catch (_) {
-      if (mounted) setState(() => _failed = true);
+    } catch (e) {
+      // A bad or half-saved file must not be reused next time.
+      try {
+        final f = _file;
+        if (f != null && await f.exists() && await f.length() < 1000) await f.delete();
+      } catch (_) {}
+      if (mounted) {
+        setState(() {
+          _failed = true;
+          _reason = e.toString().replaceFirst('Exception: ', '');
+        });
+      }
     }
   }
 
@@ -119,6 +144,12 @@ class _PdfScreenState extends State<PdfScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(s.t('pdf_failed'), style: ts(14, c: C.mute)),
+                  if (_reason.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(28, 6, 28, 0),
+                      child: Text(_reason,
+                          textAlign: TextAlign.center, style: ts(11.5, c: C.mute)),
+                    ),
                   TextButton(onPressed: _load, child: Text(s.t('retry'))),
                 ],
               ),

@@ -132,47 +132,6 @@ class HomeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(child: _StartCard(onStart: onStart)),
-                const SizedBox(width: 10),
-                GestureDetector(
-                  onTap: onStart,
-                  child: Container(
-                    width: 58,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFD3CBC4),
-                      borderRadius: BorderRadius.circular(28),
-                    ),
-                    child: Center(
-                      child: RotatedBox(
-                        quarterTurns: 3,
-                        child: Text(
-                          s.t('revise'),
-                          style: ts(17, w: FontWeight.w700),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 24),
-
-          SectionHeader(
-            s.t('quick_study'),
-            action: s.t('see_all'),
-            onAction: () => onTab(1),
-          ),
-          const SizedBox(height: 12),
-          SizedBox(
-            height: 158,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              children: [
-                _suggestedCard(s),
-                const SizedBox(width: 12),
-                _weakCard(s),
-                const SizedBox(width: 12),
-                _goalCard(s),
               ],
             ),
           ),
@@ -182,47 +141,6 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
-
-  Widget _suggestedCard(AppState s) {
-    final sg = s.suggested;
-    return _QuickCard(
-      color: C.pink,
-      title: sg?.topic.title ?? s.t('all_caught_up'),
-      sub: sg?.chapter.name ?? '',
-      tag: sg?.subject.name ?? s.t('done'),
-      tagColor: C.pinkText,
-      heading: s.t('suggested'),
-    );
-  }
-
-  Widget _weakCard(AppState s) {
-    Chapter? pick;
-    for (final sub in s.roadmap.subjects) {
-      for (final c in sub.chapters) {
-        if (c.rating == ChapterRating.weak && c.progress < 1) {
-          pick ??= c;
-        }
-      }
-    }
-    pick ??= s.suggested?.chapter;
-    return _QuickCard(
-      color: C.lilac,
-      title: pick?.name ?? s.t('all_caught_up'),
-      sub: pick == null ? '' : '${(pick.progress * 100).round()}% ${s.t('done_pct')}',
-      tag: s.t('weak'),
-      tagColor: C.lilacText,
-      heading: s.t('weak_chapter'),
-    );
-  }
-
-  Widget _goalCard(AppState s) => _QuickCard(
-        color: const Color(0xFFE4E0D0),
-        title: '${s.todayMinutes}/${s.dailyGoalMinutes} ${s.t('min')}',
-        sub: s.t('daily_goal'),
-        tag: s.t('today'),
-        tagColor: C.cocoa,
-        heading: s.t('daily_goal'),
-      );
 }
 
 class _RoundIcon extends StatelessWidget {
@@ -397,81 +315,6 @@ class _HillsPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-class _QuickCard extends StatelessWidget {
-  const _QuickCard({
-    required this.color,
-    required this.heading,
-    required this.title,
-    required this.sub,
-    required this.tag,
-    required this.tagColor,
-  });
-
-  final Color color;
-  final String heading;
-  final String title;
-  final String sub;
-  final String tag;
-  final Color tagColor;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = AppScope.of(context);
-    return Container(
-      width: 172,
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(24),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(heading, style: ts(11.5, w: FontWeight.w500, c: C.ink.withOpacity(0.55))),
-          const SizedBox(height: 4),
-          Text(
-            title,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: ts(15, w: FontWeight.w700, h: 1.2),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            sub,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: ts(12, w: FontWeight.w500, c: C.ink.withOpacity(0.6)),
-          ),
-          const Spacer(),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(s.t('today'), style: ts(11.5, w: FontWeight.w500, c: C.ink.withOpacity(0.45))),
-              Flexible(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Text(
-                    tag,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: ts(11.5, w: FontWeight.w700, c: tagColor),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// "Learning plan" card from the education reference: three counters, a big
-/// percentage and a curve of recent weeks.
 class _PlanCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
