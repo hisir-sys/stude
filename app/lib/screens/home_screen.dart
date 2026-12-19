@@ -46,8 +46,10 @@ class HomeScreen extends StatelessWidget {
                     Text(s.t('hi_there'), style: ts(34, w: FontWeight.w600)),
                     const SizedBox(height: 2),
                     Text(
-                      '${s.t('class_label')} ${s.classLevel}  ·  '
-                      '${s.t('exam_in')} ${s.daysToExam} ${s.t('days')}',
+                      s.daysToExam == null
+                          ? '${s.t('class_label')} ${s.classLevel}'
+                          : '${s.t('class_label')} ${s.classLevel}  ·  '
+                              '${s.t('exam_in')} ${s.daysToExam} ${s.t('days')}',
                       style: ts(13, c: C.mute),
                     ),
                   ],

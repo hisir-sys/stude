@@ -75,7 +75,7 @@ class DashboardScreen extends StatelessWidget {
                 FolderCard(
                   color: C.teal,
                   icon: Icons.event_rounded,
-                  value: '${s.daysToExam < 0 ? 0 : s.daysToExam}',
+                  value: s.daysToExam == null ? '–' : '${s.daysToExam! < 0 ? 0 : s.daysToExam}',
                   label: s.t('days_to_exam'),
                 ),
               ],

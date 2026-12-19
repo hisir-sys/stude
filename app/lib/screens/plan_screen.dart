@@ -75,7 +75,8 @@ class _PlanScreenState extends State<PlanScreen> {
                     _plan = const StudyPlanner().plan(
                       roadmap: s.roadmapFor(_scope),
                       examDates: {
-                        for (final x in s.roadmap.subjects) x.id: s.examDate
+                        for (final x in s.roadmap.subjects)
+                          x.id: s.examDate ?? s.clock.now().add(const Duration(days: 60))
                       },
                       today: s.clock.now(),
                       minutesPerDay: _minutes.round(),
@@ -85,6 +86,11 @@ class _PlanScreenState extends State<PlanScreen> {
               ],
             ),
           ),
+          if (s.examDate == null)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(s.t('plan_no_exam'), style: ts(12, c: C.mute)),
+            ),
           const SizedBox(height: 14),
           if (plan == null)
             Text(s.t('plan_empty'), style: ts(13, c: C.mute))

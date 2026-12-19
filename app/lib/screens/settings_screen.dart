@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/subject_picker.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -113,6 +114,48 @@ class SettingsScreen extends StatelessWidget {
               ],
             ),
           ),
+          if (s.classLevel >= 11) ...[
+            const SizedBox(height: 14),
+            StudeCard(
+              child: Row(
+                children: [
+                  Expanded(
+                      child: Text(s.t('stream_title'),
+                          style: ts(15, w: FontWeight.w600))),
+                  DropdownButton<String>(
+                    value: s.stream ?? 'science',
+                    underline: const SizedBox(),
+                    items: [
+                      for (final k in const ['science', 'commerce', 'humanities'])
+                        DropdownMenuItem(value: k, child: Text(s.t('stream_$k'))),
+                    ],
+                    onChanged: (v) {
+                      if (v != null) s.completeOnboarding(classLevel: s.classLevel, stream: v);
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ],
+          const SizedBox(height: 14),
+          StudeCard(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _pickSubjects(context, s),
+              child: Row(
+                children: [
+                  Expanded(
+                      child: Text(s.t('my_subjects'),
+                          style: ts(15, w: FontWeight.w600))),
+                  Text(
+                    s.subjectIds == null ? s.t('all_subjects') : '${s.subjectIds!.length}',
+                    style: ts(15, c: C.mute),
+                  ),
+                  const Icon(Icons.chevron_right_rounded, color: C.mute),
+                ],
+              ),
+            ),
+          ),
           const SizedBox(height: 14),
           StudeCard(
             child: GestureDetector(
@@ -120,7 +163,7 @@ class SettingsScreen extends StatelessWidget {
               onTap: () async {
                 final d = await showDatePicker(
                   context: context,
-                  initialDate: s.examDate,
+                  initialDate: s.examDate ?? DateTime.now().add(const Duration(days: 90)),
                   firstDate: DateTime(2026, 1, 1),
                   lastDate: DateTime(2030, 12, 31),
                 );
@@ -132,10 +175,21 @@ class SettingsScreen extends StatelessWidget {
                       child: Text(s.t('exam_date'),
                           style: ts(15, w: FontWeight.w600))),
                   Text(
-                    '${s.examDate.day}/${s.examDate.month}/${s.examDate.year}',
+                    s.examDate == null
+                        ? s.t('exam_not_set')
+                        : '${s.examDate!.day}/${s.examDate!.month}/${s.examDate!.year}',
                     style: ts(15, c: C.mute),
                   ),
-                  const Icon(Icons.chevron_right_rounded, color: C.mute),
+                  if (s.examDate != null)
+                    GestureDetector(
+                      onTap: () => s.setExamDate(null),
+                      child: const Padding(
+                        padding: EdgeInsets.only(left: 6),
+                        child: Icon(Icons.close_rounded, color: C.mute, size: 20),
+                      ),
+                    )
+                  else
+                    const Icon(Icons.chevron_right_rounded, color: C.mute),
                 ],
               ),
             ),
@@ -144,6 +198,49 @@ class SettingsScreen extends StatelessWidget {
       ),
     );
   }
+  Future<void> _pickSubjects(BuildContext context, AppState s) async {
+    final list = s.availableSubjects(s.classLevel, s.stream);
+    if (list.isEmpty) return;
+    final sel = <String>{...?s.subjectIds};
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: C.bg,
+      isScrollControlled: true,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, set) => Padding(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(s.t('my_subjects'), style: ts(20, w: FontWeight.w600)),
+              const SizedBox(height: 4),
+              Text(s.t('subjects_sub'), style: ts(13, c: C.mute)),
+              const SizedBox(height: 14),
+              SubjectPicker(
+                subjects: list,
+                selected: sel,
+                onChanged: (v) => set(() {
+                  sel
+                    ..clear()
+                    ..addAll(v);
+                }),
+              ),
+              const SizedBox(height: 20),
+              PillButton(
+                label: s.t('save'),
+                onTap: () {
+                  s.setSubjects(sel.isEmpty ? null : sel);
+                  Navigator.of(ctx).pop();
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
 }
 
 class _Slider extends StatefulWidget {

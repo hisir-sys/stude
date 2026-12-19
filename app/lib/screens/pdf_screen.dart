@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:file_saver/file_saver.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
@@ -35,6 +36,7 @@ class PdfScreen extends StatefulWidget {
 class _PdfScreenState extends State<PdfScreen> {
   PdfController? _controller;
   bool _failed = false;
+  File? _file;
 
   @override
   void initState() {
@@ -55,11 +57,35 @@ class _PdfScreenState extends State<PdfScreen> {
         if (r.statusCode != 200) throw Exception('http ${r.statusCode}');
         await file.writeAsBytes(r.bodyBytes);
       }
+      _file = file;
       final c = PdfController(document: PdfDocument.openFile(file.path));
       if (!mounted) return;
       setState(() => _controller = c);
     } catch (_) {
       if (mounted) setState(() => _failed = true);
+    }
+  }
+
+  /// Saves a copy to the phone's Downloads folder.
+  Future<void> _save() async {
+    final s = AppScope.of(context);
+    final f = _file;
+    if (f == null) return;
+    try {
+      final base = widget.title.replaceAll(RegExp(r'[^A-Za-z0-9 _.-]'), '').trim();
+      await FileSaver.instance.saveFile(
+        name: base.isEmpty ? 'stude' : base,
+        bytes: await f.readAsBytes(),
+        fileExtension: 'pdf',
+        mimeType: MimeType.pdf,
+      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(s.t('pdf_saved'))));
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(s.t('pdf_save_failed'))));
+      }
     }
   }
 
@@ -83,7 +109,7 @@ class _PdfScreenState extends State<PdfScreen> {
           IconButton(
             tooltip: s.t('download'),
             icon: const Icon(Icons.download_rounded),
-            onPressed: () => openUrl(widget.url),
+            onPressed: _save,
           ),
         ],
       ),

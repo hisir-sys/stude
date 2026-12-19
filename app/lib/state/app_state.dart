@@ -52,7 +52,11 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
   String? stream;
   bool onboarded = false;
   int dailyGoalMinutes = 120;
-  DateTime examDate = DateTime(2027, 2, 16);
+  /// Optional. Null means the student has not set an exam date.
+  DateTime? examDate;
+
+  /// Subjects the student studies (null = all subjects of the class and stream).
+  Set<String>? subjectIds;
   late DateTime startDate;
 
   DateTime? _lastFinishedAt;
@@ -68,6 +72,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     dailyGoalMinutes = _prefs.getInt('goal') ?? 120;
     final ex = _prefs.getInt('exam');
     if (ex != null) examDate = DateTime.fromMillisecondsSinceEpoch(ex);
+    final sl = _prefs.getStringList('subjects');
+    subjectIds = sl == null || sl.isEmpty ? null : sl.toSet();
     final st = _prefs.getInt('start');
     startDate = st != null
         ? DateTime.fromMillisecondsSinceEpoch(st)
@@ -199,7 +205,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   int get todayMinutes => log.minutesOn(clock.now());
 
-  int get daysToExam => daysBetween(clock.now(), examDate);
+  int? get daysToExam => examDate == null ? null : daysBetween(clock.now(), examDate!);
 
   int get topicsTotal =>
       roadmap.subjects.fold(0, (a, s) => a + _topicCount(s, false));
@@ -267,11 +273,13 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       daysSinceLastStudy: log.daysSinceLastStudy(now),
       daysToNextExam: daysToExam,
       progress: roadmap.overallProgress,
-      expectedProgress: expectedProgress(
-        from: startDate,
-        today: now,
-        exam: exam,
-      ),
+      expectedProgress: exam == null
+          ? null
+          : expectedProgress(
+              from: startDate,
+              today: now,
+              exam: exam,
+            ),
       justFinishedSession: recent,
       justSetRecord: recent && _lastWasRecord,
     ));
@@ -328,6 +336,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     for (final sj in raw) {
       final st = sj['stream'] as String?;
       if (classLevel >= 11 && st != null && stream != null && st != stream) continue;
+      if (subjectIds != null && !subjectIds!.contains(sj['id'])) continue;
       final chs = [...((sj['chapters'] as List?) ?? const [])]
         ..sort((a, b) => ((a as Map)['ord'] as num).compareTo((b as Map)['ord'] as num));
       final chapters = <Chapter>[];
@@ -389,6 +398,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     for (final sj in content.curriculum(classLevel)) {
       final st = sj['stream'] as String?;
       if (classLevel >= 11 && st != null && stream != null && st != stream) continue;
+      if (subjectIds != null && !subjectIds!.contains(sj['id'])) continue;
       for (final cj in ((sj['chapters'] as List?) ?? const [])) {
         final c = Map<String, dynamic>.from(cj as Map);
         out.add(MatchChapter(
@@ -459,7 +469,15 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
-  void completeOnboarding({required int classLevel, String? stream}) {
+  void completeOnboarding({required int classLevel, String? stream, Set<String>? subjects}) {
+    if (classLevel != this.classLevel || stream != this.stream) {
+      subjectIds = null;
+      _prefs.remove('subjects');
+    }
+    if (subjects != null && subjects.isNotEmpty) {
+      subjectIds = subjects;
+      _prefs.setStringList('subjects', subjects.toList());
+    }
     this.classLevel = classLevel;
     this.stream = classLevel >= 11 ? stream : null;
     onboarded = true;
@@ -487,9 +505,37 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
-  void setExamDate(DateTime d) {
-    examDate = dateOnly(d);
-    _prefs.setInt('exam', examDate.millisecondsSinceEpoch);
+  void setExamDate(DateTime? d) {
+    examDate = d == null ? null : dateOnly(d);
+    if (examDate == null) {
+      _prefs.remove('exam');
+    } else {
+      _prefs.setInt('exam', examDate!.millisecondsSinceEpoch);
+    }
+    notifyListeners();
+  }
+
+  /// Subjects offered for a class (and stream, from class 11), from the
+  /// cached curriculum.
+  List<({String id, String name})> availableSubjects(int cls, String? st) => [
+        for (final sj in content.curriculum(cls))
+          if (!(cls >= 11 && st != null && sj['stream'] != null && sj['stream'] != st))
+            (
+              id: sj['id'] as String,
+              name: lang == 'hi'
+                  ? ((sj['name_hi'] as String?) ?? sj['name_en'] as String)
+                  : sj['name_en'] as String,
+            ),
+      ];
+
+  void setSubjects(Set<String>? ids) {
+    subjectIds = (ids == null || ids.isEmpty) ? null : ids;
+    if (subjectIds == null) {
+      _prefs.remove('subjects');
+    } else {
+      _prefs.setStringList('subjects', subjectIds!.toList());
+    }
+    syncRoadmap();
     notifyListeners();
   }
 
