@@ -1,11 +1,11 @@
 name: release
 # Builds a signed APK (direct installs) and a signed AAB (Google Play) and
-# publishes them as a GitHub Release. Run it from the Actions tab, or push a
-# tag named release-<anything>.
+# publishes them as a GitHub Release. Run it from the Actions tab, or push to the
+# `release` branch.
 # Needs the secrets KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_PASSWORD, KEY_ALIAS.
 on:
   push:
-    tags: ['release-*']
+    branches: [release]
   workflow_dispatch:
     inputs:
       notes:
