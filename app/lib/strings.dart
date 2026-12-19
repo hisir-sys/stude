@@ -2,6 +2,7 @@
 /// message key from stude_core.
 const Map<String, Map<String, String>> _strings = {
   'en': {
+    'save': 'Save',
     'subjects_title': 'Which subjects do you study?',
     'subjects_sub': 'Pick your subjects. Leave all unticked to see every subject.',
     'exam_optional': 'Exam date (optional)',
@@ -184,6 +185,7 @@ const Map<String, Map<String, String>> _strings = {
     'dm_ready': 'Ready? Start a focus session.',
   },
   'hi': {
+    'save': 'सहेजें',
     'subjects_title': 'आप कौन से विषय पढ़ते हैं?',
     'subjects_sub': 'अपने विषय चुनें। कुछ न चुनें तो सभी विषय दिखेंगे।',
     'exam_optional': 'परीक्षा की तारीख (वैकल्पिक)',
