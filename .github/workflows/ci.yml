@@ -27,7 +27,7 @@ jobs:
         run: |
           set +e
           cd app
-          flutter create --platforms=android --project-name stude --org in.stude . > /tmp/out/create.txt 2>&1
+          flutter create --platforms=android --project-name stude --org com.hisir . > /tmp/out/create.txt 2>&1
           rm -f test/widget_test.dart
           (flutter pub get && flutter analyze --no-pub) > /tmp/out/app_analyze.txt 2>&1; echo $? > /tmp/out/app_analyze.rc
           (flutter build apk --debug --no-pub) > /tmp/out/app_build.txt 2>&1; echo $? > /tmp/out/app_build.rc

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:stude_core/stude_core.dart';
 
 import '../state/app_state.dart';
 import '../strings.dart';
