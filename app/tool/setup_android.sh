@@ -37,4 +37,21 @@ class MainActivity : FlutterActivity() {
     }
 }
 KT
+# ML Kit text recognition references optional language modules we do not ship;
+# tell R8 to ignore them so release builds succeed.
+cat > android/app/proguard-rules.pro <<'PR'
+-dontwarn com.google.mlkit.vision.text.chinese.**
+-dontwarn com.google.mlkit.vision.text.devanagari.**
+-dontwarn com.google.mlkit.vision.text.japanese.**
+-dontwarn com.google.mlkit.vision.text.korean.**
+PR
+GRADLE=$(ls android/app/build.gradle.kts android/app/build.gradle 2>/dev/null | head -1)
+if ! grep -q proguard-rules.pro "$GRADLE"; then
+  if [[ "$GRADLE" == *.kts ]]; then
+    sed -i 's|signingConfig = signingConfigs.getByName("debug")|signingConfig = signingConfigs.getByName("debug")\n            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")|' "$GRADLE"
+  else
+    sed -i 's|signingConfig signingConfigs.debug|signingConfig signingConfigs.debug\n            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"|' "$GRADLE"
+  fi
+  grep -q proguard-rules.pro "$GRADLE" || { echo "could not patch $GRADLE"; exit 1; }
+fi
 echo "Android project ready."
