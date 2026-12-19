@@ -37,6 +37,9 @@ class MainActivity : FlutterActivity() {
     }
 }
 KT
+# Release signing (uses android/key.properties when present, else the debug key).
+python3 "$(dirname "$0")/patch_signing.py"
+
 # ML Kit text recognition references optional language modules we do not ship;
 # tell R8 to ignore them so release builds succeed.
 cat > android/app/proguard-rules.pro <<'PR'
