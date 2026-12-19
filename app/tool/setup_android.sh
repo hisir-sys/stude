@@ -6,6 +6,10 @@ set -e
 PKG_ORG=com.hisir
 flutter create --platforms=android --project-name stude --org "$PKG_ORG" .
 rm -f test/widget_test.dart
+# Dumpy launcher icon, replacing the default Flutter one.
+for d in tool/icons/mipmap-*; do
+  cp "$d/ic_launcher.png" "android/app/src/main/res/$(basename "$d")/ic_launcher.png"
+done
 MANIFEST=android/app/src/main/AndroidManifest.xml
 if ! grep -q "android.permission.INTERNET" "$MANIFEST"; then
   sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' "$MANIFEST"
