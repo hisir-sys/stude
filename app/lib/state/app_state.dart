@@ -2,11 +2,13 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stude_core/stude_core.dart';
 
 import '../data/content_repo.dart';
+import '../data/update_repo.dart';
 
 import '../data/sample_content.dart';
 import '../strings.dart';
@@ -27,6 +29,8 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final s = AppState._(prefs, const SystemClock());
     s._load();
     await s._loadHindi();
+    await s._loadVersion();
+    s.checkUpdate();
     s.content.loadCache();
     s.syncRoadmap();
     s.content.refresh().then((_) async {
@@ -379,6 +383,49 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
+
+
+  // ---- app updates ---------------------------------------------------------
+
+  String appVersion = '';
+  int appBuild = 0;
+  UpdateInfo? latest;
+  bool checkingUpdate = false;
+  String? updateError;
+  bool updateChecked = false;
+
+  bool get updateAvailable => latest != null && latest!.build > appBuild;
+
+  Future<void> _loadVersion() async {
+    try {
+      final p = await PackageInfo.fromPlatform();
+      appVersion = p.version;
+      appBuild = int.tryParse(p.buildNumber) ?? 0;
+    } catch (_) {}
+  }
+
+  /// Looks for a newer release. The automatic check runs at most twice a day;
+  /// the button in Settings always checks.
+  Future<void> checkUpdate({bool manual = false}) async {
+    if (checkingUpdate) return;
+    final last = _prefs.getInt('upd_at') ?? 0;
+    final now = clock.now().millisecondsSinceEpoch;
+    if (!manual && now - last < 12 * 3600 * 1000) {
+      return;
+    }
+    checkingUpdate = true;
+    updateError = null;
+    notifyListeners();
+    try {
+      latest = await fetchLatestRelease();
+      updateChecked = true;
+      _prefs.setInt('upd_at', now);
+    } catch (e) {
+      updateError = e.toString();
+    }
+    checkingUpdate = false;
+    notifyListeners();
+  }
 
   // ---- Hindi chapter names, my syllabus, paper analysis --------------------
 

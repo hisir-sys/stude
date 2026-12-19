@@ -1,7 +1,7 @@
 name: stude
 description: Stude, a CBSE study companion with Dumpy. Offline-first, no login.
 publish_to: none
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ^3.5.0
@@ -13,6 +13,7 @@ dependencies:
   wakelock_plus: ^1.2.8
   http: ^1.2.2
   url_launcher: ^6.3.0
+  package_info_plus: ^8.0.0
   pdfx: ^2.9.0
   path_provider: ^2.1.4
   image_picker: ^1.1.2

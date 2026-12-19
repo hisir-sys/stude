@@ -1,0 +1,78 @@
+name: release
+# Builds a signed APK (direct installs) and a signed AAB (Google Play) and
+# publishes them as a GitHub Release. Run it from the Actions tab.
+# Needs the secrets KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_PASSWORD, KEY_ALIAS.
+on:
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: What's new (shown in the app's update box)
+        required: false
+        default: ''
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - name: build
+        run: |
+          set +e
+          mkdir -p /tmp/out
+          cd app
+          VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
+          BUILD=${GITHUB_RUN_NUMBER}
+          echo "$VERSION" > /tmp/out/version.txt; echo "$BUILD" > /tmp/out/build.txt
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ]; then
+            echo "missing signing secrets" > /tmp/out/error.txt; exit 0
+          fi
+          bash tool/setup_android.sh > /tmp/out/setup.txt 2>&1
+          echo "$KEYSTORE_BASE64" | base64 -d > android/app/upload.jks
+          printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\nstoreFile=upload.jks\n' \
+            "$KEYSTORE_PASSWORD" "${KEY_PASSWORD:-$KEYSTORE_PASSWORD}" "$KEY_ALIAS" > android/key.properties
+          flutter pub get > /tmp/out/pub.txt 2>&1
+          flutter build apk --release --no-pub --build-name "$VERSION" --build-number "$BUILD" > /tmp/out/apk.txt 2>&1; echo $? > /tmp/out/apk.rc
+          flutter build appbundle --release --no-pub --build-name "$VERSION" --build-number "$BUILD" \
+            --dart-define=UPDATE_CHANNEL=play > /tmp/out/aab.txt 2>&1; echo $? > /tmp/out/aab.rc
+          mkdir -p /tmp/rel
+          cp build/app/outputs/flutter-apk/app-release.apk "/tmp/rel/stude-$VERSION-b$BUILD.apk"
+          cp build/app/outputs/bundle/release/app-release.aab "/tmp/rel/stude-$VERSION-b$BUILD.aab"
+          # verify the signature (prints certificate fingerprints, never secrets)
+          APKSIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner | tail -1)
+          $APKSIGNER verify --print-certs "/tmp/rel/stude-$VERSION-b$BUILD.apk" > /tmp/out/verify_apk.txt 2>&1; echo $? > /tmp/out/verify_apk.rc
+          jarsigner -verify "/tmp/rel/stude-$VERSION-b$BUILD.aab" > /tmp/out/verify_aab.txt 2>&1; echo $? > /tmp/out/verify_aab.rc
+          rm -f android/key.properties android/app/upload.jks
+          true
+      - name: release
+        run: |
+          set +e
+          VERSION=$(cat /tmp/out/version.txt); BUILD=$(cat /tmp/out/build.txt)
+          if [ "$(cat /tmp/out/apk.rc 2>/dev/null)" = "0" ] && [ "$(cat /tmp/out/aab.rc 2>/dev/null)" = "0" ] \
+             && [ "$(cat /tmp/out/verify_apk.rc)" = "0" ]; then
+            NOTES="${{ github.event.inputs.notes }}"
+            gh release create "v$VERSION-b$BUILD" /tmp/rel/* --title "Stude $VERSION (build $BUILD)" \
+              --notes "${NOTES:-Stude $VERSION}" > /tmp/out/gh_release.txt 2>&1; echo $? > /tmp/out/gh_release.rc
+          fi
+          true
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: publish logs
+        if: always()
+        run: |
+          cd /tmp/out
+          for f in *.txt; do tail -n 120 "$f" > "tail_$f"; rm "$f"; done
+          date -u > time.txt; echo "${GITHUB_SHA}" > sha.txt
+          git init -q; git checkout -q -b release-logs
+          git config user.name "ci"; git config user.email "ci@users.noreply.github.com"
+          git add -A; git commit -q -m "release logs for ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" release-logs

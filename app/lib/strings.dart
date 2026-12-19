@@ -2,6 +2,16 @@
 /// message key from stude_core.
 const Map<String, Map<String, String>> _strings = {
   'en': {
+    'upd_title': 'App updates',
+    'upd_version': 'Version',
+    'upd_check': 'Check for updates',
+    'upd_checking': 'Checking…',
+    'upd_latest': "You're on the latest version.",
+    'upd_available': 'Update available',
+    'upd_download': 'Download update',
+    'upd_failed': 'Could not check for updates. Try again later.',
+    'upd_play': 'This version is updated through Google Play.',
+    'upd_open_play': 'Open Google Play',
     'save': 'Save',
     'subjects_title': 'Which subjects do you study?',
     'subjects_sub': 'Pick your subjects. Leave all unticked to see every subject.',
@@ -185,6 +195,16 @@ const Map<String, Map<String, String>> _strings = {
     'dm_ready': 'Ready? Start a focus session.',
   },
   'hi': {
+    'upd_title': 'ऐप अपडेट',
+    'upd_version': 'संस्करण',
+    'upd_check': 'अपडेट जाँचें',
+    'upd_checking': 'जाँच रहे हैं…',
+    'upd_latest': 'आप नवीनतम संस्करण पर हैं।',
+    'upd_available': 'अपडेट उपलब्ध है',
+    'upd_download': 'अपडेट डाउनलोड करें',
+    'upd_failed': 'अपडेट नहीं जाँचा जा सका। बाद में फिर कोशिश करें।',
+    'upd_play': 'यह संस्करण Google Play से अपडेट होता है।',
+    'upd_open_play': 'Google Play खोलें',
     'save': 'सहेजें',
     'subjects_title': 'आप कौन से विषय पढ़ते हैं?',
     'subjects_sub': 'अपने विषय चुनें। कुछ न चुनें तो सभी विषय दिखेंगे।',

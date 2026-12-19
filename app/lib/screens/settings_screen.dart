@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../data/update_repo.dart';
 import '../widgets/subject_picker.dart';
+import 'notices_screen.dart' show openUrl;
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -194,10 +196,58 @@ class SettingsScreen extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 14),
+          StudeCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(s.t('upd_title'), style: ts(15, w: FontWeight.w700)),
+                const SizedBox(height: 4),
+                Text('${s.t('upd_version')} ${s.appVersion} (${s.appBuild})',
+                    style: ts(13, c: C.mute)),
+                const SizedBox(height: 10),
+                if (updateChannel == 'play') ...[
+                  Text(s.t('upd_play'), style: ts(13)),
+                  const SizedBox(height: 10),
+                  PillButton(label: s.t('upd_open_play'), onTap: () => openUrl(playUrl)),
+                ] else ...[
+                  if (s.updateAvailable) ...[
+                    Text('${s.t('upd_available')}: ${s.latest!.version}',
+                        style: ts(14, w: FontWeight.w700)),
+                    if (s.latest!.notes.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text(s.latest!.notes, style: ts(12, c: C.mute)),
+                      ),
+                    const SizedBox(height: 10),
+                    PillButton(
+                      label: s.t('upd_download'),
+                      onTap: () => openUrl(s.latest!.apkUrl ?? s.latest!.pageUrl),
+                    ),
+                    const SizedBox(height: 8),
+                  ] else if (s.updateError != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Text(s.t('upd_failed'), style: ts(13, c: C.pinkText)),
+                    )
+                  else if (s.updateChecked)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Text(s.t('upd_latest'), style: ts(13)),
+                    ),
+                  PillButton(
+                    label: s.checkingUpdate ? s.t('upd_checking') : s.t('upd_check'),
+                    onTap: s.checkingUpdate ? null : () => s.checkUpdate(manual: true),
+                  ),
+                ],
+              ],
+            ),
+          ),
         ],
       ),
     );
   }
+
   Future<void> _pickSubjects(BuildContext context, AppState s) async {
     final list = s.availableSubjects(s.classLevel, s.stream);
     if (list.isEmpty) return;
