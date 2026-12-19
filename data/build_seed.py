@@ -27,6 +27,11 @@ def effort(n_topics, all_counts):
     return max(1, min(5, 1 + int(pos * 5 - 1e-9)))
 
 
+HINDI = {}
+_hp = HERE / "content" / "hindi_names.json"
+if _hp.exists():
+    HINDI = json.load(open(_hp)).get("chapters", {})
+
 stmts = {"subjects": [], "chapters": [], "subtopics": [], "documents": []}
 recs = {"subjects": [], "chapters": [], "subtopics": [], "documents": []}
 subject_ids = set()
@@ -51,9 +56,9 @@ for f in sorted(HERE.glob("content/class*.json")):
             um = c.get("unit_marks") or 0
             avg = round(um / per_unit[c.get("unit")], 2) if um else 0
             eff = effort(len(c.get("topics") or []), counts)
-            recs["chapters"].append(dict(id=cid, subject_id=sid, ord=i, name_en=c["name"], name_hi=c["name"], avg_marks=avg, effort=eff))
+            recs["chapters"].append(dict(id=cid, subject_id=sid, ord=i, name_en=c["name"], name_hi=HINDI.get(cid, c["name"]), avg_marks=avg, effort=eff))
             stmts["chapters"].append(
-                f"({q(cid)},{q(sid)},{i},{q(c['name'])},{q(c['name'])},{avg},{eff})")
+                f"({q(cid)},{q(sid)},{i},{q(c['name'])},{q(HINDI.get(cid, c['name']))},{avg},{eff})")
             for j, t in enumerate(c.get("topics") or [], 1):
                 recs["subtopics"].append(dict(id=f"{cid}-{j:02d}", chapter_id=cid, ord=j, name_en=t, name_hi=t))
                 stmts["subtopics"].append(

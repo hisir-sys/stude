@@ -9,7 +9,9 @@ import '../widgets/common.dart';
 import '../widgets/dumpy.dart';
 import 'dumpy_gallery_screen.dart';
 import 'library_screen.dart';
+import 'my_syllabus_screen.dart';
 import 'notices_screen.dart';
+import 'paper_screen.dart';
 import 'plan_screen.dart';
 import 'settings_screen.dart';
 
@@ -102,6 +104,16 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(width: 8),
               _Shortcut(Icons.event_note_rounded, s.t('plan'), C.sand,
                   () => _go(context, const PlanScreen())),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              _Shortcut(Icons.document_scanner_rounded, s.t('my_syllabus'), C.peach,
+                  () => _go(context, const MySyllabusScreen())),
+              const SizedBox(width: 8),
+              _Shortcut(Icons.fact_check_rounded, s.t('paper_check'), C.lilac,
+                  () => _go(context, const PaperScreen())),
             ],
           ),
           const SizedBox(height: 22),

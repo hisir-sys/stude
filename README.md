@@ -46,3 +46,15 @@ Scraping runs inside Supabase, so no secrets live in GitHub. The Edge Function `
 ## Curriculum data
 
 `data/content/*.json` holds the official syllabus structure for classes 8-12 (CBSE 2026-27 curriculum PDFs; NCERT for class 8), extracted with gaps listed in each file. `python data/build_seed.py` turns it into `supabase/seed/`, and it was loaded into Supabase directly (already applied). Per-chapter marks are the unit's syllabus marks split evenly across its chapters: an estimate until real paper-trend reports are loaded.
+
+## My syllabus and paper check
+- **My syllabus**: photo (on-device text recognition, Google ML Kit) or typed text is matched to official chapters by `SyllabusMatcher` (stude_core), then the student ticks or unticks chapters and saves it as an exam scope (for example "Half-yearly"). The plan screen can plan for one scope only.
+- **Check my paper**: photo or typed question paper is split into questions and each is linked to a chapter. The student enters the marks they got (a phone cannot judge handwritten answers), and `PaperAnalyzer` ranks the chapters that cost the most marks and can mark them weak in the roadmap.
+- Photos are read on the phone and deleted afterwards; nothing is uploaded. Android needs `minSdkVersion 21` or higher for ML Kit (the Flutter default).
+- Text recognition is Latin script only, so Hindi-script papers need the text typed.
+
+## Chapter PDFs
+Job `chapters` in the scrape function probes NCERT `<code>NN.pdf` files and links them to chapters only when the file count equals our chapter count. NCERT's server currently sends an incomplete certificate chain, so the check fails TLS and links nothing; it will start working when NCERT fixes it. Syllabus PDFs (classes 9-12) are already in the Syllabus folder.
+
+## Marks
+Chapter marks marked `published` come from public weightage analyses (class 12 Physics, Chemistry, Biology, Economics, Accountancy; six class 10 Maths chapters). Everything else is still the even split of unit marks. Sources are in `data/content/paper_trends.json`.

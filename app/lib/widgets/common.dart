@@ -61,7 +61,7 @@ class PillButton extends StatelessWidget {
   });
 
   final String label;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final Color color;
   final Color textColor;
   final IconData? icon;
@@ -73,7 +73,7 @@ class PillButton extends StatelessWidget {
           height: 56,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: color,
+            color: onTap == null ? color.withValues(alpha: 0.45) : color,
             borderRadius: BorderRadius.circular(28),
           ),
           child: Row(

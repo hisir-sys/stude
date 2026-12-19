@@ -49,6 +49,8 @@ class Doc {
     required this.language,
     required this.sourceUrl,
     this.filePath,
+    this.chapterId,
+    this.subjectId,
   });
 
   final int id;
@@ -58,6 +60,8 @@ class Doc {
   final String language;
   final String sourceUrl;
   final String? filePath;
+  final String? chapterId;
+  final String? subjectId;
 
   String get url => filePath == null
       ? sourceUrl
@@ -71,6 +75,8 @@ class Doc {
         language: (j['language'] as String?) ?? 'en',
         sourceUrl: j['source_url'] as String,
         filePath: j['file_path'] as String?,
+        chapterId: j['chapter_id'] as String?,
+        subjectId: j['subject_id'] as String?,
       );
 }
 
@@ -119,7 +125,7 @@ class ContentRepo {
   /// Returns true if anything was fetched. Never throws.
   Future<bool> refresh() async {
     final n = await _get('notices?select=*&order=published_at.desc.nullslast,id.desc&limit=200');
-    final d = await _get('documents?select=*&order=class,kind,title&limit=1000');
+    final d = await _get('documents?select=*&order=class,kind,title&limit=3000');
     offline = n == null && d == null;
     if (n != null) {
       notices = [for (final e in n) Notice.fromJson(Map<String, dynamic>.from(e as Map))];

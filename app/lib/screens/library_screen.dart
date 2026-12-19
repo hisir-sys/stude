@@ -7,6 +7,7 @@ import '../widgets/common.dart';
 import 'pdf_screen.dart';
 
 const _kinds = [
+  'chapter',
   'book',
   'syllabus',
   'sample_paper',
@@ -23,7 +24,7 @@ class LibraryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppScope.of(context);
     final mine = [for (final d in s.content.docs) if (d.classLevel == s.classLevel) d];
-    const colors = [C.lime, C.mint, C.coral, C.teal, C.lilac, C.peach];
+    const colors = [C.yellow, C.lime, C.mint, C.coral, C.teal, C.lilac, C.peach];
     return Scaffold(
       backgroundColor: C.night,
       appBar: AppBar(

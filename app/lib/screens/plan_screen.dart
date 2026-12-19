@@ -17,6 +17,7 @@ class PlanScreen extends StatefulWidget {
 class _PlanScreenState extends State<PlanScreen> {
   double _minutes = 120;
   StudyPlan? _plan;
+  ExamScope? _scope;
 
   @override
   Widget build(BuildContext context) {
@@ -51,11 +52,28 @@ class _PlanScreenState extends State<PlanScreen> {
                   inactiveColor: C.sand,
                   onChanged: (v) => setState(() => _minutes = v),
                 ),
+                if (s.scopes.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Wrap(spacing: 8, children: [
+                      ChoiceChip(
+                        label: Text(s.t('plan_all')),
+                        selected: _scope == null,
+                        onSelected: (_) => setState(() => _scope = null),
+                      ),
+                      for (final x in s.scopes)
+                        ChoiceChip(
+                          label: Text(x.name),
+                          selected: _scope?.id == x.id,
+                          onSelected: (_) => setState(() => _scope = x),
+                        ),
+                    ]),
+                  ),
                 PillButton(
                   label: s.t('plan_make'),
                   onTap: () => setState(() {
                     _plan = const StudyPlanner().plan(
-                      roadmap: s.roadmap,
+                      roadmap: s.roadmapFor(_scope),
                       examDates: {
                         for (final x in s.roadmap.subjects) x.id: s.examDate
                       },

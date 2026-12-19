@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stude_core/stude_core.dart';
@@ -25,6 +26,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final prefs = await SharedPreferences.getInstance();
     final s = AppState._(prefs, const SystemClock());
     s._load();
+    await s._loadHindi();
     s.content.loadCache();
     s.syncRoadmap();
     s.content.refresh().then((_) async {
@@ -77,6 +79,16 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         ? Roadmap.fromJson(jsonDecode(rj) as Map<String, dynamic>)
         : sampleRoadmap();
 
+    final scj = _prefs.getString('scopes');
+    if (scj != null) {
+      try {
+        scopes = [
+          for (final m in (jsonDecode(scj) as List))
+            ExamScope.fromJson(Map<String, dynamic>.from(m as Map)),
+        ];
+      } catch (_) {}
+    }
+
     final sj = _prefs.getString('sessions');
     if (sj != null) {
       sessions = [
@@ -107,6 +119,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       jsonEncode([for (final s in sessions) s.toJson()]),
     );
     _prefs.setString('engine', jsonEncode(engine.toJson()));
+    _prefs.setString('scopes', jsonEncode([for (final x in scopes) x.toJson()]));
   }
 
   // ---- ticking and lifecycle ----------------------------------------------
@@ -336,20 +349,106 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         ];
         chapters.add(Chapter(
           id: cid,
-          name: c['name_en'] as String,
+          name: lang == 'hi' ? (hindi[cid] ?? c['name_en'] as String) : c['name_en'] as String,
           topics: topics,
           avgMarks: (c['avg_marks'] as num).toDouble(),
           effort: (c['effort'] as num).toInt(),
           rating: oldCh[cid]?.rating ?? ChapterRating.ok,
         ));
       }
-      subjects.add(Subject(id: sj['id'] as String, name: sj['name_en'] as String, chapters: chapters));
+      subjects.add(Subject(
+          id: sj['id'] as String,
+          name: lang == 'hi'
+              ? ((sj['name_hi'] as String?) ?? sj['name_en'] as String)
+              : sj['name_en'] as String,
+          chapters: chapters));
     }
     if (subjects.isEmpty) return;
     roadmap = Roadmap(subjects);
     realContent = true;
     _save();
     notifyListeners();
+  }
+
+
+  // ---- Hindi chapter names, my syllabus, paper analysis --------------------
+
+  /// Hindi chapter names keyed by chapter id, bundled with the app.
+  Map<String, String> hindi = {};
+
+  Future<void> _loadHindi() async {
+    try {
+      final raw = await rootBundle.loadString('assets/hindi_names.json');
+      hindi = Map<String, String>.from(jsonDecode(raw) as Map);
+    } catch (_) {}
+  }
+
+  /// Chapters of this class and stream (English names, sub-topics) for matching.
+  List<MatchChapter> get matchChapters {
+    final out = <MatchChapter>[];
+    for (final sj in content.curriculum(classLevel)) {
+      final st = sj['stream'] as String?;
+      if (classLevel >= 11 && st != null && stream != null && st != stream) continue;
+      for (final cj in ((sj['chapters'] as List?) ?? const [])) {
+        final c = Map<String, dynamic>.from(cj as Map);
+        out.add(MatchChapter(
+          id: c['id'] as String,
+          subjectId: sj['id'] as String,
+          name: c['name_en'] as String,
+          topics: [
+            for (final t in ((c['subtopics'] as List?) ?? const []))
+              (t as Map)['name_en'] as String
+          ],
+        ));
+      }
+    }
+    return out;
+  }
+
+  List<ExamScope> scopes = [];
+
+  void saveScope(String? id, String name, Set<String> chapterIds) {
+    final i = scopes.indexWhere((x) => x.id == id);
+    if (i >= 0) {
+      scopes[i] = scopes[i].copyWith(name: name, chapterIds: chapterIds);
+    } else {
+      scopes = [...scopes, ExamScope(id: _newId(), name: name, chapterIds: chapterIds)];
+    }
+    _save();
+    notifyListeners();
+  }
+
+  void deleteScope(String id) {
+    scopes = [for (final x in scopes) if (x.id != id) x];
+    _save();
+    notifyListeners();
+  }
+
+  /// The roadmap limited to one exam scope (or all of it when [scope] is null).
+  Roadmap roadmapFor(ExamScope? scope) {
+    if (scope == null) return roadmap;
+    return Roadmap([
+      for (final sub in roadmap.subjects)
+        if (sub.chapters.any((c) => scope.chapterIds.contains(c.id)))
+          Subject(
+            id: sub.id,
+            name: sub.name,
+            isCustom: sub.isCustom,
+            chapters: [for (final c in sub.chapters) if (scope.chapterIds.contains(c.id)) c],
+          ),
+    ]);
+  }
+
+  /// Marks chapters that cost real marks in a paper as weak in the roadmap.
+  /// Returns how many were changed.
+  int applyPaperResult(List<WeakChapter> weak, {double minShare = 0.4}) {
+    var n = 0;
+    for (final w in weak) {
+      if (w.lostShare < minShare) continue;
+      rateChapter(w.chapterId, ChapterRating.weak);
+      n++;
+    }
+    return n;
   }
 
   /// True once the roadmap comes from the official curriculum, not the sample.
@@ -379,6 +478,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     lang = l;
     _prefs.setString('lang', l);
     notifyListeners();
+    syncRoadmap();
   }
 
   void setGoal(int minutes) {
