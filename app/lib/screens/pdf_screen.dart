@@ -76,7 +76,7 @@ class _PdfScreenState extends State<PdfScreen> {
       await FileSaver.instance.saveFile(
         name: base.isEmpty ? 'stude' : base,
         bytes: await f.readAsBytes(),
-        fileExtension: 'pdf',
+        ext: 'pdf',
         mimeType: MimeType.pdf,
       );
       if (mounted) {

@@ -428,7 +428,7 @@ class _SessionDot extends StatelessWidget {
                       child: Container(
                         width: 18,
                         height: 18,
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           color: C.heat[3],
                           shape: BoxShape.circle,
                         ),
