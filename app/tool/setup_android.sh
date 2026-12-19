@@ -54,4 +54,23 @@ if ! grep -q proguard-rules.pro "$GRADLE"; then
   fi
   grep -q proguard-rules.pro "$GRADLE" || { echo "could not patch $GRADLE"; exit 1; }
 fi
+# Lint inside some plugins crashes on release builds (a lint bug, not ours).
+# Lint is not needed to build the app, so turn the release lint tasks off.
+if [ -f android/build.gradle.kts ]; then
+  cat >> android/build.gradle.kts <<'KT'
+
+subprojects {
+    tasks.matching { it.name.startsWith("lintVital") || it.name.startsWith("lintAnalyze") }
+        .configureEach { enabled = false }
+}
+KT
+else
+  cat >> android/build.gradle <<'GR'
+
+subprojects {
+    tasks.matching { it.name.startsWith("lintVital") || it.name.startsWith("lintAnalyze") }
+        .configureEach { enabled = false }
+}
+GR
+fi
 echo "Android project ready."
