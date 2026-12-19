@@ -1,6 +1,6 @@
 # Android focus lock
 
-After `flutter create --platforms=android .` inside `app/`, replace
+`app/tool/setup_android.sh` does all of this for you (CI uses it). By hand: after `flutter create --platforms=android .` inside `app/`, replace
 `android/app/src/main/kotlin/<your/package>/MainActivity.kt` with:
 
 ```kotlin

@@ -58,3 +58,6 @@ Job `chapters` in the scrape function probes NCERT `<code>NN.pdf` files and link
 
 ## Marks
 Chapter marks marked `published` come from public weightage analyses (class 12 Physics, Chemistry, Biology, Economics, Accountancy; six class 10 Maths chapters). Everything else is still the even split of unit marks. Sources are in `data/content/paper_trends.json`.
+
+## Build
+`cd app && bash tool/setup_android.sh && flutter pub get && flutter run`. GitHub Actions (`ci.yml`) runs the same steps, the core tests and a release APK build on every push; the APK is attached to the run as an artifact.
