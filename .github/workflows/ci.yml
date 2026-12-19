@@ -18,12 +18,14 @@ jobs:
         with: { channel: stable, cache: true }
       - name: core analyze and test
         run: |
+          set +e
           mkdir -p /tmp/out
           cd packages/stude_core
           (dart pub get && dart analyze && dart test) > /tmp/out/core.txt 2>&1; echo $? > /tmp/out/core.rc
           true
       - name: app analyze and build
         run: |
+          set +e
           cd app
           flutter create --platforms=android --project-name stude --org in.stude . > /tmp/out/create.txt 2>&1
           rm -f test/widget_test.dart

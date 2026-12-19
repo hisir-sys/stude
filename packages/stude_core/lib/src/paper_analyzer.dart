@@ -8,7 +8,7 @@ class PaperQuestion {
     required this.maxMarks,
     this.chapterId,
     double? gotMarks,
-  }) : gotMarks = gotMarks ?? maxMarks;
+  }) : gotMarks = gotMarks ?? maxMarks.toDouble();
 
   final String number;
   final String text;
@@ -49,10 +49,10 @@ class PaperAnalyzer {
 
   List<PaperQuestion> split(String text, {String? subjectId}) {
     final qs = <PaperQuestion>[];
-    String? num;
+    String? qn;
     final buf = StringBuffer();
     void flush() {
-      if (num == null) return;
+      if (qn == null) return;
       final body = buf.toString().trim();
       buf.clear();
       if (body.length < 8) return;
@@ -66,7 +66,7 @@ class PaperAnalyzer {
       }
       final hit = matcher.match(body, limit: 1, subjectId: subjectId);
       qs.add(PaperQuestion(
-        number: num!,
+        number: qn,
         text: body,
         maxMarks: marks.clamp(1, 40),
         chapterId: hit.isEmpty ? null : hit.first.chapterId,
@@ -77,7 +77,7 @@ class PaperAnalyzer {
       final m = _start.firstMatch(line);
       if (m != null) {
         flush();
-        num = m.group(1);
+        qn = m.group(1);
         buf.write(line.substring(m.end));
       } else {
         buf
