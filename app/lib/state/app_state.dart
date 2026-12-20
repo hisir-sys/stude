@@ -93,6 +93,16 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
         ? Roadmap.fromJson(jsonDecode(rj) as Map<String, dynamic>)
         : sampleRoadmap();
 
+    final tj = _prefs.getString('tests');
+    if (tj != null) {
+      try {
+        tests = [
+          for (final m in (jsonDecode(tj) as List))
+            TestResult.fromJson(Map<String, dynamic>.from(m as Map)),
+        ];
+      } catch (_) {}
+    }
+
     final scj = _prefs.getString('scopes');
     if (scj != null) {
       try {
@@ -134,6 +144,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     );
     _prefs.setString('engine', jsonEncode(engine.toJson()));
     _prefs.setString('scopes', jsonEncode([for (final x in scopes) x.toJson()]));
+    _prefs.setString('tests', jsonEncode([for (final x in tests) x.toJson()]));
   }
 
   // ---- ticking and lifecycle ----------------------------------------------
@@ -538,6 +549,55 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       }
     }
     return out;
+  }
+
+  /// Checked papers, oldest first. They stay on the phone.
+  List<TestResult> tests = [];
+
+  /// Saves a checked paper (or replaces it when [id] is given). Returns its id.
+  String saveTest({
+    String? id,
+    required String name,
+    required double got,
+    required double total,
+    required List<String> weakChapters,
+    required int wrongCount,
+    required int questionCount,
+  }) {
+    final tid = id ?? _newId();
+    final old = tests.indexWhere((t) => t.id == tid);
+    final r = TestResult(
+      id: tid,
+      name: name.trim().isEmpty ? 'Test' : name.trim(),
+      date: old >= 0 ? tests[old].date : clock.now(),
+      got: got,
+      total: total,
+      weakChapters: weakChapters,
+      wrongCount: wrongCount,
+      questionCount: questionCount,
+    );
+    if (old >= 0) {
+      tests[old] = r;
+    } else {
+      tests = [...tests, r];
+    }
+    _save();
+    notifyListeners();
+    return tid;
+  }
+
+  void renameTest(String id, String name) {
+    for (final t in tests) {
+      if (t.id == id && name.trim().isNotEmpty) t.name = name.trim();
+    }
+    _save();
+    notifyListeners();
+  }
+
+  void deleteTest(String id) {
+    tests = [for (final t in tests) if (t.id != id) t];
+    _save();
+    notifyListeners();
   }
 
   List<ExamScope> scopes = [];

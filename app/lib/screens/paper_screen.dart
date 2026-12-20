@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:stude_core/stude_core.dart';
 
@@ -20,7 +21,9 @@ class PaperScreen extends StatefulWidget {
 }
 
 class _PaperScreenState extends State<PaperScreen> {
-  final _text = TextEditingController();
+  final _name = TextEditingController();
+  final _pages = <String>[]; // text read from each photographed page
+  String? _savedId;
   PaperAnalyzer? _analyzer;
   List<PaperQuestion> _qs = [];
   bool _analysed = false;
@@ -31,7 +34,7 @@ class _PaperScreenState extends State<PaperScreen> {
 
   @override
   void dispose() {
-    _text.dispose();
+    _name.dispose();
     super.dispose();
   }
 
@@ -42,8 +45,7 @@ class _PaperScreenState extends State<PaperScreen> {
       final t = await lostPhotoToText();
       if (t == null || t.trim().isEmpty || !mounted) return;
       final s = AppScope.read(context);
-      _text.text = '${_text.text}\n$t'.trim();
-      _read(s);
+      setState(() => _pages.add(t));
     });
   }
 
@@ -53,8 +55,8 @@ class _PaperScreenState extends State<PaperScreen> {
     try {
       final t = await photoToText(src);
       if (t != null && t.trim().isNotEmpty) {
-        _text.text = '${_text.text}\n$t'.trim();
-        _read(s);
+        _pages.add(t);
+        _note = null;
       } else if (t != null) {
         _note = s.t('ocr_empty');
       }
@@ -67,11 +69,12 @@ class _PaperScreenState extends State<PaperScreen> {
 
   void _read(AppState s) {
     final a = PaperAnalyzer(SyllabusMatcher(s.matchChapters));
-    final qs = a.split(_text.text, subjectId: _subject);
+    final qs = a.split(_pages.join('\n'), subjectId: _subject);
     setState(() {
       _analyzer = a;
       _qs = qs;
       _analysed = false;
+      _savedId = null;
       _open.clear();
       _note = qs.isEmpty ? s.t('paper_none') : '${qs.length} ${s.t('paper_found')}';
     });
@@ -128,6 +131,15 @@ class _PaperScreenState extends State<PaperScreen> {
           children: [
             Text(s.t('paper_how'), style: ts(13, c: C.mute)),
             const SizedBox(height: 10),
+            TextField(
+              controller: _name,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(
+                labelText: s.t('test_name'),
+                hintText: s.t('test_name_hint'),
+              ),
+            ),
+            const SizedBox(height: 10),
             DropdownButtonFormField<String?>(
               value: _subject,
               decoration: InputDecoration(labelText: s.t('paper_subject')),
@@ -142,7 +154,7 @@ class _PaperScreenState extends State<PaperScreen> {
             Row(children: [
               Expanded(
                 child: PillButton(
-                  label: s.t('syl_camera'),
+                  label: s.t('paper_add_page'),
                   onTap: _busy ? null : () => _photo(ImageSource.camera),
                 ),
               ),
@@ -156,21 +168,24 @@ class _PaperScreenState extends State<PaperScreen> {
             ]),
             const SizedBox(height: 8),
             Text(s.t('ocr_private'), style: ts(11, c: C.mute)),
-            const SizedBox(height: 10),
-            TextField(
-              controller: _text,
-              minLines: 3,
-              maxLines: 8,
-              decoration: InputDecoration(
-                labelText: s.t('paper_text'),
-                hintText: s.t('paper_text_hint'),
-                alignLabelWithHint: true,
-              ),
-            ),
+            if (_pages.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              Wrap(spacing: 8, runSpacing: 6, children: [
+                for (var i = 0; i < _pages.length; i++)
+                  InputChip(
+                    label: Text('${s.t('paper_page')} ${i + 1}'),
+                    onDeleted: () => setState(() {
+                      _pages.removeAt(i);
+                      _qs = [];
+                      _analysed = false;
+                    }),
+                  ),
+              ]),
+            ],
             const SizedBox(height: 10),
             PillButton(
               label: _busy ? s.t('reading') : s.t('paper_read'),
-              onTap: _busy ? null : () => _read(s),
+              onTap: _busy || _pages.isEmpty ? null : () => _read(s),
             ),
             if (_note != null)
               Padding(
@@ -229,8 +244,11 @@ class _PaperScreenState extends State<PaperScreen> {
             Text('Q${q.number}', style: ts(15, w: FontWeight.w800)),
             const SizedBox(width: 8),
             Flexible(
-              child: Text('${_typeName(s, q.type)} · ${q.maxMarks} ${s.t('paper_marks')}',
-                  overflow: TextOverflow.ellipsis, style: ts(12, c: C.mute)),
+              child: GestureDetector(
+                onTap: () => _editMarks(s, q),
+                child: Text('${_typeName(s, q.type)} · ${q.maxMarks} ${s.t('paper_marks')} ✎',
+                    overflow: TextOverflow.ellipsis, style: ts(12, c: C.mute)),
+              ),
             ),
             const Spacer(),
             GestureDetector(
@@ -283,6 +301,35 @@ class _PaperScreenState extends State<PaperScreen> {
     );
   }
 
+  Future<void> _editMarks(AppState s, PaperQuestion q) async {
+    final c = TextEditingController(text: '${q.maxMarks}');
+    final v = await showDialog<int>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('Q${q.number} ${s.t('paper_marks')}'),
+        content: TextField(
+          controller: c,
+          autofocus: true,
+          keyboardType: TextInputType.number,
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(s.t('cancel'))),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, int.tryParse(c.text)),
+              child: Text(s.t('save'))),
+        ],
+      ),
+    );
+    c.dispose();
+    if (v != null && v >= 1 && v <= 40) {
+      setState(() {
+        q.setMax(v);
+        _analysed = false;
+      });
+    }
+  }
+
   Widget _chip(String t, Color c, {IconData? icon}) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(14)),
@@ -290,6 +337,28 @@ class _PaperScreenState extends State<PaperScreen> {
           if (icon != null) ...[Icon(icon, size: 14), const SizedBox(width: 4)],
           Flexible(child: Text(t, overflow: TextOverflow.ellipsis, style: ts(11.5, w: FontWeight.w600))),
         ]),
+      );
+
+  Widget _saveBtn(AppState s, List<WeakChapter> weak) => PillButton(
+        label: _savedId == null ? s.t('paper_save_stats') : s.t('paper_saved_stats'),
+        onTap: () {
+          final got = _qs.fold(0.0, (a, q) => a + q.maxMarks - q.lost);
+          final total = _qs.fold(0.0, (a, q) => a + q.maxMarks);
+          final name = _name.text.trim().isEmpty
+              ? '${s.t('test')} ${s.tests.length + 1}'
+              : _name.text.trim();
+          final id = s.saveTest(
+            id: _savedId,
+            name: name,
+            got: got,
+            total: total,
+            weakChapters: [for (final w in weak.take(3)) _chapterName(s, w.chapterId)],
+            wrongCount: _qs.where((q) => q.wrong).length,
+            questionCount: _qs.length,
+          );
+          setState(() => _savedId = id);
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(s.t('paper_saved_msg'))));
+        },
       );
 
   /// What to work on: weak chapters, the sub-topics inside them, and the
@@ -303,6 +372,8 @@ class _PaperScreenState extends State<PaperScreen> {
       return [
         const SizedBox(height: 16),
         Text(s.t('paper_all_good'), style: ts(14, w: FontWeight.w600)),
+        const SizedBox(height: 12),
+        _saveBtn(s, const []),
       ];
     }
     final worstType = types.firstWhere((t) => t.wrong > 0, orElse: () => types.first);
@@ -403,6 +474,8 @@ class _PaperScreenState extends State<PaperScreen> {
         ]),
       ),
       const SizedBox(height: 12),
+      _saveBtn(s, weak),
+      const SizedBox(height: 10),
       PillButton(
         label: s.t('paper_mark_weak'),
         onTap: () {

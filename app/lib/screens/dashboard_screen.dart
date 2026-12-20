@@ -4,6 +4,7 @@ import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/dumpy.dart';
+import '../widgets/test_chart.dart';
 
 /// Dark stats tab, modelled on the folders reference: four coloured folder
 /// cards, a yearly curve and stacked folders for the highest-mark chapters.
@@ -74,6 +75,8 @@ class DashboardScreen extends StatelessWidget {
                 ),
               ],
             ),
+            const SizedBox(height: 16),
+            const TestChart(),
           ],
         ),
       ),
