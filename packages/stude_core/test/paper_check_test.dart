@@ -1,0 +1,66 @@
+import 'package:stude_core/stude_core.dart';
+import 'package:test/test.dart';
+
+const chapters = [
+  MatchChapter(id: 'p2', subjectId: 'phy', name: 'Electricity', topics: ['Ohm law', 'Electric current and circuit', 'Resistance']),
+  MatchChapter(id: 'c1', subjectId: 'chem', name: 'Acids, Bases and Salts', topics: ['pH scale', 'Neutralisation']),
+  MatchChapter(id: 'm1', subjectId: 'math', name: 'Quadratic Equations', topics: ['Roots of quadratic equation', 'Discriminant']),
+];
+
+const paper = '''
+SECTION A (1 mark each)
+1. The pH of a neutral solution is
+(a) 0 (b) 7 (c) 14 (d) 1
+2 Assertion: Ohm law holds for all conductors. Reason: Resistance is constant.
+SECTION B
+3) Calculate the discriminant of the quadratic equation 2x2 + 3x + 1 = 0. [2]
+Q4. Explain neutralisation with an example. Give the equation of the reaction and
+why it is exothermic in nature. (5 marks)
+''';
+
+void main() {
+  final a = PaperAnalyzer(SyllabusMatcher(chapters));
+
+  test('numbers, marks and chapters are separated', () {
+    final qs = a.split(paper);
+    expect(qs.map((q) => q.number), ['1', '2', '3', '4']);
+    expect(qs[0].maxMarks, 1); // from the section header
+    expect(qs[2].maxMarks, 2);
+    expect(qs[3].maxMarks, 5);
+    expect(qs[0].chapterId, 'c1');
+    expect(qs[1].chapterId, 'p2');
+    expect(qs[2].chapterId, 'm1');
+    expect(qs[3].chapterId, 'c1');
+  });
+
+  test('question types are recognised', () {
+    final qs = a.split(paper);
+    expect(qs[0].type, QType.mcq);
+    expect(qs[1].type, QType.assertion);
+    expect(qs[2].type, QType.numerical);
+    expect(qs[3].type, QType.longAnswer);
+  });
+
+  test('sub-topics are found', () {
+    final qs = a.split(paper);
+    expect(qs[2].topic, 'Discriminant');
+    expect(qs[3].topic, 'Neutralisation');
+  });
+
+  test('a decimal at the start of a line is not a new question', () {
+    final qs = a.split('1. Find the resistance of a wire of 2.5 mm\n2.5 ohm is its length. [2]');
+    expect(qs.length, 1);
+  });
+
+  test('weak sub-topics and question types are ranked', () {
+    final qs = a.split(paper);
+    qs[3].wrong = true;
+    qs[2].wrong = true;
+    final topics = PaperAnalyzer.weakTopics(qs);
+    expect(topics.first.topic, 'Neutralisation');
+    expect(topics.first.lost, 5);
+    final types = PaperAnalyzer.byType(qs);
+    expect(types.where((t) => t.wrong > 0).map((t) => t.type), containsAll([QType.longAnswer, QType.numerical]));
+    expect(types.firstWhere((t) => t.type == QType.mcq).wrong, 0);
+  });
+}

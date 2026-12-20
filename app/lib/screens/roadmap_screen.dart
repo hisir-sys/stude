@@ -24,14 +24,14 @@ class _RoadmapScreenState extends State<RoadmapScreen> {
     final subjects = s.roadmap.subjects;
     if (subjects.isEmpty) return const SizedBox();
     final sub = subjects[_subject.clamp(0, subjects.length - 1)];
-    // Roadmap order: unfinished chapters first (weak ones earlier, otherwise
-    // syllabus order), finished chapters last. Ticking a chapter in any order
+    // Roadmap order: finished chapters at the top, then what is left (weak
+    // ones earlier, otherwise syllabus order). Ticking a chapter in any order
     // re-sorts this by itself.
     final open = [for (final c in sub.chapters) if (c.progress < 1) c]
       ..sort((a, b) => (b.rating == ChapterRating.weak ? 1 : 0)
           .compareTo(a.rating == ChapterRating.weak ? 1 : 0));
     final finished = [for (final c in sub.chapters) if (c.progress >= 1) c];
-    final ordered = [...open, ...finished];
+    final ordered = [...finished, ...open];
 
     return SafeArea(
       bottom: false,
@@ -177,7 +177,7 @@ class _RoadmapScreenState extends State<RoadmapScreen> {
                         index: i,
                         last: i == ordered.length - 1,
                         chapter: ch,
-                        current: open.isNotEmpty && i == 0,
+                        current: open.isNotEmpty && i == finished.length,
                         onTap: () => _openChapter(context, ch.id),
                       );
                     },

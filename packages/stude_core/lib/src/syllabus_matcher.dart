@@ -68,6 +68,7 @@ class SyllabusMatcher {
       final name = tokenize(c.name).toSet();
       final topic = <String>{for (final t in c.topics) ...tokenize(t)};
       _name[c.id] = name;
+      _topicList[c.id] = c.topics;
       _topic[c.id] = topic;
       for (final w in {...name, ...topic}) {
         df[w] = (df[w] ?? 0) + 1;
@@ -86,6 +87,7 @@ class SyllabusMatcher {
   final _name = <String, Set<String>>{};
   final _topic = <String, Set<String>>{};
   final _idf = <String, double>{};
+  final _topicList = <String, List<String>>{};
 
   double _w(String t) => _idf[t] ?? 0;
 
@@ -116,6 +118,32 @@ class SyllabusMatcher {
     }
     hits.sort((a, b) => b.score.compareTo(a.score));
     return hits.take(limit).toList();
+  }
+
+  /// The sub-topic of [chapterId] that [text] is most about, or null when none
+  /// of them clearly is.
+  String? bestTopic(String chapterId, String text) {
+    final topics = _topicList[chapterId];
+    if (topics == null || topics.isEmpty) return null;
+    final q = tokenize(text).toSet();
+    String? best;
+    var bestScore = 0.0;
+    for (final t in topics) {
+      final tt = tokenize(t).toSet();
+      if (tt.isEmpty) continue;
+      var got = 0.0, tot = 0.0;
+      for (final w in tt) {
+        final wt = _w(w) > 0 ? _w(w) : 1.0;
+        tot += wt;
+        if (q.contains(w)) got += wt;
+      }
+      final sc = got / tot;
+      if (sc > bestScore) {
+        bestScore = sc;
+        best = t;
+      }
+    }
+    return bestScore >= 0.34 ? best : null;
   }
 
   /// A whole syllabus (photo text or typed): every line is matched, and the
