@@ -123,67 +123,184 @@ class PaperAnalyzer {
     return QType.longAnswer;
   }
 
+  static final _inline = RegExp(r'\s(\d{1,2})\s*[\.\)]\s+(?=[A-Z\(])');
+  static final _loneNumber = RegExp(r'^\s*(?:q(?:uestion)?\s*\.?\s*)?(\d{1,2})\s*[\.\)]?\s*$', caseSensitive: false);
+  static final _instrHead = RegExp(r'general instructions?|read the following instructions?|instructions? to (the )?(candidates|examinees)', caseSensitive: false);
+  static final _instrBody = RegExp(
+      r'this question paper (contains|has|consists)|all questions are compulsory|internal choice|is divided into|questions? (are|is) compulsory|use of calculators?|draw neat diagrams|rough work|answer sheet',
+      caseSensitive: false);
+  static final _loose = RegExp(
+      r'^\s*(?:\(?[ivx]{1,4}\)\s*)?(state|define|explain|write|find|calculate|why|what|how|prove|draw|name|differentiate|distinguish|give|list|describe|solve|show|identify|mention|compare|justify|derive|state|name|complete|balance|find|evaluate|simplify|factori[sz]e|verify|determine|assertion|read|case|which|who|when|where|state)\b',
+      caseSensitive: false);
+
   List<PaperQuestion> split(String text, {String? subjectId}) {
+    final numbered = _splitNumbered(text, subjectId);
+    if (numbered.length >= 3) return numbered;
+    // The numbers were not readable (or there are hardly any): split on the
+    // wording of the questions instead.
+    final loose = _splitLoose(text, subjectId);
+    return loose.length > numbered.length ? loose : numbered;
+  }
+
+  PaperQuestion? _make(String number, String raw, int? sectionMarks, String? subjectId) {
+    final body = raw.replaceAll(RegExp(r'\s+'), ' ').trim();
+    if (body.length < 6) return null;
+    if (_instrBody.hasMatch(body)) return null;
+    final marks = (_explicitMarks(body) ?? sectionMarks ?? 1).clamp(1, 40);
+    final hit = matcher.match(body, limit: 1, subjectId: subjectId);
+    final cid = hit.isEmpty ? null : hit.first.chapterId;
+    return PaperQuestion(
+      number: number,
+      text: body,
+      maxMarks: marks,
+      chapterId: cid,
+      topic: cid == null ? null : matcher.bestTopic(cid, body),
+      type: typeOf(body, marks),
+    );
+  }
+
+  List<PaperQuestion> _splitNumbered(String text, String? subjectId) {
     final qs = <PaperQuestion>[];
     String? qn;
     var last = 0;
+    var inInstr = false;
     int? sectionMarks;
     final buf = StringBuffer();
 
     void flush() {
       if (qn == null) return;
-      final body = buf.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
+      final raw = buf.toString();
       buf.clear();
       final number = qn!;
       qn = null;
-      if (body.length < 6) return;
-      final marks = (_explicitMarks(body) ?? sectionMarks ?? 1).clamp(1, 40);
-      final hit = matcher.match(body, limit: 1, subjectId: subjectId);
-      final cid = hit.isEmpty ? null : hit.first.chapterId;
-      qs.add(PaperQuestion(
-        number: number,
-        text: body,
-        maxMarks: marks,
-        chapterId: cid,
-        topic: cid == null ? null : matcher.bestTopic(cid, body),
-        type: typeOf(body, marks),
-      ));
+      if (inInstr) return;
+      final q = _make(number, raw, sectionMarks, subjectId);
+      if (q != null) qs.add(q);
+    }
+
+    void begin(int n, String rest) {
+      flush();
+      qn = '$n';
+      last = n;
+      // several questions may sit on one OCR line: "1. ... 2. ... 3. ..."
+      var tail = rest;
+      while (true) {
+        Match? hit;
+        for (final m in _inline.allMatches(tail)) {
+          if (int.parse(m.group(1)!) == last + 1) {
+            hit = m;
+            break;
+          }
+        }
+        if (hit == null) break;
+        buf.write(tail.substring(0, hit.start));
+        flush();
+        last = int.parse(hit.group(1)!);
+        qn = '$last';
+        tail = tail.substring(hit.end);
+      }
+      buf.write(tail);
     }
 
     for (final line in text.split('\n')) {
       if (_section.hasMatch(line)) {
         flush();
+        inInstr = false;
         final m = _eachMarks.firstMatch(line);
         sectionMarks = m == null ? null : int.parse(m.group(1) ?? m.group(2)!);
         continue;
       }
-      var started = false;
+      if (_instrHead.hasMatch(line)) {
+        flush();
+        inInstr = true;
+        continue;
+      }
       final p = _punct.firstMatch(line);
       if (p != null) {
         final n = int.parse(p.group(1)!);
-        if ((last == 0 && n <= 40) || (n > last && n <= last + 2)) {
-          flush();
-          qn = '$n';
-          last = n;
-          buf.write(p.group(2));
-          started = true;
+        final restart = n == 1 && last >= 2;
+        if (restart || (last == 0 && n <= 60) || (n > last && n <= last + 5)) {
+          if (restart) {
+            flush();
+            inInstr = false;
+          }
+          begin(n, p.group(2) ?? '');
+          continue;
         }
       }
-      if (!started) {
-        final b = _bare.firstMatch(line);
-        if (b != null && int.parse(b.group(1)!) == last + 1) {
-          flush();
-          last = int.parse(b.group(1)!);
-          qn = '$last';
-          buf.write(b.group(2));
-          started = true;
-        }
+      final b = _bare.firstMatch(line);
+      if (b != null && int.parse(b.group(1)!) == last + 1) {
+        begin(last + 1, b.group(2)!);
+        continue;
       }
-      if (!started) {
-        buf
-          ..write(' ')
-          ..write(line);
+      // a number on a line of its own: the text follows on the next lines
+      final lone = _loneNumber.firstMatch(line);
+      if (lone != null && int.parse(lone.group(1)!) == last + 1) {
+        begin(last + 1, '');
+        continue;
       }
+      buf
+        ..write(' ')
+        ..write(line);
+    }
+    flush();
+    return qs;
+  }
+
+  /// Fallback when question numbers cannot be found: a new question starts
+  /// after a line that ends a question (a "?" or its marks) and begins with a
+  /// question word such as "State", "Why" or "Calculate".
+  List<PaperQuestion> _splitLoose(String text, String? subjectId) {
+    final qs = <PaperQuestion>[];
+    final buf = StringBuffer();
+    int? sectionMarks;
+    var inInstr = false;
+    var n = 0;
+
+    bool ended(String t) {
+      final x = t.trimRight();
+      return x.endsWith('?') ||
+          x.endsWith('.') ||
+          x.endsWith(']') ||
+          x.endsWith(')') ||
+          x.endsWith(':') ||
+          RegExp(r'\d$').hasMatch(x);
+    }
+
+    void flush() {
+      final raw = buf.toString();
+      buf.clear();
+      if (inInstr) return;
+      final q = _make('${n + 1}', raw, sectionMarks, subjectId);
+      if (q != null) {
+        n++;
+        qs.add(q);
+      }
+    }
+
+    for (final raw in text.split('\n')) {
+      final line = raw.trim();
+      if (line.isEmpty) continue;
+      if (_section.hasMatch(line)) {
+        flush();
+        inInstr = false;
+        final m = _eachMarks.firstMatch(line);
+        sectionMarks = m == null ? null : int.parse(m.group(1) ?? m.group(2)!);
+        continue;
+      }
+      if (_instrHead.hasMatch(line)) {
+        flush();
+        inInstr = true;
+        continue;
+      }
+      final stripped = line.replaceFirst(RegExp(r'^\s*(?:q(?:uestion)?\s*\.?\s*)?\d{1,2}\s*[\.\):\-]?\s+', caseSensitive: false), '');
+      final startsQuestion = _loose.hasMatch(stripped) || stripped != line;
+      if (buf.isNotEmpty && startsQuestion && ended(buf.toString())) {
+        flush();
+      }
+      buf
+        ..write(' ')
+        ..write(stripped);
     }
     flush();
     return qs;

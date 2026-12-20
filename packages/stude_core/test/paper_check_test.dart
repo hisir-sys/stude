@@ -63,4 +63,43 @@ void main() {
     expect(types.where((t) => t.wrong > 0).map((t) => t.type), containsAll([QType.longAnswer, QType.numerical]));
     expect(types.firstWhere((t) => t.type == QType.mcq).wrong, 0);
   });
+
+  test('instructions at the top are not questions and numbering restarts', () {
+    const p = '''
+General Instructions:
+1. This question paper contains 5 questions.
+2. All questions are compulsory.
+3. Use of calculators is not permitted.
+SECTION A
+1. The pH of a neutral solution is
+(a) 0 (b) 7 (c) 14 (d) 1
+2. State Ohm law. [2]
+3. Find the discriminant of 2x2 + 3x + 1 = 0. [2]
+''';
+    final qs = a.split(p);
+    expect(qs.length, 3);
+    expect(qs.first.chapterId, 'c1');
+  });
+
+  test('several questions on one OCR line are separated', () {
+    final qs = a.split('1. State Ohm law. [2] 2. What is the pH scale used for? [2] 3. Find the discriminant of 2x2 + 3x + 1 = 0. [2]');
+    expect(qs.length, 3);
+    expect(qs.map((q) => q.chapterId), ['p2', 'c1', 'm1']);
+  });
+
+  test('a number on its own line starts a question', () {
+    final qs = a.split('1.\nState Ohm law and define resistance. [3]\n2.\nWhat is the pH scale used for? [2]\n3.\nFind the discriminant of 2x2 + 3x + 1 = 0. [2]');
+    expect(qs.length, 3);
+  });
+
+  test('without any numbers the questions are split by their wording', () {
+    const p = '''
+State Ohm law and define resistance. [3]
+What is the pH scale used for? [2]
+Find the discriminant of the quadratic equation 2x2 + 3x + 1 = 0. [2]
+''';
+    final qs = a.split(p);
+    expect(qs.length, 3);
+    expect(qs.map((q) => q.number), ['1', '2', '3']);
+  });
 }
