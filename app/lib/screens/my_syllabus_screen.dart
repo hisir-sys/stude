@@ -33,6 +33,18 @@ class _MySyllabusScreenState extends State<MySyllabusScreen> {
     super.dispose();
   }
 
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final t = await lostPhotoToText();
+      if (t == null || t.trim().isEmpty || !mounted) return;
+      final s = AppScope.read(context);
+      _text.text = '${_text.text}\n$t'.trim();
+      _find(s);
+    });
+  }
+
   Future<void> _photo(ImageSource src) async {
     final s = AppScope.of(context);
     setState(() => _busy = true);
@@ -44,8 +56,9 @@ class _MySyllabusScreenState extends State<MySyllabusScreen> {
       } else if (t != null) {
         _note = s.t('ocr_empty');
       }
-    } catch (_) {
-      _note = s.t('ocr_failed');
+    } catch (e) {
+      final m = e.toString();
+      _note = '${s.t('ocr_failed')}\n${m.length > 160 ? m.substring(0, 160) : m}';
     }
     if (mounted) setState(() => _busy = false);
   }

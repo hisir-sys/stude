@@ -10,7 +10,10 @@ import 'content_repo.dart' show supabaseUrl, supabaseKey;
 /// Supabase's Google provider uses). Not a secret. Passed at build time with
 /// --dart-define=GOOGLE_WEB_CLIENT_ID=...; when empty the leaderboard shows
 /// that it is not set up yet.
-const googleWebClientId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
+const googleWebClientId = String.fromEnvironment(
+  'GOOGLE_WEB_CLIENT_ID',
+  defaultValue: '268088537950-a5ngu9304rficv1abbbff21p8ucdsc0i.apps.googleusercontent.com',
+);
 
 class Row2 {
   const Row2(this.rank, this.nickname, this.minutes, this.isMe);
