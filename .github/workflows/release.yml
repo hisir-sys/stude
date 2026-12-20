@@ -44,9 +44,9 @@ jobs:
           printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\nstoreFile=upload.jks\n' \
             "$KEYSTORE_PASSWORD" "${KEY_PASSWORD:-$KEYSTORE_PASSWORD}" "$KEY_ALIAS" > android/key.properties
           flutter pub get > /tmp/out/pub.txt 2>&1
-          flutter build apk --release --no-pub --build-name "$VERSION" --build-number "$BUILD" --dart-define=GOOGLE_WEB_CLIENT_ID="${{ vars.GOOGLE_WEB_CLIENT_ID }}" > /tmp/out/apk.txt 2>&1; echo $? > /tmp/out/apk.rc
+          flutter build apk --release --no-pub --build-name "$VERSION" --build-number "$BUILD" > /tmp/out/apk.txt 2>&1; echo $? > /tmp/out/apk.rc
           flutter build appbundle --release --no-pub --build-name "$VERSION" --build-number "$BUILD" \
-            --dart-define=UPDATE_CHANNEL=play --dart-define=GOOGLE_WEB_CLIENT_ID="${{ vars.GOOGLE_WEB_CLIENT_ID }}" > /tmp/out/aab.txt 2>&1; echo $? > /tmp/out/aab.rc
+            --dart-define=UPDATE_CHANNEL=play > /tmp/out/aab.txt 2>&1; echo $? > /tmp/out/aab.rc
           mkdir -p /tmp/rel
           cp build/app/outputs/flutter-apk/app-release.apk "/tmp/rel/stude-$VERSION-b$BUILD.apk"
           cp build/app/outputs/bundle/release/app-release.aab "/tmp/rel/stude-$VERSION-b$BUILD.aab"
