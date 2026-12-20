@@ -163,6 +163,17 @@ class SettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           StudeCard(
+            child: SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              value: s.pinLock,
+              activeColor: C.yellow,
+              onChanged: s.setPinLock,
+              title: Text(s.t('pin_lock'), style: ts(15, w: FontWeight.w600)),
+              subtitle: Text(s.t('pin_lock_sub'), style: ts(12, c: C.mute)),
+            ),
+          ),
+          const SizedBox(height: 14),
+          StudeCard(
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => _pickSubjects(context, s),

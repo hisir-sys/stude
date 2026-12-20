@@ -2,8 +2,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:stude_core/stude_core.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 
+import '../data/focus_bridge.dart';
+import '../data/quotes.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
@@ -17,13 +18,6 @@ class ScreenLock {
   static Future<void> set(bool locked) async {
     try {
       await _channel.invokeMethod<void>(locked ? 'lock' : 'unlock');
-    } catch (_) {}
-    try {
-      if (locked) {
-        await WakelockPlus.enable();
-      } else {
-        await WakelockPlus.disable();
-      }
     } catch (_) {}
   }
 }
@@ -176,6 +170,9 @@ class _ModePickerState extends State<_ModePicker> {
 class FocusScreen extends StatefulWidget {
   const FocusScreen({super.key});
 
+  /// True while the focus screen is showing, so it is never opened twice.
+  static bool isOpen = false;
+
   @override
   State<FocusScreen> createState() => _FocusScreenState();
 }
@@ -183,6 +180,15 @@ class FocusScreen extends StatefulWidget {
 class _FocusScreenState extends State<FocusScreen> {
   bool _closing = false;
   bool _lockApplied = false;
+
+  @override
+  void initState() {
+    super.initState();
+    FocusScreen.isOpen = true;
+    // Black, dim and full screen: cheap on the battery and nothing to look at.
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+    FocusBridge.dim(true);
+  }
 
   void _syncLock(bool locked) {
     if (locked == _lockApplied) return;
@@ -192,6 +198,9 @@ class _FocusScreenState extends State<FocusScreen> {
 
   @override
   void dispose() {
+    FocusScreen.isOpen = false;
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    FocusBridge.dim(false);
     if (_lockApplied) ScreenLock.set(false);
     super.dispose();
   }
@@ -230,7 +239,7 @@ class _FocusScreenState extends State<FocusScreen> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      _syncLock(locked);
+      _syncLock(locked && s.pinLock);
       if (e.status == FocusStatus.idle && !_closing) {
         _closing = true;
         if (Navigator.of(context).canPop()) Navigator.of(context).pop();
@@ -243,7 +252,12 @@ class _FocusScreenState extends State<FocusScreen> {
         ? '$h:${_two(shown.inMinutes.remainder(60))}:${_two(shown.inSeconds.remainder(60))}'
         : '${_two(shown.inMinutes)}:${_two(shown.inSeconds.remainder(60))}';
     final running = e.status == FocusStatus.running;
-    final dumpy = s.dumpy;
+
+    final now = s.clock.now();
+    final h12 = now.hour % 12 == 0 ? 12 : now.hour % 12;
+    final clockText = '$h12:${_two(now.minute)}';
+    final ampm = now.hour < 12 ? 'AM' : 'PM';
+    const dim = Color(0x73FFFFFF); // white at 45%
 
     return PopScope(
       canPop: !locked,
@@ -255,114 +269,87 @@ class _FocusScreenState extends State<FocusScreen> {
         }
       },
       child: Scaffold(
-        backgroundColor: onBreak ? C.peach : C.warmWhite,
+        backgroundColor: Colors.black,
         body: SafeArea(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(24, 12, 24, 30),
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  if (locked)
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 7,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 10, 24, 24),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(onBreak ? s.t('svc_break') : '',
+                        style: ts(12.5, w: FontWeight.w600, c: C.peach)),
+                    if (!onBreak)
+                      Text('${s.t('distractions')}: ${e.distractions}',
+                          style: ts(12.5, w: FontWeight.w500, c: dim)),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    Text(clockText,
+                        style: ts(46, w: FontWeight.w300, c: Colors.white70)),
+                    const SizedBox(width: 6),
+                    Text(ampm, style: ts(15, w: FontWeight.w500, c: dim)),
+                  ],
+                ),
+                const Spacer(),
+                Opacity(opacity: 0.92, child: Dumpy(mood: s.dumpy.mood, size: 170)),
+                const SizedBox(height: 16),
+                SizedBox(
+                  height: 56,
+                  child: Center(
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 600),
+                      child: Text(
+                        focusQuote(s.lang, now),
+                        key: ValueKey(focusQuote(s.lang, now)),
+                        textAlign: TextAlign.center,
+                        style: ts(16, w: FontWeight.w500, c: Colors.white60),
                       ),
-                      decoration: BoxDecoration(
-                        color: C.ink,
-                        borderRadius: BorderRadius.circular(18),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(Icons.lock_rounded,
-                              color: Colors.white, size: 14),
-                          const SizedBox(width: 6),
-                          Text(
-                            s.t('focus_lock'),
-                            style: ts(12, c: Colors.white),
-                          ),
-                        ],
-                      ),
-                    )
-                  else
-                    const SizedBox(),
-                  if (!onBreak)
-                    Text(
-                      '${s.t('distractions')}: ${e.distractions}',
-                      style: ts(12.5, w: FontWeight.w500, c: C.mute),
                     ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              Center(child: Dumpy(mood: dumpy.mood, size: 210)),
-              Center(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  child: Text(
-                    s.dumpyLine,
-                    textAlign: TextAlign.center,
-                    style: ts(14, w: FontWeight.w500, c: C.ink.withOpacity(0.7)),
                   ),
                 ),
-              ),
-              const SizedBox(height: 6),
-              Center(
-                child: Text(
+                const SizedBox(height: 6),
+                Text(
                   timer,
                   style: TextStyle(
-                    fontSize: h > 0 ? 64 : 88,
+                    fontSize: h > 0 ? 62 : 84,
                     fontWeight: FontWeight.w800,
-                    color: C.ink,
-                    fontFeatures: [FontFeature.tabularFigures()],
+                    color: Colors.white,
+                    fontFeatures: const [FontFeature.tabularFigures()],
                     letterSpacing: -2,
                   ),
                 ),
-              ),
-              const SizedBox(height: 4),
-              const SizedBox(height: 26),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  _RoundBtn(
-                    icon: onBreak ? Icons.skip_next_rounded : Icons.flag_outlined,
-                    size: 60,
-                    onTap: onBreak ? s.skipBreak : () => _finishEarly(s),
-                  ),
-                  const SizedBox(width: 26),
-                  _RoundBtn(
-                    icon: running ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                    size: 88,
-                    filled: true,
-                    onTap: running ? s.pause : s.resume,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Center(
-                child: Text(
-                  onBreak
-                      ? s.t('skip_break')
-                      : (running ? s.t('pause') : s.t('resume')),
-                  style: ts(12.5, w: FontWeight.w500, c: C.mute),
-                ),
-              ),
-              const SizedBox(height: 22),
-              StudeCard(
-                color: Colors.white.withOpacity(0.7),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                const Spacer(),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(s.t('today_total'), style: ts(14, c: C.mute)),
-                    Text(
-                      '${s.todayMinutes} ${s.t('min')}',
-                      style: ts(18, w: FontWeight.w800),
+                    _RoundBtn(
+                      icon: onBreak ? Icons.skip_next_rounded : Icons.flag_outlined,
+                      size: 58,
+                      onTap: onBreak ? s.skipBreak : () => _finishEarly(s),
+                    ),
+                    const SizedBox(width: 26),
+                    _RoundBtn(
+                      icon: running ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                      size: 82,
+                      filled: true,
+                      onTap: running ? s.pause : s.resume,
                     ),
                   ],
                 ),
-              ),
-            ],
+                const SizedBox(height: 12),
+                Text(
+                  '${s.t('today_total')}: ${s.todayMinutes} ${s.t('min')}',
+                  style: ts(12.5, w: FontWeight.w500, c: dim),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -391,10 +378,10 @@ class _RoundBtn extends StatelessWidget {
           height: size,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: filled ? C.ink : Colors.transparent,
-            border: filled ? null : Border.all(color: C.ink.withOpacity(0.25), width: 2),
+            color: filled ? Colors.white : Colors.transparent,
+            border: filled ? null : Border.all(color: Colors.white30, width: 2),
           ),
-          child: Icon(icon, color: filled ? Colors.white : C.ink, size: size * 0.5),
+          child: Icon(icon, color: filled ? Colors.black : Colors.white, size: size * 0.5),
         ),
       );
 }

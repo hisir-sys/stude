@@ -2,6 +2,14 @@
 /// message key from stude_core.
 const Map<String, Map<String, String>> _strings = {
   'en': {
+    'svc_title': 'Stude: studying',
+    'svc_focus': 'Focus session running',
+    'svc_break': 'Break time',
+    'svc_paused': 'Paused',
+    'svc_away': 'Paused: you left Stude. Come back within 2 minutes.',
+    'away_ended': 'Your session ended because you were away for more than 2 minutes. The time you studied was saved.',
+    'pin_lock': 'Lock phone to Stude',
+    'pin_lock_sub': 'Uses Android screen pinning while you study. Off by default.',
     'test_name': 'Test name',
     'test_name_hint': 'e.g. Unit test 2',
     'test': 'Test',
@@ -258,6 +266,14 @@ const Map<String, Map<String, String>> _strings = {
     'dm_ready': 'Ready? Start a focus session.',
   },
   'hi': {
+    'svc_title': 'Stude: पढ़ाई चल रही है',
+    'svc_focus': 'फ़ोकस सेशन चालू',
+    'svc_break': 'ब्रेक का समय',
+    'svc_paused': 'रुका हुआ',
+    'svc_away': 'रुका: तुमने Stude छोड़ा। 2 मिनट में लौट आओ।',
+    'away_ended': 'तुम 2 मिनट से ज़्यादा दूर रहे, इसलिए सेशन खत्म हो गया। पढ़ा हुआ समय सहेज लिया गया है।',
+    'pin_lock': 'फ़ोन को Stude में लॉक करो',
+    'pin_lock_sub': 'पढ़ते समय Android स्क्रीन पिनिंग इस्तेमाल होती है। शुरू में बंद रहती है।',
     'test_name': 'टेस्ट का नाम',
     'test_name_hint': 'जैसे यूनिट टेस्ट 2',
     'test': 'टेस्ट',

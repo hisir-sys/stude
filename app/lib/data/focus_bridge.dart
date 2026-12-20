@@ -1,0 +1,44 @@
+import 'package:flutter/services.dart';
+
+/// Talks to the Android side of the focus session: the foreground service that
+/// keeps the timer alive with the screen off, showing the focus screen over the
+/// lock screen, and dimming the display. Every call is ignored where the
+/// native side is missing, so tests and other platforms are unaffected.
+class FocusBridge {
+  static const _ch = MethodChannel('stude/lock');
+
+  static Future<void> _call(String m, [Map<String, Object?>? args]) async {
+    try {
+      await _ch.invokeMethod<void>(m, args);
+    } catch (_) {}
+  }
+
+  /// True when the screen is on. Defaults to true if it cannot be asked.
+  static Future<bool> interactive() async {
+    try {
+      return (await _ch.invokeMethod<bool>('isInteractive')) ?? true;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  static Future<void> overLock(bool on) => _call('overLock', {'on': on});
+
+  static Future<void> dim(bool on) => _call('dim', {'on': on});
+
+  /// Notification with a live timer. [whenMs] is the epoch time the chronometer
+  /// is counted from (stopwatch) or to (countdown, [down] true). 0 shows no timer.
+  static Future<void> run({
+    required String title,
+    required String text,
+    required int whenMs,
+    required bool down,
+  }) =>
+      _call('service', {'mode': 'run', 'title': title, 'text': text, 'when': whenMs, 'down': down});
+
+  /// The student left the app. The service stops itself after two minutes.
+  static Future<void> away({required String title, required String text}) =>
+      _call('service', {'mode': 'away', 'title': title, 'text': text});
+
+  static Future<void> stop() => _call('service', {'mode': 'stop'});
+}

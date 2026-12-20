@@ -22,9 +22,24 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
 
+  late final AppState _app;
+
+  void _onFocusRequest() {
+    if (!mounted || FocusScreen.isOpen) return;
+    if (_app.engine.status != FocusStatus.idle) openFocus(context);
+  }
+
+  @override
+  void dispose() {
+    _app.focusRequest.removeListener(_onFocusRequest);
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
+    _app = AppScope.read(context);
+    _app.focusRequest.addListener(_onFocusRequest);
     // If a focus block was running when the app was closed, go straight back.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -77,6 +92,16 @@ class _HomeShellState extends State<HomeShell> {
 
   @override
   Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    if (app.endedAway) {
+      app.endedAway = false;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(app.t('away_ended'))));
+        }
+      });
+    }
     final s = AppScope.of(context);
     final dark = _index == 3;
     final active = s.engine.status != FocusStatus.idle;

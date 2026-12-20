@@ -18,7 +18,13 @@ mkdir -p "$DIR"
 cat > "$DIR/MainActivity.kt" <<KT
 package $PKG_ORG.stude
 
+import android.Manifest
+import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.PowerManager
+import android.view.WindowManager
+import androidx.core.content.ContextCompat
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
@@ -45,6 +51,44 @@ class MainActivity : FlutterActivity() {
                             startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                                 Uri.parse("package:" + packageName)))
                         }
+                        "isInteractive" -> {
+                            val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
+                            result.success(pm.isInteractive); return@setMethodCallHandler
+                        }
+                        "overLock" -> {
+                            val on = call.argument<Boolean>("on") ?: false
+                            if (Build.VERSION.SDK_INT >= 27) {
+                                setShowWhenLocked(on)
+                            } else if (on) {
+                                window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED)
+                            } else {
+                                window.clearFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED)
+                            }
+                        }
+                        "dim" -> {
+                            val on = call.argument<Boolean>("on") ?: false
+                            val lp = window.attributes
+                            lp.screenBrightness = if (on) 0.08f else WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+                            window.attributes = lp
+                        }
+                        "service" -> {
+                            val i = Intent(this, FocusService::class.java)
+                            val mode = call.argument<String>("mode") ?: "run"
+                            if (mode == "stop") {
+                                stopService(i)
+                            } else {
+                                i.putExtra("mode", mode)
+                                i.putExtra("title", call.argument<String>("title") ?: "Stude")
+                                i.putExtra("text", call.argument<String>("text") ?: "")
+                                i.putExtra("when", (call.argument<Number>("when") ?: 0).toLong())
+                                i.putExtra("down", call.argument<Boolean>("down") ?: false)
+                                if (Build.VERSION.SDK_INT >= 33 &&
+                                    checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                                    requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 7)
+                                }
+                                ContextCompat.startForegroundService(this, i)
+                            }
+                        }
                         "install" -> {
                             val f = File(call.argument<String>("path")!!)
                             val uri = FileProvider.getUriForFile(this, packageName + ".fileprovider", f)
@@ -61,6 +105,81 @@ class MainActivity : FlutterActivity() {
     }
 }
 KT
+cat > "$DIR/FocusService.kt" <<KT
+package $PKG_ORG.stude
+
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.os.Build
+import android.os.Handler
+import android.os.IBinder
+import android.os.Looper
+import androidx.core.app.NotificationCompat
+
+/** Keeps the study timer alive with the screen off. It only shows a notification. */
+class FocusService : Service() {
+    private val handler = Handler(Looper.getMainLooper())
+    private val quit = Runnable {
+        stopForeground(true)
+        stopSelf()
+    }
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        handler.removeCallbacks(quit)
+        val mode = intent?.getStringExtra("mode") ?: "run"
+        val channel = "stude_focus"
+        if (Build.VERSION.SDK_INT >= 26) {
+            val nm = getSystemService(NotificationManager::class.java)
+            nm.createNotificationChannel(
+                NotificationChannel(channel, "Study timer", NotificationManager.IMPORTANCE_LOW)
+            )
+        }
+        val open = PendingIntent.getActivity(
+            this, 0,
+            Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
+        val b = NotificationCompat.Builder(this, channel)
+            .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
+            .setContentTitle(intent?.getStringExtra("title") ?: "Stude")
+            .setContentText(intent?.getStringExtra("text") ?: "")
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setContentIntent(open)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+        if (mode == "run") {
+            val w = intent?.getLongExtra("when", 0L) ?: 0L
+            if (w > 0L) {
+                b.setShowWhen(true).setWhen(w).setUsesChronometer(true)
+                if (intent?.getBooleanExtra("down", false) == true && Build.VERSION.SDK_INT >= 24) {
+                    b.setChronometerCountDown(true)
+                }
+            }
+        } else if (mode == "away") {
+            // The student left the app: give up after two minutes.
+            handler.postDelayed(quit, 120000L)
+        }
+        val n = b.build()
+        if (Build.VERSION.SDK_INT >= 34) {
+            startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+        } else {
+            startForeground(1, n)
+        }
+        return START_NOT_STICKY
+    }
+
+    override fun onDestroy() {
+        handler.removeCallbacks(quit)
+        super.onDestroy()
+    }
+}
+KT
 mkdir -p android/app/src/main/res/xml
 cat > android/app/src/main/res/xml/file_paths.xml <<'XML'
 <?xml version="1.0" encoding="utf-8"?>
@@ -74,6 +193,15 @@ fi
 if ! grep -q "androidx.core.content.FileProvider" "$MANIFEST"; then
   sed -i 's|</application>|<provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.fileprovider" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths"/></provider>\n    </application>|' "$MANIFEST"
 fi
+for perm in FOREGROUND_SERVICE FOREGROUND_SERVICE_SPECIAL_USE POST_NOTIFICATIONS; do
+  if ! grep -q "android.permission.$perm\"" "$MANIFEST"; then
+    sed -i "s|<application|<uses-permission android:name=\"android.permission.$perm\"/>\n    <application|" "$MANIFEST"
+  fi
+done
+if ! grep -q "FocusService" "$MANIFEST"; then
+  sed -i 's|</application>|<service android:name=".FocusService" android:exported="false" android:foregroundServiceType="specialUse"><property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="study_timer"/></service>\n    </application>|' "$MANIFEST"
+fi
+grep -q "FocusService" "$MANIFEST" || { echo "service patch failed"; exit 1; }
 grep -q "androidx.core.content.FileProvider" "$MANIFEST" || { echo "provider patch failed"; exit 1; }
 # ML Kit text recognition references optional language modules we do not ship;
 # tell R8 to ignore them so release builds succeed.

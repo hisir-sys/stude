@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stude_core/stude_core.dart';
 
 import '../data/apk_installer.dart';
+import '../data/focus_bridge.dart';
 import '../data/leaderboard_repo.dart';
 import '../data/subject_filter.dart';
 
@@ -126,6 +127,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       shortBreak: Duration(minutes: _prefs.getInt('shortMin') ?? 10),
       longBreak: Duration(minutes: _prefs.getInt('longMin') ?? 30),
       sessionsBeforeLongBreak: _prefs.getInt('cycle') ?? 4,
+      awayGrace: Duration.zero,
     );
 
     final ej = _prefs.getString('engine');
@@ -145,6 +147,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _prefs.setString('engine', jsonEncode(engine.toJson()));
     _prefs.setString('scopes', jsonEncode([for (final x in scopes) x.toJson()]));
     _prefs.setString('tests', jsonEncode([for (final x in tests) x.toJson()]));
+    _syncService();
   }
 
   // ---- ticking and lifecycle ----------------------------------------------
@@ -177,17 +180,92 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     return true;
   }
 
+  // ---- leaving the app during a session --------------------------------------
+  //
+  // Screen off or phone locked: the timer keeps running, nothing is lost.
+  // Another app with the screen on: the timer pauses at once, and the session
+  // ends if the student stays away longer than [awayLimit].
+
+  static const awayLimit = Duration(minutes: 2);
+  bool _foreground = true;
+  DateTime? _leftAt;
+
+  /// Set when a session ended because the student was away too long. The shell
+  /// shows a message once and clears it.
+  bool endedAway = false;
+
+  /// Bumped when the app comes back during a session so the shell can show the
+  /// focus screen again.
+  final focusRequest = ValueNotifier<int>(0);
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      engine.appForegrounded();
+      _foreground = true;
+      final left = _leftAt;
+      _leftAt = null;
+      if (left != null && engine.status != FocusStatus.idle && clock.now().difference(left) > awayLimit) {
+        engine.stop();
+        endedAway = true;
+      } else {
+        engine.appForegrounded();
+      }
       _collect();
       _save();
+      if (engine.status != FocusStatus.idle) focusRequest.value++;
       notifyListeners();
     } else if (state == AppLifecycleState.paused) {
-      engine.appBackgrounded();
+      _foreground = false;
       _save();
+      if (engine.status == FocusStatus.running) unawaited(_checkLeft());
     }
+  }
+
+  Future<void> _checkLeft() async {
+    await Future<void>.delayed(const Duration(milliseconds: 700));
+    if (_foreground || engine.status != FocusStatus.running) return;
+    if (await FocusBridge.interactive()) {
+      // The screen is still on: the student went to another app.
+      engine.appBackgrounded();
+      _leftAt = clock.now();
+      _save();
+      notifyListeners();
+    }
+  }
+
+  /// Keeps the Android service, notification and lock-screen display in step
+  /// with the session.
+  void _syncService() {
+    if (engine.status == FocusStatus.idle) {
+      FocusBridge.stop();
+      FocusBridge.overLock(false);
+      return;
+    }
+    FocusBridge.overLock(true);
+    if (_leftAt != null) {
+      FocusBridge.away(title: t('svc_title'), text: t('svc_away'));
+      return;
+    }
+    final now = clock.now();
+    if (engine.status == FocusStatus.paused) {
+      FocusBridge.run(title: t('svc_title'), text: t('svc_paused'), whenMs: 0, down: false);
+      return;
+    }
+    final down = !engine.isStopwatch;
+    final when = down ? now.add(engine.phaseRemaining) : now.subtract(engine.phaseElapsed);
+    FocusBridge.run(
+      title: t('svc_title'),
+      text: engine.phase == FocusPhase.focus ? t('svc_focus') : t('svc_break'),
+      whenMs: when.millisecondsSinceEpoch,
+      down: down,
+    );
+  }
+
+  /// Optional: lock the phone to Stude with Android screen pinning.
+  bool get pinLock => _prefs.getBool('pinLock') ?? false;
+  void setPinLock(bool v) {
+    _prefs.setBool('pinLock', v);
+    notifyListeners();
   }
 
   @override
@@ -764,6 +842,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       longBreak:
           longBreak != null ? Duration(minutes: longBreak) : cur.longBreak,
       sessionsBeforeLongBreak: cycle ?? cur.sessionsBeforeLongBreak,
+      awayGrace: Duration.zero,
     );
     final s = engine.settings;
     _prefs.setInt('focusMin', s.focus.inMinutes);
