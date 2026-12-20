@@ -20,7 +20,7 @@ Future<String?> lostPhotoToText() async {
     final r = await ImagePicker().retrieveLostData();
     final f = r.file;
     if (r.isEmpty || f == null) return null;
-    return _read(f.path);
+    return await _read(f.path);
   } catch (_) {
     return null;
   }
