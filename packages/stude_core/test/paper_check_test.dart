@@ -14,8 +14,8 @@ SECTION A (1 mark each)
 2 Assertion: Ohm law holds for all conductors. Reason: Resistance is constant.
 SECTION B
 3) Calculate the discriminant of the quadratic equation 2x2 + 3x + 1 = 0. [2]
-Q4. Explain neutralisation with an example. Give the equation of the reaction and
-why it is exothermic in nature. (5 marks)
+Q4. Explain neutralisation with an example of an everyday use and
+why the reaction is exothermic in nature. (5 marks)
 ''';
 
 void main() {
