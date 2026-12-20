@@ -7,6 +7,7 @@ import '../widgets/common.dart';
 import 'dashboard_screen.dart';
 import 'focus_screen.dart';
 import 'home_screen.dart';
+import 'leaderboard_screen.dart';
 import 'progress_screen.dart';
 import 'roadmap_screen.dart';
 
@@ -28,8 +29,50 @@ class _HomeShellState extends State<HomeShell> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final s = AppScope.read(context);
-      if (s.engine.status != FocusStatus.idle) openFocus(context);
+      if (s.engine.status != FocusStatus.idle) {
+        openFocus(context);
+      } else {
+        _offerSignIn(s);
+      }
     });
+  }
+
+  /// One-time, skippable invitation to the leaderboard. Skipping changes
+  /// nothing: the study log lives on the phone either way.
+  Future<void> _offerSignIn(AppState s) async {
+    if (s.leaderboardPrompted || s.leaderboard.signedIn || !s.leaderboard.configured) return;
+    s.markLeaderboardPrompted();
+    final join = await showModalBottomSheet<bool>(
+      context: context,
+      backgroundColor: C.bg,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+      builder: (ctx) => Padding(
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 28),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(s.t('lb_join_title'), style: ts(21, w: FontWeight.w700)),
+            const SizedBox(height: 8),
+            Text(s.t('lb_join_body'), style: ts(14, c: C.mute)),
+            const SizedBox(height: 18),
+            PillButton(label: s.t('lb_signin'), onTap: () => Navigator.pop(ctx, true)),
+            const SizedBox(height: 6),
+            Center(
+              child: TextButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: Text(s.t('lb_skip')),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (join == true && mounted) {
+      Navigator.of(context).push(MaterialPageRoute(
+          builder: (_) => const LeaderboardScreen(autoSignIn: true)));
+    }
   }
 
   @override

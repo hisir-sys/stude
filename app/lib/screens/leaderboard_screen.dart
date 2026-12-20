@@ -8,7 +8,9 @@ import '../widgets/common.dart';
 /// Optional leaderboard of who studied the most. Signing in is only needed to
 /// join it; the rest of the app never asks for it.
 class LeaderboardScreen extends StatefulWidget {
-  const LeaderboardScreen({super.key});
+  const LeaderboardScreen({super.key, this.autoSignIn = false});
+
+  final bool autoSignIn;
 
   @override
   State<LeaderboardScreen> createState() => _LeaderboardScreenState();
@@ -31,7 +33,14 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _load());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final lb = AppScope.read(context).leaderboard;
+      if (widget.autoSignIn && lb.configured && !lb.signedIn) {
+        _signIn();
+      } else {
+        _load();
+      }
+    });
   }
 
   Future<void> _load() async {

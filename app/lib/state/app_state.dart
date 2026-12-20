@@ -485,6 +485,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
 
   // ---- optional leaderboard ------------------------------------------------
 
+  bool get leaderboardPrompted => _prefs.getBool('lb_prompted') ?? false;
+  void markLeaderboardPrompted() => _prefs.setBool('lb_prompted', true);
+
   late final LeaderboardRepo leaderboard = LeaderboardRepo(_prefs);
 
   /// Sends the last week of study minutes (nothing else) if signed in.

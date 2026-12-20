@@ -2,6 +2,11 @@
 /// message key from stude_core.
 const Map<String, Map<String, String>> _strings = {
   'en': {
+    'lb_join_title': 'Join the leaderboard?',
+    'lb_join_body': 'Sign in with Google to see who studies the most. It is optional. Only a nickname and your study minutes are shared, and your study log on this phone is never touched, whether you join, skip or sign out.',
+    'lb_skip': 'Skip for now',
+    'lb_not_joined': 'Not joined',
+    'lb_pick_short': 'Pick a nickname',
     'cancel': 'Cancel',
     'lb_title': 'Leaderboard',
     'lb_intro': 'See who studied the most. Joining is optional: sign in with Google and pick a nickname.',
@@ -225,6 +230,11 @@ const Map<String, Map<String, String>> _strings = {
     'dm_ready': 'Ready? Start a focus session.',
   },
   'hi': {
+    'lb_join_title': 'लीडरबोर्ड से जुड़ना है?',
+    'lb_join_body': 'Google से साइन इन करो और देखो सबसे ज़्यादा कौन पढ़ता है। यह ज़रूरी नहीं है। सिर्फ़ निकनेम और पढ़ाई के मिनट साझा होते हैं, और फ़ोन पर तुम्हारा स्टडी लॉग नहीं छुआ जाता, चाहे जुड़ो, छोड़ो या साइन आउट करो।',
+    'lb_skip': 'अभी नहीं',
+    'lb_not_joined': 'जुड़े नहीं',
+    'lb_pick_short': 'निकनेम चुनो',
     'cancel': 'रद्द करो',
     'lb_title': 'लीडरबोर्ड',
     'lb_intro': 'देखो सबसे ज़्यादा किसने पढ़ा। जुड़ना ज़रूरी नहीं है: Google से साइन इन करो और एक निकनेम चुनो।',
