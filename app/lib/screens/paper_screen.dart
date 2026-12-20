@@ -44,7 +44,6 @@ class _PaperScreenState extends State<PaperScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final t = await lostPhotoToText();
       if (t == null || t.trim().isEmpty || !mounted) return;
-      final s = AppScope.read(context);
       setState(() => _pages.add(t));
     });
   }
