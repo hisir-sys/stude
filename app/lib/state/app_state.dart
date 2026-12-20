@@ -7,6 +7,8 @@ import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:stude_core/stude_core.dart';
 
+import '../data/apk_installer.dart';
+import '../data/leaderboard_repo.dart';
 import '../data/subject_filter.dart';
 
 import '../data/content_repo.dart';
@@ -160,6 +162,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     _lastFinishedAt = clock.now();
     _lastWasRecord = before > 0 && after > before;
     _save();
+    unawaited(syncLeaderboard());
     return true;
   }
 
@@ -449,6 +452,56 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
+  double? updateProgress; // null = not downloading, -1 = unknown size
+  String? installError;
+  bool needsInstallPermission = false;
+
+  /// Downloads the new APK in the app and starts Android's installer.
+  Future<void> installUpdate() async {
+    final url = latest?.apkUrl;
+    if (url == null || updateProgress != null) return;
+    installError = null;
+    needsInstallPermission = false;
+    if (!await ApkInstaller.canInstall()) {
+      needsInstallPermission = true;
+      notifyListeners();
+      await ApkInstaller.openInstallSettings();
+      return;
+    }
+    updateProgress = 0;
+    notifyListeners();
+    try {
+      final f = await ApkInstaller.download(url, (p) {
+        updateProgress = p;
+        notifyListeners();
+      });
+      await ApkInstaller.install(f);
+    } catch (e) {
+      installError = e.toString();
+    }
+    updateProgress = null;
+    notifyListeners();
+  }
+
+  // ---- optional leaderboard ------------------------------------------------
+
+  late final LeaderboardRepo leaderboard = LeaderboardRepo(_prefs);
+
+  /// Sends the last week of study minutes (nothing else) if signed in.
+  Future<void> syncLeaderboard() async {
+    if (!leaderboard.signedIn || leaderboard.nickname == null) return;
+    final now = clock.now();
+    final days = <String, int>{};
+    for (var i = 0; i < 7; i++) {
+      final d = addDays(dateOnly(now), -i);
+      final m = log.minutesOn(d);
+      days['${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}'] = m;
+    }
+    try {
+      await leaderboard.pushMinutes(days);
+    } catch (_) {}
+  }
+
   // ---- Hindi chapter names, my syllabus, paper analysis --------------------
 
   /// Hindi chapter names keyed by chapter id, bundled with the app.
@@ -611,7 +664,9 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final f = _filter;
     return [
       for (final d in content.docs)
-        if (d.classLevel == classLevel && f.shows(d.title, subjectId: d.subjectId)) d,
+        if (d.classLevel == classLevel && f.shows(d.title,
+            subjectId: d.subjectId,
+            strict: d.kind == 'sample_paper' || d.kind == 'marking_scheme' || d.kind == 'syllabus')) d,
     ];
   }
 

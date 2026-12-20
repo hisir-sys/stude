@@ -10,6 +10,7 @@ import '../widgets/dumpy.dart';
 import 'dumpy_gallery_screen.dart';
 import 'library_screen.dart';
 import 'my_syllabus_screen.dart';
+import 'leaderboard_screen.dart';
 import 'notices_screen.dart';
 import 'paper_screen.dart';
 import 'plan_screen.dart';
@@ -116,6 +117,9 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(width: 8),
               _Shortcut(Icons.fact_check_rounded, s.t('paper_check'), C.lilac,
                   () => _go(context, const PaperScreen())),
+              const SizedBox(width: 8),
+              _Shortcut(Icons.emoji_events_rounded, s.t('lb_title'), C.yellow,
+                  () => _go(context, const LeaderboardScreen())),
             ],
           ),
           const SizedBox(height: 22),

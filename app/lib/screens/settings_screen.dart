@@ -220,10 +220,32 @@ class SettingsScreen extends StatelessWidget {
                         child: Text(s.latest!.notes, style: ts(12, c: C.mute)),
                       ),
                     const SizedBox(height: 10),
-                    PillButton(
-                      label: s.t('upd_download'),
-                      onTap: () => openUrl(s.latest!.apkUrl ?? s.latest!.pageUrl),
-                    ),
+                    if (s.updateProgress != null) ...[
+                      LinearProgressIndicator(
+                        value: s.updateProgress! >= 0 ? s.updateProgress : null,
+                        color: C.yellow,
+                        backgroundColor: C.card,
+                      ),
+                      const SizedBox(height: 6),
+                      Text(s.t('upd_downloading'), style: ts(12, c: C.mute)),
+                    ] else
+                      PillButton(
+                        label: s.t('upd_install'),
+                        onTap: s.latest!.apkUrl == null
+                            ? () => openUrl(s.latest!.pageUrl)
+                            : s.installUpdate,
+                      ),
+                    if (s.needsInstallPermission)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text(s.t('upd_allow'), style: ts(12, c: C.pinkText)),
+                      ),
+                    if (s.installError != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text('${s.t('upd_failed')} ${s.installError}',
+                            style: ts(12, c: C.pinkText)),
+                      ),
                     const SizedBox(height: 8),
                   ] else if (s.updateError != null)
                     Padding(

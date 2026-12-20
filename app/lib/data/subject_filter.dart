@@ -6,7 +6,7 @@ import 'package:stude_core/stude_core.dart';
 class SubjectFilter {
   SubjectFilter(List<({String id, String name})> all, this.selected)
       : _subjects = [
-          for (final s in all) (id: s.id, tokens: tokenize(s.name).toSet()),
+          for (final s in all) (id: s.id, tokens: tokenize(s.name.split('(').first).toSet()),
         ];
 
   final Set<String>? selected;
@@ -31,13 +31,16 @@ class SubjectFilter {
     };
   }
 
-  bool shows(String title, {String? subjectId}) {
+  /// [strict]: the title is always about one subject (a sample paper, marking
+  /// scheme or syllabus), so one that matches none of the chosen subjects is
+  /// hidden, including papers of subjects the app does not track at all.
+  bool shows(String title, {String? subjectId, bool strict = false}) {
     if (!active) return true;
     if (subjectId != null && _subjects.any((s) => s.id == subjectId)) {
       return selected!.contains(subjectId);
     }
     final n = named(title);
-    if (n.isEmpty) return true;
+    if (n.isEmpty) return !strict;
     return n.any(selected!.contains);
   }
 }
