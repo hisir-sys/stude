@@ -1,0 +1,149 @@
+Resolving dependencies...
+Downloading packages...
++ _fe_analyzer_shared 112.0.0
++ analyzer 14.8.0
++ args 2.7.0
++ async 2.13.1
++ boolean_selector 2.1.2
++ cli_config 0.2.0
++ cli_util 0.6.2
++ collection 1.19.1
++ convert 3.1.2
++ coverage 1.16.2
++ crypto 3.0.8
++ ffi 2.2.0
++ file 7.0.1
++ frontend_server_client 4.2.0
++ glob 2.2.0
++ http_multi_server 3.2.3
++ http_parser 4.1.3
++ io 1.1.0
++ lints 5.1.1 (6.1.0 available)
++ logging 1.3.0
++ matcher 0.12.20
++ meta 1.19.0
++ mime 2.1.0
++ package_config 3.0.0
++ path 1.9.1
++ pool 1.5.3
++ pub_semver 2.2.1
++ shelf 1.4.3
++ shelf_packages_handler 3.0.3
++ shelf_static 1.2.1
++ shelf_web_socket 3.0.0
++ source_map_stack_trace 2.1.2
++ source_maps 0.10.14
++ source_span 1.10.2
++ stack_trace 1.12.2
++ stream_channel 2.1.4
++ string_scanner 1.4.1
++ term_glyph 1.2.2
++ test 1.34.0
++ test_api 0.7.16
++ test_core 0.6.22
++ typed_data 1.4.0
++ vm_service 15.4.0
++ watcher 1.2.1
++ web 1.1.2
++ web_socket 1.0.1
++ web_socket_channel 3.0.3
++ webkit_inspection_protocol 1.2.1
++ yaml 3.1.4
+Changed 49 dependencies!
+1 package has newer versions incompatible with dependency constraints.
+Try `dart pub outdated` for more information.
+Analyzing stude_core...
+
+   info - lib/stude_core.dart:1:9 - Library names are not necessary. Remove the library name. - unnecessary_library_name
+
+1 issue found.
+
+::group::✅ Passing tests
+✅ test/paper_trends_test.dart: average, slope and projection
+✅ test/paper_trends_test.dart: years without a question count as zero marks
+✅ test/paper_trends_test.dart: chapters that never appeared still get an entry
+✅ test/paper_trends_test.dart: no records, no trends
+✅ test/planner_test.dart: every day uses exactly the daily budget
+✅ test/planner_test.dart: nothing is planned on or after a subject's exam day
+✅ test/planner_test.dart: the last days before an exam are revision
+✅ test/planner_test.dart: a weak chapter gets more time than a good one of equal size
+✅ test/planner_test.dart: finished topics get no study time
+✅ test/planner_test.dart: too little time is flagged
+✅ test/planner_test.dart: exams in the past and subjects without a date are ignored
+✅ test/planner_test.dart: no minutes means no plan
+✅ test/planner_test.dart: topics of a subject appear in roadmap order
+✅ test/study_log_test.dart: sessions on the same day add up
+✅ test/study_log_test.dart: heat levels
+✅ test/study_log_test.dart: the streak stays alive until today is over
+✅ test/study_log_test.dart: a missed day breaks the streak
+✅ test/study_log_test.dart: days under the minimum do not count toward the streak
+✅ test/study_log_test.dart: longest streak looks at the whole history
+✅ test/study_log_test.dart: heatmap is weeks by seven days and ends on this week
+✅ test/study_log_test.dart: weekly minutes run Monday to Sunday
+✅ test/study_log_test.dart: days since last study
+✅ test/dumpy_test.dart: focusing calmly
+✅ test/dumpy_test.dart: deep into a block
+✅ test/dumpy_test.dart: one distraction worries him, two make him grumpy
+✅ test/dumpy_test.dart: breaks make him happy, pauses make him tired
+✅ test/dumpy_test.dart: first time in the app
+✅ test/dumpy_test.dart: he misses you after a few days away
+✅ test/dumpy_test.dart: stressed when the exam is close and the student is behind
+✅ test/dumpy_test.dart: not stressed when on track
+✅ test/dumpy_test.dart: sleepy late at night
+✅ test/dumpy_test.dart: a new record beats everything else when idle
+✅ test/dumpy_test.dart: goal reached
+✅ test/dumpy_test.dart: some study today
+✅ test/dumpy_test.dart: expected progress runs evenly from start to exam
+✅ test/focus_engine_test.dart: a full focus block becomes a session and starts the break
+✅ test/focus_engine_test.dart: the break ends by itself and returns to idle
+✅ test/focus_engine_test.dart: a long break follows the fourth focus block
+✅ test/focus_engine_test.dart: paused time is not credited
+✅ test/focus_engine_test.dart: leaving the app beyond the grace period freezes the clock
+✅ test/focus_engine_test.dart: a quick glance away is not a distraction
+✅ test/focus_engine_test.dart: stopping early logs the credited part as not completed
+✅ test/focus_engine_test.dart: stopping almost immediately logs nothing
+✅ test/focus_engine_test.dart: state survives the process being killed
+✅ test/focus_engine_test.dart: finished sessions are not lost across a restore
+✅ test/free_modes_test.dart: stopwatch counts up, never ends by itself, and logs on stop
+✅ test/free_modes_test.dart: a 30 minute countdown ends by itself with no break
+✅ test/free_modes_test.dart: stopping a countdown early logs what was studied
+✅ test/free_modes_test.dart: free modes survive save and restore
+✅ test/notice_classifier_test.dart: single class, roman or digits
+✅ test/notice_classifier_test.dart: lists and ranges
+✅ test/notice_classifier_test.dart: board names
+✅ test/notice_classifier_test.dart: general notices have no class
+✅ test/notice_classifier_test.dart: classes outside 8 to 12 are dropped
+✅ test/test_result_test.dart: percent and json round trip
+✅ test/test_result_test.dart: an empty paper scores zero, not NaN
+✅ test/roadmap_test.dart: students can add their own topic
+✅ test/roadmap_test.dart: blank titles are ignored
+✅ test/roadmap_test.dart: rename and remove topics
+✅ test/roadmap_test.dart: reordering follows ReorderableListView rules
+✅ test/roadmap_test.dart: progress is weighted by marks
+✅ test/roadmap_test.dart: studying a topic starts it
+✅ test/roadmap_test.dart: a finished topic stays finished when more time is logged
+✅ test/roadmap_test.dart: custom chapters and subjects
+✅ test/roadmap_test.dart: rating a chapter
+✅ test/roadmap_test.dart: json round trip
+✅ test/roadmap_test.dart: effort vs marks quadrants
+✅ test/paper_check_test.dart: numbers, marks and chapters are separated
+✅ test/paper_check_test.dart: a real board-style paper: header, instructions, SECTION - A
+✅ test/paper_check_test.dart: instruction block with no section line before the questions
+✅ test/paper_check_test.dart: numbers out of order and 1 read as l still split
+✅ test/paper_check_test.dart: question types are recognised
+✅ test/paper_check_test.dart: sub-topics are found
+✅ test/paper_check_test.dart: a decimal at the start of a line is not a new question
+✅ test/paper_check_test.dart: weak sub-topics and question types are ranked
+✅ test/paper_check_test.dart: instructions at the top are not questions and numbering restarts
+✅ test/paper_check_test.dart: several questions on one OCR line are separated
+✅ test/paper_check_test.dart: a number on its own line starts a question
+✅ test/paper_check_test.dart: without any numbers the questions are split by their wording
+✅ test/syllabus_matcher_test.dart: matches a question to its chapter
+✅ test/syllabus_matcher_test.dart: scan finds chapters from a syllabus list
+✅ test/syllabus_matcher_test.dart: unknown text matches nothing
+✅ test/syllabus_matcher_test.dart: subject filter limits results
+✅ test/syllabus_matcher_test.dart: paper analyzer splits questions and ranks weak chapters
+✅ test/syllabus_matcher_test.dart: exam scope round trips json
+::endgroup::
+
+🎉 85 tests passed.
