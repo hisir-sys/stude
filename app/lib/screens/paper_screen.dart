@@ -100,6 +100,10 @@ class _PaperScreenState extends State<PaperScreen> {
           ]),
         ),
         actions: [
+          TextButton(
+            onPressed: () => Clipboard.setData(ClipboardData(text: c.text)),
+            child: Text(s.t('copy')),
+          ),
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(s.t('cancel'))),
           TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(s.t('save'))),
         ],

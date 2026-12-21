@@ -74,6 +74,17 @@ Why does Ohm law hold for a metallic conductor?
     expect(qs.any((q) => q.text.contains('Max. Marks')), isFalse);
   });
 
+  test('numbers out of order and 1 read as l still split', () {
+    const t = '''
+l. State Ohm law and write its formula.
+5 Why is neutralisation exothermic in nature?
+9 Calculate the discriminant of 2x2 + 3x + 1 = 0.
+12 Define resistance and give its unit.
+''';
+    final qs = a.split(t);
+    expect(qs.length, 4);
+  });
+
   test('question types are recognised', () {
     final qs = a.split(paper);
     expect(qs[0].type, QType.mcq);

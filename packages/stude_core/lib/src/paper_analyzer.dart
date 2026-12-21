@@ -138,7 +138,17 @@ class PaperAnalyzer {
       r'^\s*(?:\(?[ivx]{1,4}\)\s*)?(state|define|explain|write|find|calculate|why|what|how|prove|draw|name|differentiate|distinguish|give|list|describe|solve|show|identify|mention|compare|justify|derive|state|name|complete|balance|find|evaluate|simplify|factori[sz]e|verify|determine|assertion|read|case|which|who|when|where|state)\b',
       caseSensitive: false);
 
-  List<PaperQuestion> split(String text, {String? subjectId}) {
+  /// OCR often reads the "1" of "1." as l, I or |, and puts stray marks in front.
+  static String _tidy(String text) => [
+        for (final l in text.replaceAll('\r', '').split('\n'))
+          l
+              .replaceFirst(RegExp(r'^\s*[\u2022\u25CF*#]+\s*'), '')
+              .replaceFirstMapped(RegExp(r'^(\s*(?:q(?:uestion)?\s*\.?\s*)?)[lI|](?=\s*[\.\)]\s)', caseSensitive: false),
+                  (m) => '${m.group(1)}1')
+      ].join('\n');
+
+  List<PaperQuestion> split(String raw, {String? subjectId}) {
+    final text = _tidy(raw);
     var best = <PaperQuestion>[];
     // First read it the careful way (skipping the "General Instructions"
     // block). If that finds hardly anything, the instruction block may have
@@ -151,6 +161,10 @@ class PaperAnalyzer {
       final loose = _splitLoose(text, subjectId, skip);
       final got = loose.length > numbered.length ? loose : numbered;
       if (got.length > best.length) best = got;
+      if (best.length >= 3) return best;
+      // last resort: every line that starts with a number, in any order
+      final any = _splitAny(text, subjectId, skip);
+      if (any.length > best.length) best = any;
       if (best.length >= 3) return best;
     }
     return best;
@@ -259,6 +273,61 @@ class PaperAnalyzer {
       buf
         ..write(' ')
         ..write(line);
+    }
+    flush();
+    return qs;
+  }
+
+  static final _anyStart = RegExp(r'^\s*(?:q(?:uestion)?\s*\.?\s*)?\(?(\d{1,3})\s*[\.\):\-]?\s+(?=[A-Za-z\(])(.*)$', caseSensitive: false);
+  static final _unitWord = RegExp(r'^(?:cm|mm|km|m|kg|g|mg|l|ml|v|a|w|j|n|k|hz|ohm|marks?|m\b|min|s\b|hours?|hrs?|years?|days?|%|per|times|x\b)', caseSensitive: false);
+
+  /// Last resort: a new question starts at every line that begins with a
+  /// number followed by a word, whatever the order of the numbers.
+  List<PaperQuestion> _splitAny(String text, String? subjectId, bool skipInstr) {
+    final qs = <PaperQuestion>[];
+    String? qn;
+    final buf = StringBuffer();
+    int? sectionMarks;
+    var inInstr = false;
+
+    void flush() {
+      if (qn == null) return;
+      final raw = buf.toString();
+      buf.clear();
+      final number = qn!;
+      qn = null;
+      if (inInstr) return;
+      final q = _make(number, raw, sectionMarks, subjectId);
+      if (q != null) qs.add(q);
+    }
+
+    for (final line in text.split('\n')) {
+      if (_section.hasMatch(line)) {
+        flush();
+        inInstr = false;
+        final m = _eachMarks.firstMatch(line);
+        sectionMarks = m == null ? null : int.parse(m.group(1) ?? m.group(2)!);
+        continue;
+      }
+      if (_instrHead.hasMatch(line)) {
+        flush();
+        inInstr = skipInstr;
+        continue;
+      }
+      final e = _qEach.firstMatch(line);
+      if (e != null) sectionMarks = int.parse(e.group(1) ?? e.group(2)!);
+      final m = _anyStart.firstMatch(line);
+      if (m != null && !_unitWord.hasMatch(m.group(2)!.trim()) && int.parse(m.group(1)!) <= 99) {
+        flush();
+        qn = m.group(1)!;
+        buf.write(m.group(2));
+        continue;
+      }
+      if (qn != null) {
+        buf
+          ..write(' ')
+          ..write(line);
+      }
     }
     flush();
     return qs;
