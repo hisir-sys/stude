@@ -33,6 +33,47 @@ void main() {
     expect(qs[3].chapterId, 'c1');
   });
 
+  test('a real board-style paper: header, instructions, SECTION - A', () {
+    const real = '''
+PRE-BOARD EXAMINATION - 2
+Class X  Science
+Time allowed: 3 Hours   Max. Marks: 80
+General Instructions:
+1. This question paper contains 39 questions. All questions are compulsory.
+2. Question paper is divided into five sections - A, B, C, D and E.
+3. There is no overall choice. However, internal choice has been provided.
+SECTION - A
+Section A consists of 20 questions of 1 mark each.
+1. The pH of a neutral solution is
+(a) 0 (b) 7 (c) 14 (d) 1
+2. Assertion: Ohm law holds for all conductors. Reason: Resistance is constant.
+SECTION - B
+Section B consists of 6 questions of 2 marks each.
+3. Calculate the discriminant of the quadratic equation 2x2 + 3x + 1 = 0.
+4. Explain neutralisation with an example of an everyday use.
+''';
+    final qs = a.split(real);
+    expect(qs.map((q) => q.number), ['1', '2', '3', '4']);
+    expect(qs[0].maxMarks, 1);
+    expect(qs[2].maxMarks, 2);
+    expect(qs.any((q) => q.text.contains('Max. Marks')), isFalse);
+  });
+
+  test('instruction block with no section line before the questions', () {
+    const t = '''
+Time: 3 Hours Max. Marks: 80
+General Instructions
+Read the following instructions carefully.
+State the pH of a neutral solution?
+Calculate the discriminant of the quadratic equation 2x2 + 3x + 1 = 0.
+Explain neutralisation with an example of an everyday use.
+Why does Ohm law hold for a metallic conductor?
+''';
+    final qs = a.split(t);
+    expect(qs.length >= 3, isTrue);
+    expect(qs.any((q) => q.text.contains('Max. Marks')), isFalse);
+  });
+
   test('question types are recognised', () {
     final qs = a.split(paper);
     expect(qs[0].type, QType.mcq);

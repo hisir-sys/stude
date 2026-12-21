@@ -89,7 +89,12 @@ class PaperAnalyzer {
       RegExp(r'^\s*\(?\s*(?:q(?:uestion)?\s*\.?\s*)?(\d{1,2})\s*(?:\.(?!\d)|[\):\-])\s*(.*)$', caseSensitive: false);
   // "1 What is..." (no punctuation, common in OCR output)
   static final _bare = RegExp(r'^\s*(?:q(?:uestion)?\s*\.?\s*)?(\d{1,2})\s+(\S.*)$', caseSensitive: false);
-  static final _section = RegExp(r'^\s*(?:section|part)\s+[a-e]\b', caseSensitive: false);
+  static final _section = RegExp(r'^\s*(?:section|part)\s*[-–—:.]?\s*[a-e]\b', caseSensitive: false);
+  // lines of the paper's heading, never a question
+  static final _header = RegExp(
+      r'max(?:imum)?\.?\s*marks?\s*[:\-]?\s*\d|time\s*(?:allowed|:)|roll\s*no|candidates must write|class\s*[-:]?\s*(?:x|ix|xi|xii|viii|\d)\b.*(?:marks|time)',
+      caseSensitive: false);
+  static final _qEach = RegExp(r'questions?\s+of\s+(\d{1,2})\s*marks?\s*each|(\d{1,2})\s*marks?\s*each', caseSensitive: false);
   static final _eachMarks = RegExp(r'(\d{1,2})\s*marks?\s*each|carry(?:ing)?\s*(\d{1,2})\s*marks?', caseSensitive: false);
   static final _marks = [
     RegExp(r'\[\s*(\d{1,2})\s*\]'),
@@ -127,25 +132,35 @@ class PaperAnalyzer {
   static final _loneNumber = RegExp(r'^\s*(?:q(?:uestion)?\s*\.?\s*)?(\d{1,2})\s*[\.\)]?\s*$', caseSensitive: false);
   static final _instrHead = RegExp(r'general instructions?|read the following instructions?|instructions? to (the )?(candidates|examinees)', caseSensitive: false);
   static final _instrBody = RegExp(
-      r'this question paper (contains|has|consists)|all questions are compulsory|internal choice|is divided into|questions? (are|is) compulsory|use of calculators?|draw neat diagrams|rough work|answer sheet',
+      r'this question paper (contains|has|consists)|all questions are compulsory|internal choice|is divided into|questions? (are|is) compulsory|use of calculators?|draw neat diagrams|rough work|answer sheet|section [a-e] (has|contains|consists|comprises)|choice has been provided|there (is|are) no overall choice|read the instructions',
       caseSensitive: false);
   static final _loose = RegExp(
       r'^\s*(?:\(?[ivx]{1,4}\)\s*)?(state|define|explain|write|find|calculate|why|what|how|prove|draw|name|differentiate|distinguish|give|list|describe|solve|show|identify|mention|compare|justify|derive|state|name|complete|balance|find|evaluate|simplify|factori[sz]e|verify|determine|assertion|read|case|which|who|when|where|state)\b',
       caseSensitive: false);
 
   List<PaperQuestion> split(String text, {String? subjectId}) {
-    final numbered = _splitNumbered(text, subjectId);
-    if (numbered.length >= 3) return numbered;
-    // The numbers were not readable (or there are hardly any): split on the
-    // wording of the questions instead.
-    final loose = _splitLoose(text, subjectId);
-    return loose.length > numbered.length ? loose : numbered;
+    var best = <PaperQuestion>[];
+    // First read it the careful way (skipping the "General Instructions"
+    // block). If that finds hardly anything, the instruction block may have
+    // been mistaken for the whole paper, so read it again without skipping.
+    for (final skip in [true, false]) {
+      final numbered = _splitNumbered(text, subjectId, skip);
+      if (numbered.length >= 3) return numbered;
+      // The numbers were not readable (or there are hardly any): split on the
+      // wording of the questions instead.
+      final loose = _splitLoose(text, subjectId, skip);
+      final got = loose.length > numbered.length ? loose : numbered;
+      if (got.length > best.length) best = got;
+      if (best.length >= 3) return best;
+    }
+    return best;
   }
 
   PaperQuestion? _make(String number, String raw, int? sectionMarks, String? subjectId) {
     final body = raw.replaceAll(RegExp(r'\s+'), ' ').trim();
     if (body.length < 6) return null;
     if (_instrBody.hasMatch(body)) return null;
+    if (body.length < 260 && _header.hasMatch(body)) return null;
     final marks = (_explicitMarks(body) ?? sectionMarks ?? 1).clamp(1, 40);
     final hit = matcher.match(body, limit: 1, subjectId: subjectId);
     final cid = hit.isEmpty ? null : hit.first.chapterId;
@@ -159,7 +174,7 @@ class PaperAnalyzer {
     );
   }
 
-  List<PaperQuestion> _splitNumbered(String text, String? subjectId) {
+  List<PaperQuestion> _splitNumbered(String text, String? subjectId, bool skipInstr) {
     final qs = <PaperQuestion>[];
     String? qn;
     var last = 0;
@@ -212,9 +227,11 @@ class PaperAnalyzer {
       }
       if (_instrHead.hasMatch(line)) {
         flush();
-        inInstr = true;
+        inInstr = skipInstr;
         continue;
       }
+      final e = _qEach.firstMatch(line);
+      if (e != null && !_punct.hasMatch(line)) sectionMarks = int.parse(e.group(1) ?? e.group(2)!);
       final p = _punct.firstMatch(line);
       if (p != null) {
         final n = int.parse(p.group(1)!);
@@ -250,7 +267,7 @@ class PaperAnalyzer {
   /// Fallback when question numbers cannot be found: a new question starts
   /// after a line that ends a question (a "?" or its marks) and begins with a
   /// question word such as "State", "Why" or "Calculate".
-  List<PaperQuestion> _splitLoose(String text, String? subjectId) {
+  List<PaperQuestion> _splitLoose(String text, String? subjectId, bool skipInstr) {
     final qs = <PaperQuestion>[];
     final buf = StringBuffer();
     int? sectionMarks;
@@ -290,9 +307,11 @@ class PaperAnalyzer {
       }
       if (_instrHead.hasMatch(line)) {
         flush();
-        inInstr = true;
+        inInstr = skipInstr;
         continue;
       }
+      final e = _qEach.firstMatch(line);
+      if (e != null) sectionMarks = int.parse(e.group(1) ?? e.group(2)!);
       final stripped = line.replaceFirst(RegExp(r'^\s*(?:q(?:uestion)?\s*\.?\s*)?\d{1,2}\s*[\.\):\-]?\s+', caseSensitive: false), '');
       final startsQuestion = _loose.hasMatch(stripped) || stripped != line;
       if (buf.isNotEmpty && startsQuestion && ended(buf.toString())) {

@@ -75,8 +75,38 @@ class _PaperScreenState extends State<PaperScreen> {
       _analysed = false;
       _savedId = null;
       _open.clear();
-      _note = qs.isEmpty ? s.t('paper_none') : '${qs.length} ${s.t('paper_found')}';
+      final chars = _pages.fold<int>(0, (n, t) => n + t.length);
+      _note = qs.isEmpty
+          ? '${s.t('paper_none')}\n$chars ${s.t('paper_chars')}'
+          : '${qs.length} ${s.t('paper_found')} · $chars ${s.t('paper_chars')}';
     });
+  }
+
+  /// Shows the text read from one page so it can be corrected.
+  Future<void> _editPage(AppState s, int i) async {
+    final c = TextEditingController(text: _pages[i]);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('${s.t('paper_page')} ${i + 1}'),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(s.t('paper_page_text'), style: ts(12, c: C.mute)),
+            const SizedBox(height: 8),
+            Flexible(
+              child: TextField(controller: c, maxLines: null, minLines: 8, style: ts(13)),
+            ),
+          ]),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(s.t('cancel'))),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(s.t('save'))),
+        ],
+      ),
+    );
+    if (ok == true && mounted) setState(() => _pages[i] = c.text);
+    c.dispose();
   }
 
   String _chapterName(AppState s, String? id) {
@@ -173,6 +203,7 @@ class _PaperScreenState extends State<PaperScreen> {
                 for (var i = 0; i < _pages.length; i++)
                   InputChip(
                     label: Text('${s.t('paper_page')} ${i + 1}'),
+                    onPressed: () => _editPage(s, i),
                     onDeleted: () => setState(() {
                       _pages.removeAt(i);
                       _qs = [];
