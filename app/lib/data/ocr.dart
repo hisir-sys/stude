@@ -25,7 +25,7 @@ Future<List<String>> scanPages(ImageSource source, {int limit = 12}) async {
   // available (for example a phone without Google Play services).
   final scanner = DocumentScanner(
     options: DocumentScannerOptions(
-      documentFormat: DocumentFormat.jpeg,
+      documentFormats: {DocumentFormat.jpeg},
       mode: ScannerMode.full,
       pageLimit: limit,
       isGalleryImport: true,
