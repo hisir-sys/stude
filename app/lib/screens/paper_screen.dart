@@ -52,11 +52,12 @@ class _PaperScreenState extends State<PaperScreen> {
     final s = AppScope.of(context);
     setState(() => _busy = true);
     try {
-      final t = await photoToText(src);
-      if (t != null && t.trim().isNotEmpty) {
-        _pages.add(t);
+      final got = await scanPages(src);
+      final ok = got.where((t) => t.trim().isNotEmpty).toList();
+      if (ok.isNotEmpty) {
+        _pages.addAll(ok);
         _note = null;
-      } else if (t != null) {
+      } else if (got.isNotEmpty) {
         _note = s.t('ocr_empty');
       }
     } catch (e) {

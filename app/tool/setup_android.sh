@@ -213,6 +213,8 @@ cat > android/app/proguard-rules.pro <<'PR'
 -keep class com.google.mlkit.** { *; }
 -keep class com.google_mlkit_commons.** { *; }
 -keep class com.google_mlkit_text_recognition.** { *; }
+-keep class com.google_mlkit_document_scanner.** { *; }
+-dontwarn com.google.mlkit.vision.documentscanner.**
 -keep class com.google.android.gms.internal.mlkit_vision_text_common.** { *; }
 -keep class com.google.android.gms.internal.mlkit_vision_text_latin.** { *; }
 -keep class com.google.android.gms.internal.mlkit_vision_common.** { *; }

@@ -49,11 +49,12 @@ class _MySyllabusScreenState extends State<MySyllabusScreen> {
     final s = AppScope.of(context);
     setState(() => _busy = true);
     try {
-      final t = await photoToText(src);
-      if (t != null && t.trim().isNotEmpty) {
+      final got = await scanPages(src);
+      final t = got.where((x) => x.trim().isNotEmpty).join('\n');
+      if (t.isNotEmpty) {
         _text.text = '${_text.text}\n$t'.trim();
         _find(s);
-      } else if (t != null) {
+      } else if (got.isNotEmpty) {
         _note = s.t('ocr_empty');
       }
     } catch (e) {
