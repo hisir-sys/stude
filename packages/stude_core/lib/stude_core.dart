@@ -14,3 +14,4 @@ export 'src/roadmap.dart';
 export 'src/study_log.dart';
 export 'src/syllabus_matcher.dart';
 export 'src/test_result.dart';
+export 'src/goals.dart';

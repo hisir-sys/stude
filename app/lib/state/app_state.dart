@@ -34,6 +34,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     final s = AppState._(prefs, const SystemClock());
     s._load();
     await s._loadHindi();
+    s._pushGuard();
     await s._loadVersion();
     s.checkUpdate();
     s.content.loadCache();
@@ -259,6 +260,73 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       whenMs: when.millisecondsSinceEpoch,
       down: down,
     );
+  }
+
+  // ---- weekly goal --------------------------------------------------------
+
+  int get weeklyGoalMinutes => _prefs.getInt('goalWeek') ?? 600;
+  void setWeeklyGoal(int m) {
+    _prefs.setInt('goalWeek', m);
+    notifyListeners();
+  }
+
+  /// Today and this week against the daily and weekly goals.
+  GoalProgress get goalProgress => GoalProgress(
+        today: todayMinutes,
+        week: log.weeklyMinutes(clock.now()).fold<int>(0, (a, b) => a + b),
+        dayGoal: dailyGoalMinutes,
+        weekGoal: weeklyGoalMinutes,
+      );
+
+  // ---- focus guard: block or pause chosen apps ----------------------------
+  // Everything stays on the phone; the Android side does the watching.
+
+  Set<String> get guardApps => (_prefs.getStringList('guardApps') ?? const <String>[]).toSet();
+  bool get guardSession => _prefs.getBool('guardSession') ?? true;
+  bool get guardPause => _prefs.getBool('guardPause') ?? false;
+  int get guardPauseSecs => _prefs.getInt('guardPauseSecs') ?? 10;
+  bool get examLock => _prefs.getBool('examLock') ?? false;
+  int get examLockDays => _prefs.getInt('examLockDays') ?? 30;
+  int get lockFrom => _prefs.getInt('lockFrom') ?? 16;
+  int get lockTo => _prefs.getInt('lockTo') ?? 21;
+
+  void setGuardApps(Set<String> v) {
+    _prefs.setStringList('guardApps', v.toList());
+    _pushGuard();
+    notifyListeners();
+  }
+
+  void setGuard({bool? session, bool? pause, int? pauseSecs, bool? exam, int? days, int? from, int? to}) {
+    if (session != null) _prefs.setBool('guardSession', session);
+    if (pause != null) _prefs.setBool('guardPause', pause);
+    if (pauseSecs != null) _prefs.setInt('guardPauseSecs', pauseSecs);
+    if (exam != null) _prefs.setBool('examLock', exam);
+    if (days != null) _prefs.setInt('examLockDays', days);
+    if (from != null) _prefs.setInt('lockFrom', from);
+    if (to != null) _prefs.setInt('lockTo', to);
+    _pushGuard();
+    notifyListeners();
+  }
+
+  void _pushGuard() {
+    FocusBridge.guardConfig({
+      'apps': guardApps.toList(),
+      'pause': guardPause,
+      'pauseSecs': guardPauseSecs,
+      'session': guardSession,
+      'exam': examLock && examDate != null,
+      'examAt': examDate?.millisecondsSinceEpoch ?? 0,
+      'examDays': examLockDays,
+      'from': lockFrom,
+      'to': lockTo,
+      'tx': {
+        for (final k in const [
+          'notif_title', 'notif_text', 'block_title', 'block_sub', 'exam_title',
+          'exam_sub', 'pause_title', 'pause_sub', 'back', 'cont', 'wait',
+        ])
+          k: t('g_$k'),
+      },
+    });
   }
 
   /// Optional: lock the phone to Stude with Android screen pinning.
@@ -759,6 +827,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
     lang = l;
     _prefs.setString('lang', l);
     notifyListeners();
+    _pushGuard();
     syncRoadmap();
   }
 
@@ -776,6 +845,7 @@ class AppState extends ChangeNotifier with WidgetsBindingObserver {
       _prefs.setInt('exam', examDate!.millisecondsSinceEpoch);
     }
     notifyListeners();
+    _pushGuard();
   }
 
   /// Subjects offered for a class (and stream, from class 11), from the

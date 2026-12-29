@@ -41,4 +41,33 @@ class FocusBridge {
       _call('service', {'mode': 'away', 'title': title, 'text': text});
 
   static Future<void> stop() => _call('service', {'mode': 'stop'});
+
+  // ---- Focus guard: block or pause chosen apps -----------------------------
+
+  /// Whether the two Android permissions the guard needs are granted.
+  static Future<({bool usage, bool overlay})> guardPerms() async {
+    try {
+      final m = await _ch.invokeMapMethod<String, dynamic>('guardPerms');
+      return (usage: m?['usage'] == true, overlay: m?['overlay'] == true);
+    } catch (_) {
+      return (usage: false, overlay: false);
+    }
+  }
+
+  static Future<void> openUsageSettings() => _call('guardUsage');
+  static Future<void> openOverlaySettings() => _call('guardOverlay');
+
+  /// Apps with a launcher icon, as package + name, sorted by name.
+  static Future<List<({String pkg, String name})>> installedApps() async {
+    try {
+      final l = await _ch.invokeListMethod<Map<dynamic, dynamic>>('guardApps');
+      return [
+        for (final m in l ?? const <Map<dynamic, dynamic>>[]) (pkg: '${m['pkg']}', name: '${m['name']}'),
+      ];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  static Future<void> guardConfig(Map<String, Object?> cfg) => _call('guardConfig', cfg);
 }

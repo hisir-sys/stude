@@ -5,6 +5,7 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import '../data/update_repo.dart';
 import '../widgets/subject_picker.dart';
+import 'guard_screen.dart';
 import 'leaderboard_screen.dart';
 import 'notices_screen.dart' show openUrl;
 
@@ -68,6 +69,17 @@ class SettingsScreen extends StatelessWidget {
               max: 360,
               step: 15,
               onEnd: s.setGoal,
+            ),
+          ),
+          const SizedBox(height: 14),
+          StudeCard(
+            child: _Slider(
+              label: s.t('weekly_goal'),
+              value: s.weeklyGoalMinutes,
+              min: 60,
+              max: 2400,
+              step: 30,
+              onEnd: s.setWeeklyGoal,
             ),
           ),
           const SizedBox(height: 14),
@@ -154,6 +166,23 @@ class SettingsScreen extends StatelessWidget {
                     s.leaderboard.signedIn
                         ? (s.leaderboard.nickname ?? s.t('lb_pick_short'))
                         : s.t('lb_not_joined'),
+                    style: ts(15, c: C.mute),
+                  ),
+                  const Icon(Icons.chevron_right_rounded, color: C.mute),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          StudeCard(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const GuardScreen())),
+              child: Row(
+                children: [
+                  Expanded(child: Text(s.t('gs_title'), style: ts(15, w: FontWeight.w600))),
+                  Text(
+                    s.guardApps.isEmpty ? s.t('gs_off') : '${s.guardApps.length} ${s.t('gs_apps_n')}',
                     style: ts(15, c: C.mute),
                   ),
                   const Icon(Icons.chevron_right_rounded, color: C.mute),

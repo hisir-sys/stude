@@ -97,6 +97,10 @@ class MainActivity : FlutterActivity() {
                             i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
                             startActivity(i)
                         }
+                        "guardPerms", "guardUsage", "guardOverlay", "guardApps", "guardConfig" -> {
+                            result.success(Guard.handle(this, call.method, call.arguments))
+                            return@setMethodCallHandler
+                        }
                         else -> { result.notImplemented(); return@setMethodCallHandler }
                     }
                     result.success(null)
@@ -122,6 +126,10 @@ import androidx.core.app.NotificationCompat
 
 /** Keeps the study timer alive with the screen off. It only shows a notification. */
 class FocusService : Service() {
+    companion object {
+        @Volatile var running = false
+    }
+
     private val handler = Handler(Looper.getMainLooper())
     private val quit = Runnable {
         stopForeground(true)
@@ -131,6 +139,7 @@ class FocusService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        running = true
         handler.removeCallbacks(quit)
         val mode = intent?.getStringExtra("mode") ?: "run"
         val channel = "stude_focus"
@@ -171,15 +180,18 @@ class FocusService : Service() {
         } else {
             startForeground(1, n)
         }
+        try { if (!GuardService.running) Guard.sync(this) } catch (e: Exception) {}
         return START_NOT_STICKY
     }
 
     override fun onDestroy() {
+        running = false
         handler.removeCallbacks(quit)
         super.onDestroy()
     }
 }
 KT
+sed "s/__PKG__/$PKG_ORG.stude/" "$(dirname "$0")/android/Guard.kt" > "$DIR/Guard.kt"
 mkdir -p android/app/src/main/res/xml
 cat > android/app/src/main/res/xml/file_paths.xml <<'XML'
 <?xml version="1.0" encoding="utf-8"?>
@@ -193,7 +205,7 @@ fi
 if ! grep -q "androidx.core.content.FileProvider" "$MANIFEST"; then
   sed -i 's|</application>|<provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.fileprovider" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths"/></provider>\n    </application>|' "$MANIFEST"
 fi
-for perm in FOREGROUND_SERVICE FOREGROUND_SERVICE_SPECIAL_USE POST_NOTIFICATIONS; do
+for perm in FOREGROUND_SERVICE FOREGROUND_SERVICE_SPECIAL_USE POST_NOTIFICATIONS PACKAGE_USAGE_STATS SYSTEM_ALERT_WINDOW; do
   if ! grep -q "android.permission.$perm\"" "$MANIFEST"; then
     sed -i "s|<application|<uses-permission android:name=\"android.permission.$perm\"/>\n    <application|" "$MANIFEST"
   fi
@@ -201,7 +213,20 @@ done
 if ! grep -q "FocusService" "$MANIFEST"; then
   sed -i 's|</application>|<service android:name=".FocusService" android:exported="false" android:foregroundServiceType="specialUse"><property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="study_timer"/></service>\n    </application>|' "$MANIFEST"
 fi
+if ! grep -q "GuardService" "$MANIFEST"; then
+  sed -i 's|</application>|<service android:name=".GuardService" android:exported="false" android:foregroundServiceType="specialUse"><property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="app_blocker"/></service>\n    </application>|' "$MANIFEST"
+fi
+# let the guard list the apps that have a launcher icon (without the broad QUERY_ALL_PACKAGES permission)
+if ! grep -q 'category.LAUNCHER"/></intent>' "$MANIFEST"; then
+  Q='<intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent>'
+  if grep -q "<queries>" "$MANIFEST"; then
+    sed -i "s|<queries>|<queries>$Q|" "$MANIFEST"
+  else
+    sed -i "s|<application|<queries>$Q</queries>\n    <application|" "$MANIFEST"
+  fi
+fi
 grep -q "FocusService" "$MANIFEST" || { echo "service patch failed"; exit 1; }
+grep -q "GuardService" "$MANIFEST" || { echo "guard service patch failed"; exit 1; }
 grep -q "androidx.core.content.FileProvider" "$MANIFEST" || { echo "provider patch failed"; exit 1; }
 # ML Kit text recognition references optional language modules we do not ship;
 # tell R8 to ignore them so release builds succeed.

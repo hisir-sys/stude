@@ -4,6 +4,7 @@ import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import '../widgets/dumpy.dart';
+import '../widgets/goal_card.dart';
 import '../widgets/test_chart.dart';
 
 /// Dark stats tab, modelled on the folders reference: four coloured folder
@@ -41,6 +42,8 @@ class DashboardScreen extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 20),
+            const GoalCard(),
+            const SizedBox(height: 14),
             GridView.count(
               crossAxisCount: 2,
               shrinkWrap: true,
