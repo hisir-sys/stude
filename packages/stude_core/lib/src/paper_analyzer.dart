@@ -227,7 +227,10 @@ class PaperAnalyzer {
     final buf = StringBuffer();
 
     void flush() {
-      if (qn == null) return;
+      if (qn == null) {
+        buf.clear(); // heading and instruction text before the first question
+        return;
+      }
       final raw = buf.toString();
       buf.clear();
       final number = qn!;
@@ -321,7 +324,10 @@ class PaperAnalyzer {
     var inInstr = false;
 
     void flush() {
-      if (qn == null) return;
+      if (qn == null) {
+        buf.clear(); // heading and instruction text before the first question
+        return;
+      }
       final raw = buf.toString();
       buf.clear();
       final number = qn!;
