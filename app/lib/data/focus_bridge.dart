@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/services.dart';
 
 /// Talks to the Android side of the focus session: the foreground service that
@@ -57,12 +59,13 @@ class FocusBridge {
   static Future<void> openUsageSettings() => _call('guardUsage');
   static Future<void> openOverlaySettings() => _call('guardOverlay');
 
-  /// Apps with a launcher icon, as package + name, sorted by name.
-  static Future<List<({String pkg, String name})>> installedApps() async {
+  /// Apps with a launcher icon (package, name, small PNG icon), sorted by name.
+  static Future<List<({String pkg, String name, Uint8List? icon})>> installedApps() async {
     try {
       final l = await _ch.invokeListMethod<Map<dynamic, dynamic>>('guardApps');
       return [
-        for (final m in l ?? const <Map<dynamic, dynamic>>[]) (pkg: '${m['pkg']}', name: '${m['name']}'),
+        for (final m in l ?? const <Map<dynamic, dynamic>>[])
+          (pkg: '${m['pkg']}', name: '${m['name']}', icon: m['icon'] is Uint8List ? m['icon'] as Uint8List : null),
       ];
     } catch (_) {
       return [];

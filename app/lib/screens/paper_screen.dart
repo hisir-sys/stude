@@ -195,13 +195,15 @@ class _PaperScreenState extends State<PaperScreen> {
               const SizedBox(width: 8),
               Expanded(
                 child: PillButton(
-                  label: s.t('syl_gallery'),
+                  label: s.t('paper_gallery'),
                   onTap: _busy ? null : () => _photo(ImageSource.gallery),
                 ),
               ),
             ]),
             const SizedBox(height: 8),
             Text(s.t('ocr_private'), style: ts(11, c: C.mute)),
+            const SizedBox(height: 4),
+            Text(s.t('paper_scan_tip'), style: ts(11, c: C.mute)),
             if (_pages.isNotEmpty) ...[
               const SizedBox(height: 10),
               Wrap(spacing: 8, runSpacing: 6, children: [

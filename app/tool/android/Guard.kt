@@ -10,9 +10,12 @@ import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.Typeface
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Build
@@ -33,6 +36,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
+import java.io.ByteArrayOutputStream
 import java.util.Calendar
 
 /** What the student chose in Settings > Focus guard. Kept on the phone. */
@@ -136,17 +140,39 @@ object Guard {
         }
     }
 
-    private fun apps(c: Context): List<Map<String, String>> {
+    /** A small PNG of an app icon, for the app picker. */
+    fun iconPng(d: Drawable, size: Int): ByteArray? {
+        return try {
+            val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+            val cv = Canvas(bmp)
+            d.setBounds(0, 0, size, size)
+            d.draw(cv)
+            val os = ByteArrayOutputStream()
+            bmp.compress(Bitmap.CompressFormat.PNG, 100, os)
+            bmp.recycle()
+            os.toByteArray()
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    private fun apps(c: Context): List<Map<String, Any?>> {
         val pm = c.packageManager
         val i = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
         val seen = HashSet<String>()
-        val out = ArrayList<Map<String, String>>()
+        val out = ArrayList<Map<String, Any?>>()
         for (r in pm.queryIntentActivities(i, 0)) {
             val p = r.activityInfo.packageName
             if (p == c.packageName || !seen.add(p)) continue
-            out.add(mapOf("pkg" to p, "name" to r.loadLabel(pm).toString()))
+            out.add(
+                mapOf<String, Any?>(
+                    "pkg" to p,
+                    "name" to r.loadLabel(pm).toString(),
+                    "icon" to iconPng(r.loadIcon(pm), 72)
+                )
+            )
         }
-        out.sortBy { it["name"]!!.lowercase() }
+        out.sortBy { (it["name"] as String).lowercase() }
         return out
     }
 
@@ -379,12 +405,21 @@ class GuardOverlay(private val ctx: Context, val kind: String, val pkg: String) 
         val pad = (32 * dp).toInt()
         col.setPadding(pad, pad, pad, pad)
 
-        val icon = ctx.resources.getIdentifier("ic_launcher", "mipmap", ctx.packageName)
-        if (icon != 0) {
-            val iv = ImageView(ctx)
-            iv.setImageResource(icon)
-            col.addView(iv, LinearLayout.LayoutParams((84 * dp).toInt(), (84 * dp).toInt()))
+        val iv = ImageView(ctx)
+        var shown = false
+        try {
+            iv.setImageDrawable(ctx.packageManager.getApplicationIcon(pkg))
+            shown = true
+        } catch (e: Exception) {
         }
+        if (!shown) {
+            val icon = ctx.resources.getIdentifier("ic_launcher", "mipmap", ctx.packageName)
+            if (icon != 0) {
+                iv.setImageResource(icon)
+                shown = true
+            }
+        }
+        if (shown) col.addView(iv, LinearLayout.LayoutParams((84 * dp).toInt(), (84 * dp).toInt()))
 
         fun label(text: String, sp: Float, color: String, bold: Boolean, top: Int): TextView {
             val t = TextView(ctx)

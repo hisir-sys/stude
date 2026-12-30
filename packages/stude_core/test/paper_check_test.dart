@@ -85,6 +85,58 @@ l. State Ohm law and write its formula.
     expect(qs.length, 4);
   });
 
+  test('boxed question table: borders, l for 1, marks column, options', () {
+    const t = '''
+KENDRIYA VIDYALAYA SANGATHAN
+ERNAKULAM REGION
+First Pre- Board examination 2026-27
+Class: X Subject: SCIENCE
+Max.Marks: 80 Time: 3 hrs
+General Instructions:
+(i) This question paper consists of 39 questions in 3 sections. Section A is Biology,
+Section B is Chemistry and Section C is Physics.
+(ii) All questions are compulsory. However, an internal choice is provided in some
+questions. A student is expected to attempt only one of the alternatives in these
+questions.
+= SECTION A
+l When a person consumes a meal rich in boiled rice which component of the 1
+digestive system initiates the chemical breakdown and what is the optimal
+chemical environment required for it?
+a) Stomach in an acidic medium provided by HCl.
+b) Small intestine in an alkaline medium provided by bile juice.
+| c) Liver in a neutral medium provided by bile juice.
+| d) Mouth cavity in a slightly alkaline or neutral medium aided by saliva.
+| 2 During which of the following stages of the circulation of blood in a normal 1
+human being, the oxygenated blood is pumped to all parts of the body?
+a) Contraction of the left atrium.
+b) Contraction of the left ventricle.
+c) Relaxation of the right atrium.
+d) Relaxation of the right ventricle.
+3 There was a cerebellar dysfunction in a patient. Which of the following 1
+activities will get disturbed in the patient as a result of this?
+a) Salivation b) Hunger control
+c) Posture and balance d0 Regulation of blood pressure
+| 4 An organism which can reproduce by two asexual reproduction methods, one 1
+similar to reproduction in yeast and other similar to the reproduction in
+Planaria is
+a) Spirogyra b) Bryophyllum c) Hydra d) Sea anemone
+5 Which of the following is the correct sequence of events of sexual 1
+reproduction in a flower?
+a) Pollination, fertilization, seed, embryo
+b) Seed, embryo, fertilization, pollination
+c) Pollination, fertilization, embryo, seed
+d) embryo, seed Pollination, fertilization
+6 A zygote which has inherited an X chromosome from the father will develop 1
+into
+A) Baby Boy b) Baby girl c) Adult d) Either boy or girl
+''';
+    final qs = a.split(t);
+    expect(qs.map((q) => q.number).toList(), ['1', '2', '3', '4', '5', '6']);
+    expect(qs.every((q) => q.maxMarks == 1), isTrue);
+    expect(qs.first.type, QType.mcq);
+    expect(qs.any((q) => q.text.contains('Max.Marks')), isFalse);
+  });
+
   test('question types are recognised', () {
     final qs = a.split(paper);
     expect(qs[0].type, QType.mcq);

@@ -138,14 +138,44 @@ class PaperAnalyzer {
       r'^\s*(?:\(?[ivx]{1,4}\)\s*)?(state|define|explain|write|find|calculate|why|what|how|prove|draw|name|differentiate|distinguish|give|list|describe|solve|show|identify|mention|compare|justify|derive|state|name|complete|balance|find|evaluate|simplify|factori[sz]e|verify|determine|assertion|read|case|which|who|when|where|state)\b',
       caseSensitive: false);
 
-  /// OCR often reads the "1" of "1." as l, I or |, and puts stray marks in front.
-  static String _tidy(String text) => [
-        for (final l in text.replaceAll('\r', '').split('\n'))
-          l
-              .replaceFirst(RegExp(r'^\s*[\u2022\u25CF*#]+\s*'), '')
-              .replaceFirstMapped(RegExp(r'^(\s*(?:q(?:uestion)?\s*\.?\s*)?)[lI|](?=\s*[\.\)]\s)', caseSensitive: false),
-                  (m) => '${m.group(1)}1')
-      ].join('\n');
+  /// Cleans up what OCR makes of a printed paper: table borders read as "|" or
+  /// "=", the "1" of a question number read as l or I, and the marks column of
+  /// a boxed question table ending each question's first line.
+  static String _tidy(String text) {
+    var lines = [
+      for (final l in text.replaceAll('\r', '').split('\n'))
+        l
+            .replaceFirst(RegExp(r'^[\s|\u00A6=~_]+'), '')
+            .replaceFirst(RegExp(r'[\s|\u00A6]+$'), '')
+            .replaceFirst(RegExp(r'^[\u2022\u25CF*#]+\s*'), '')
+            .replaceFirstMapped(RegExp(r'^((?:q(?:uestion)?\s*\.?\s*)?)[lI|](?=\s*[\.\)]\s)', caseSensitive: false),
+                (m) => '${m.group(1)}1'),
+    ];
+
+    // "l When a person..." as the very first question, when no 1 exists at all
+    final hasOne = lines.any((l) => RegExp(r'^\s*(?:q(?:uestion)?\s*\.?\s*)?1(?:\s|[\.\)]|$)', caseSensitive: false).hasMatch(l));
+    if (!hasOne) {
+      final i = lines.indexWhere((l) => RegExp(r'^[lI]\s+[A-Z][a-z]').hasMatch(l));
+      if (i >= 0) lines[i] = lines[i].replaceFirst(RegExp(r'^[lI]\s+'), '1 ');
+    }
+
+    // Marks column: most question lines end with a lone 1-6.
+    final start = RegExp(r'^\s*\d{1,2}[\.\)]?\s+\S');
+    final end = RegExp(r'([A-Za-z,;:\?\)])\s([1-6])$');
+    var starts = 0, ends = 0;
+    for (final l in lines) {
+      if (!start.hasMatch(l)) continue;
+      starts++;
+      if (end.hasMatch(l)) ends++;
+    }
+    if (starts >= 3 && ends * 2 >= starts) {
+      lines = [
+        for (final l in lines)
+          start.hasMatch(l) && end.hasMatch(l) ? l.replaceFirstMapped(end, (m) => '${m.group(1)} [${m.group(2)}]') : l,
+      ];
+    }
+    return lines.join('\n');
+  }
 
   List<PaperQuestion> split(String raw, {String? subjectId}) {
     final text = _tidy(raw);

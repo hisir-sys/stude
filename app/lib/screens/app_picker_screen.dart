@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 
 import '../data/focus_bridge.dart';
@@ -35,7 +37,7 @@ class _AppPickerScreenState extends State<AppPickerScreen> {
     'com.kiloo.subwaysurf',
   };
 
-  List<({String pkg, String name})>? _apps;
+  List<({String pkg, String name, Uint8List? icon})>? _apps;
   String _q = '';
 
   @override
@@ -59,16 +61,23 @@ class _AppPickerScreenState extends State<AppPickerScreen> {
     final all = _apps;
     final q = _q.trim().toLowerCase();
     final shown = [
-      for (final a in all ?? const <({String pkg, String name})>[])
+      for (final a in all ?? const <({String pkg, String name, Uint8List? icon})>[])
         if (q.isEmpty || a.name.toLowerCase().contains(q)) a,
     ];
-    final sug = q.isEmpty ? [for (final a in shown) if (_suggested.contains(a.pkg)) a] : const <({String pkg, String name})>[];
+    final sug = q.isEmpty ? [for (final a in shown) if (_suggested.contains(a.pkg)) a] : const <({String pkg, String name, Uint8List? icon})>[];
 
-    Widget tile(({String pkg, String name}) a) => CheckboxListTile(
+    Widget tile(({String pkg, String name, Uint8List? icon}) a) => CheckboxListTile(
           value: sel.contains(a.pkg),
           activeColor: C.yellow,
           checkColor: C.ink,
           contentPadding: EdgeInsets.zero,
+          secondary: ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: a.icon == null
+                ? const SizedBox(width: 40, height: 40, child: Icon(Icons.apps_rounded, color: C.mute))
+                : Image.memory(a.icon!, width: 40, height: 40, gaplessPlayback: true, filterQuality: FilterQuality.medium),
+          ),
+          controlAffinity: ListTileControlAffinity.trailing,
           title: Text(a.name, style: ts(15)),
           onChanged: (v) => _toggle(s, a.pkg, v ?? false),
         );
